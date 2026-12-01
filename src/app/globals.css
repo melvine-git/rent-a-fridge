@@ -293,3 +293,31 @@
   50% { transform: rotate(7deg); }
   75% { transform: rotate(-4deg); }
 }
+
+/* Seamless belt/marquee loops: the track holds two identical copies, so
+   translating by -50% lands exactly on the second copy's start. */
+@keyframes marquee-x {
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-y {
+  to { transform: translateY(-50%); }
+}
+.animate-marquee-x {
+  animation: marquee-x 42s linear infinite;
+}
+.animate-marquee-y {
+  animation: marquee-y 40s linear infinite;
+}
+.marquee-viewport {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-x,
+  .animate-marquee-y {
+    animation: none;
+  }
+  .marquee-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
