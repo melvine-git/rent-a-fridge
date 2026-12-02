@@ -46,7 +46,7 @@ export function BookingsList({ list, today }: { list: BookingListItem[]; today: 
   }, [list, filter, query]);
 
   return (
-    <section className="overflow-hidden rounded-2xl border bg-white shadow-(--shadow-xs)">
+    <section className="overflow-hidden rounded-2xl border bg-card shadow-(--shadow-xs)">
       <div className="flex flex-col gap-3 border-b px-4 py-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="scrollbar-none -mx-4 overflow-x-auto px-4 xl:mx-0 xl:px-0">
           <SegmentedControl
@@ -60,7 +60,7 @@ export function BookingsList({ list, today }: { list: BookingListItem[]; today: 
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center xl:max-w-md">
           <div className="relative w-full flex-1">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Customer, unit, site, PO or ref" className="h-9 w-full bg-white pl-9" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Customer, unit, site, PO or ref" className="h-9 w-full bg-card pl-9" />
           </div>
           <Button variant="outline" onClick={() => setImportOpen(true)} className="h-9 w-full shrink-0 gap-1.5 px-3 sm:w-auto">
             <FileUp className="size-4" /> Import
@@ -107,7 +107,7 @@ export function BookingsList({ list, today }: { list: BookingListItem[]; today: 
                       {b.lines.map((l) => (
                         <span
                           key={l.id}
-                          className={cn('inline-flex items-center gap-1 rounded-md border bg-white px-1.5 py-0.5', l.status === 'CANCELLED' && 'opacity-50 line-through')}
+                          className={cn('inline-flex items-center gap-1 rounded-md border bg-card px-1.5 py-0.5', l.status === 'CANCELLED' && 'opacity-50 line-through')}
                           title={l.status === 'CANCELLED' ? 'Removed from booking' : undefined}
                         >
                           <UnitTypeIcon type={l.unitType} className="size-3.5" />
@@ -129,9 +129,9 @@ export function BookingsList({ list, today }: { list: BookingListItem[]; today: 
                   <td className="px-4 py-3">
                     <div className="flex flex-col items-start gap-1">
                       <StatusBadge status={b.status} />
-                      {b.paid && <span className="text-[11px] font-medium text-emerald-600">Paid · dispatch can proceed</span>}
-                      {b.lateDelivery && <span className="text-[11px] font-medium text-red-600">Delivery late · {formatDate(b.lines.find((l) => l.status === 'CONFIRMED' && l.startDate < today)?.startDate)}</span>}
-                      {b.overdueCollection && <span className="text-[11px] font-medium text-red-600">Collection overdue</span>}
+                      {b.paid && <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Paid · dispatch can proceed</span>}
+                      {b.lateDelivery && <span className="text-[11px] font-medium text-red-600 dark:text-red-400">Delivery late · {formatDate(b.lines.find((l) => l.status === 'CONFIRMED' && l.startDate < today)?.startDate)}</span>}
+                      {b.overdueCollection && <span className="text-[11px] font-medium text-red-600 dark:text-red-400">Collection overdue</span>}
                     </div>
                   </td>
                   <td className="tabular hidden px-4 py-3 text-right whitespace-nowrap md:table-cell">

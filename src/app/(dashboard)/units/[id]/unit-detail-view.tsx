@@ -229,14 +229,14 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
                 On hire
               </option>
               <option value="MAINTENANCE">In maintenance</option>
-              <option value="BREAKDOWN" className="text-red-700">
+              <option value="BREAKDOWN" className="text-red-700 dark:text-red-400">
                 Broken down
               </option>
             </select>
             <Button variant="outline" onClick={() => setIsEditing(true)} className="h-9 gap-1.5 px-3">
               <Pencil /> Edit
             </Button>
-            <Button variant="outline" onClick={() => setDeleteOpen(true)} className="h-9 gap-1.5 px-3 text-red-700 hover:bg-red-50">
+            <Button variant="outline" onClick={() => setDeleteOpen(true)} className="h-9 gap-1.5 px-3 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15">
               <Trash2 /> Delete
             </Button>
           </>
@@ -244,16 +244,16 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
       />
 
       {unit.breakdown && (
-        <div className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50/70 px-4 py-3 sm:flex-row sm:items-center">
-          <TriangleAlert className="size-5 shrink-0 text-red-600" />
+        <div className="flex flex-col gap-3 rounded-lg border border-red-200 dark:border-red-400/30 bg-red-50/70 dark:bg-red-500/15 px-4 py-3 sm:flex-row sm:items-center">
+          <TriangleAlert className="size-5 shrink-0 text-red-600 dark:text-red-400" />
           <div className="min-w-0 flex-1 text-sm">
-            <div className="font-semibold text-red-900">
+            <div className="font-semibold text-red-900 dark:text-red-300">
               Broken down{unit.status === 'ON_HIRE' ? ' while on hire' : ''} · reported {formatDate(unit.breakdown.reportedAt.split('T')[0], { year: true })}
             </div>
-            <div className="text-red-800/80">{unit.breakdown.notes || 'No details recorded'}. New bookings are blocked until it is fixed.</div>
+            <div className="text-red-800/80 dark:text-red-400">{unit.breakdown.notes || 'No details recorded'}. New bookings are blocked until it is fixed.</div>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => setServiceDialog({ key: Date.now() })} className="h-9 bg-white px-3">
+            <Button variant="outline" onClick={() => setServiceDialog({ key: Date.now() })} className="h-9 bg-card px-3">
               Log repair
             </Button>
             <Button onClick={() => saveBreakdown(null)} className="h-9 bg-emerald-600 px-3 hover:bg-emerald-700">
@@ -266,17 +266,17 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
       {currentBooking && (
         <Link
           href={`/bookings/${currentBooking.id}`}
-          className="group flex items-center gap-4 rounded-lg border border-sky-200 bg-sky-50/60 px-4 py-3 hover:bg-sky-50"
+          className="group flex items-center gap-4 rounded-lg border border-sky-200 dark:border-sky-400/30 bg-sky-50/60 dark:bg-sky-500/15 px-4 py-3 hover:bg-sky-50 dark:hover:bg-sky-500/15"
         >
           <span className="size-2 rounded-full bg-sky-500" />
           <div className="min-w-0 flex-1 text-sm">
-            <span className="font-semibold text-sky-950">On hire to {currentBooking.customer.name}</span>
-            <span className="text-sky-900/70">
+            <span className="font-semibold text-sky-950 dark:text-sky-300">On hire to {currentBooking.customer.name}</span>
+            <span className="text-sky-900/70 dark:text-sky-300">
               {' '}
               · {formatDate(currentBooking.startDate)} – {formatDate(currentBooking.endDate)}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-sky-800">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-sky-800 dark:text-sky-400">
             View booking <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
@@ -302,7 +302,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
               </button>
             ),
             sub:
-              serviceDays === undefined ? 'Click to schedule' : serviceDays < 0 ? <span className="font-medium text-red-600">{-serviceDays} days overdue</span> : `in ${serviceDays} days`,
+              serviceDays === undefined ? 'Click to schedule' : serviceDays < 0 ? <span className="font-medium text-red-600 dark:text-red-400">{-serviceDays} days overdue</span> : `in ${serviceDays} days`,
           },
           { label: 'Capacity', value: formatCapacity(s) ?? '—', sub: s?.doorAccess || 'Door access not set' },
           { label: 'Data logger', value: unit.dataLoggerId ? 'Connected' : 'None', sub: unit.dataLoggerId ? <span className="font-mono">{unit.dataLoggerId}</span> : 'Not configured' },
@@ -413,8 +413,8 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
                         </button>
                         <button
                           onClick={() => handleRemoveBOM(c.id)}
-                          className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground opacity-60 hover:bg-red-50
-                            hover:text-red-600 group-hover:opacity-100"
+                          className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground opacity-60 hover:bg-red-50 dark:hover:bg-red-500/15
+                            hover:text-red-600 dark:hover:text-red-400 group-hover:opacity-100"
                           aria-label={`Remove ${c.name}`}
                         >
                           <Trash2 className="size-4" />
@@ -532,7 +532,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
           </Panel>
           <Panel title="Data logger">
             <div className="flex items-center gap-3 p-4">
-              <Activity className={unit.dataLoggerId ? 'size-5 text-emerald-600' : 'size-5 text-muted-foreground/50'} />
+              <Activity className={unit.dataLoggerId ? 'size-5 text-emerald-600 dark:text-emerald-400' : 'size-5 text-muted-foreground/50'} />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-medium text-foreground">{unit.dataLoggerId ? 'Logger connected' : 'No logger'}</div>
                 <div className="truncate font-mono text-xs text-muted-foreground">{unit.dataLoggerId || 'Not configured'}</div>
@@ -548,20 +548,20 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
       {/* Edit unit */}
      
 <Dialog open={isEditing} onOpenChange={setIsEditing}>
-  <DialogContent className="sm:max-w-120 overflow-hidden rounded-2xl border border-gray-200 bg-white p-0 shadow-2xl">
-    <DialogHeader className="border-b border-gray-100 bg-gray-50/80 px-6 py-5">
+  <DialogContent className="sm:max-w-120 overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-2xl">
+    <DialogHeader className="border-b border-border bg-muted px-6 py-5">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-(--brand-red)">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 dark:bg-red-500/15 text-(--brand-red)">
           <Pencil className="h-5 w-5" />
         </div>
 
         <div className="space-y-1">
-          <DialogTitle className="text-base font-semibold text-gray-900">
+          <DialogTitle className="text-base font-semibold text-foreground">
             Edit unit
           </DialogTitle>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted-foreground">
             Update the configuration and details for{" "}
-            <span className="font-medium text-gray-700">{unit.id}</span>
+            <span className="font-medium text-muted-foreground">{unit.id}</span>
           </p>
         </div>
       </div>
@@ -577,7 +577,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
               unitType: e.target.value as UnitType,
             }))
           }
-          className={`${selectClass} h-10 rounded-lg border-gray-200 bg-gray-50/50 text-sm transition focus:border-(--brand-red) focus:bg-white focus:ring-2 focus:ring-(--brand-red)/10`}
+          className={`${selectClass} h-10 rounded-lg border-border bg-muted text-sm transition focus:border-(--brand-red) focus:bg-card focus:ring-2 focus:ring-(--brand-red)/10`}
         >
           {(Object.keys(UNIT_TYPE_LABELS) as UnitType[]).map((t) => (
             <option key={t} value={t}>
@@ -596,7 +596,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
               size: e.target.value as UnitSize,
             }))
           }
-          className={`${selectClass} h-10 rounded-lg border-gray-200 bg-gray-50/50 text-sm transition focus:border-(--brand-red) focus:bg-white focus:ring-2 focus:ring-(--brand-red)/10`}
+          className={`${selectClass} h-10 rounded-lg border-border bg-muted text-sm transition focus:border-(--brand-red) focus:bg-card focus:ring-2 focus:ring-(--brand-red)/10`}
         >
           {(Object.keys(UNIT_SIZE_LABELS) as UnitSize[]).map((v) => (
             <option key={v} value={v}>
@@ -619,7 +619,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             }))
           }
           placeholder="e.g. DL-2041"
-          className="h-10 rounded-lg border-gray-200 bg-gray-50/50 font-mono text-sm transition placeholder:font-sans focus:border-(--brand-red) focus:bg-white focus:ring-2 focus:ring-(--brand-red)/10"
+          className="h-10 rounded-lg border-border bg-muted font-mono text-sm transition placeholder:font-sans focus:border-(--brand-red) focus:bg-card focus:ring-2 focus:ring-(--brand-red)/10"
         />
       </Field>
 
@@ -634,16 +634,16 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
           }
           placeholder="Enter notes here..."
           rows={4}
-          className={`${textareaClass} min-h-25 rounded-lg border-gray-200 bg-gray-50/50 text-sm transition placeholder:text-gray-400 focus:border-(--brand-red) focus:bg-white focus:ring-2 focus:ring-(--brand-red)/10`}
+          className={`${textareaClass} min-h-25 rounded-lg border-border bg-muted text-sm transition placeholder:text-muted-foreground focus:border-(--brand-red) focus:bg-card focus:ring-2 focus:ring-(--brand-red)/10`}
         />
       </Field>
     </div>
 
-    <DialogFooter className="flex-row justify-end gap-2 border-t border-gray-100 bg-gray-50/70 px-6 py-4">
+    <DialogFooter className="flex-row justify-end gap-2 border-t border-border bg-muted px-6 py-4">
       <Button
         variant="outline"
         onClick={() => setIsEditing(false)}
-        className="h-9 rounded-lg border-gray-200 bg-white px-4 text-sm font-medium hover:bg-gray-100"
+        className="h-9 rounded-lg border-border bg-card px-4 text-sm font-medium hover:bg-muted"
       >
         Cancel
       </Button>

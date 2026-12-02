@@ -10,7 +10,7 @@ export interface FleetStats {
   brokenDown: number;
 }
 
-const NEUTRAL_ICON = 'bg-stone-100 text-stone-600 ring-stone-600/15';
+const NEUTRAL_ICON = 'bg-muted text-muted-foreground ring-foreground/10';
 
 const CARDS = [
   { key: 'total', label: 'Total units', sub: 'Fleet size', icon: Boxes },
@@ -27,7 +27,7 @@ export function StatCards({ stats }: { stats: FleetStats }) {
         <Link
           key={c.key}
           href="/units"
-          className="group rounded-xl border bg-white p-4 shadow-(--shadow-xs) transition-all hover:border-stone-300 hover:shadow-(--shadow-md) sm:p-5"
+          className="group rounded-xl border bg-card p-4 shadow-(--shadow-xs) transition-all hover:border-border hover:shadow-(--shadow-md) sm:p-5"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{c.label}</span>

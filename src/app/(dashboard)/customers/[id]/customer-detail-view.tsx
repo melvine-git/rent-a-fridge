@@ -251,7 +251,7 @@ export function CustomerDetailView({
         ? active.map((b) => b.unit.id).join(', ')
         : 'No active hires',
       icon: Building2,
-      iconStyle: 'bg-emerald-50 text-emerald-600',
+      iconStyle: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
     },
     {
       label: 'Upcoming bookings',
@@ -260,14 +260,14 @@ export function CustomerDetailView({
         ? `Next ${formatDate(upcoming[0].startDate)}`
         : 'Nothing scheduled',
       icon: CalendarDays,
-      iconStyle: 'bg-blue-50 text-blue-600',
+      iconStyle: 'bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400',
     },
     {
       label: 'Total bookings',
       value: bookings.length,
       description: `${hireDays} total hire days`,
       icon: ClipboardList,
-      iconStyle: 'bg-violet-50 text-violet-600',
+      iconStyle: 'bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400',
     },
     {
       label: 'Last hire',
@@ -278,7 +278,7 @@ export function CustomerDetailView({
         ? bookings[0].unit.id
         : 'No previous hire',
       icon: Clock,
-      iconStyle: 'bg-amber-50 text-amber-600',
+      iconStyle: 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400',
     },
   ];
 
@@ -331,7 +331,7 @@ export function CustomerDetailView({
             <Button
               variant="outline"
               onClick={() => setDeleteOpen(true)}
-              className="h-9 gap-1.5 px-3 text-red-700 hover:bg-red-50 hover:text-red-700"
+              className="h-9 gap-1.5 px-3 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-700 dark:hover:text-red-400"
             >
               <Trash2 className="size-4" />
               Delete
@@ -358,7 +358,7 @@ export function CustomerDetailView({
           return (
             <div
               key={stat.label}
-              className="rounded-xl border bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+              className="rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="flex items-start justify-between">
                 <div>
@@ -495,7 +495,7 @@ export function CustomerDetailView({
 
               {/* Primary address */}
               <div className="flex items-start gap-3 rounded-lg border border-[var(--brand-red)]/20 bg-[var(--brand-red)]/[0.03] p-4">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--brand-red)] shadow-sm">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-card text-[var(--brand-red)] shadow-sm">
                   <MapPin className="size-4" />
                 </div>
 
@@ -538,7 +538,7 @@ export function CustomerDetailView({
 
                   <button
                     onClick={() => handleDeleteAddress(addr.id)}
-                    className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-60 transition-colors hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-60 transition-colors hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400 group-hover:opacity-100"
                     aria-label={`Remove ${addr.label}`}
                   >
                     <Trash2 className="size-4" />
@@ -684,7 +684,7 @@ export function CustomerDetailView({
 
                 {prefs?.notes && (
                   <DetailItem label="Notes">
-                    <span className="block rounded-md bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-900 ring-1 ring-amber-600/15 ring-inset">
+                    <span className="block rounded-md bg-amber-50 dark:bg-amber-500/15 px-3 py-2 text-sm leading-relaxed text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">
                       {prefs.notes}
                     </span>
                   </DetailItem>
@@ -719,7 +719,7 @@ export function CustomerDetailView({
           {/* Accounting */}
           <Panel title="Accounting">
             <div className="flex items-center gap-3 p-4">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sm font-bold text-sky-600 ring-1 ring-sky-600/20">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-500/15 text-sm font-bold text-sky-600 dark:text-sky-400 ring-1 ring-sky-600/20 dark:ring-sky-400/30">
                 X
               </div>
 

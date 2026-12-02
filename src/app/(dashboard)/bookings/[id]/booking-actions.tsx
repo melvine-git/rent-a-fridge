@@ -20,7 +20,7 @@ interface Props {
   units: Unit[];
 }
 
-const outlineBtn = 'inline-flex h-9 items-center gap-1.5 rounded-md border bg-white px-3 text-sm font-medium hover:bg-muted';
+const outlineBtn = 'inline-flex h-9 items-center gap-1.5 rounded-md border bg-card px-3 text-sm font-medium hover:bg-muted';
 
 export function BookingActions({ reference, lines, staff, units }: Props) {
   const router = useRouter();
@@ -65,7 +65,7 @@ export function BookingActions({ reference, lines, staff, units }: Props) {
   return (
     <>
       <button
-        className={`${outlineBtn} ${paid ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : ''}`}
+        className={`${outlineBtn} ${paid ? 'border-emerald-200 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-500/20' : ''}`}
         onClick={togglePaid}
         disabled={isPaying}
         title={paid ? 'Payment received. Click to mark unpaid' : 'Record that payment has been made (dispatch can happen)'}
@@ -79,7 +79,7 @@ export function BookingActions({ reference, lines, staff, units }: Props) {
         <MessageSquare className="size-4" /> <span className="hidden xl:inline">SMS</span>
       </button>
       {toDeliver.length > 0 && onHire.length === 0 && (
-        <button className={`${outlineBtn} text-red-700 hover:bg-red-50`} onClick={() => setCancelOpen(true)}>
+        <button className={`${outlineBtn} text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15`} onClick={() => setCancelOpen(true)}>
           <Ban className="size-4" /> Cancel
         </button>
       )}

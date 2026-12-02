@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import type { AppNotification } from '@/types';
 import { useMergedNotifications } from '@/components/notifications/notification-overrides';
 
-const NEUTRAL_ICON = 'bg-stone-100 text-stone-600 ring-stone-600/15';
+const NEUTRAL_ICON = 'bg-muted text-muted-foreground ring-foreground/10';
 
 const KIND_META: Record<AppNotification['kind'], { icon: LucideIcon; label: string }> = {
   BREAKDOWN: { icon: OctagonAlert, label: 'Breakdowns' },
@@ -42,15 +42,15 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
   ].filter((c) => c.count > 0 || c.value === 'ALL' || c.value === filter);
 
   return (
-    <section className="flex flex-col rounded-2xl border bg-white shadow-(--shadow-xs)">
+    <section className="flex flex-col rounded-2xl border bg-card shadow-(--shadow-xs)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-stone-100 text-stone-600 ring-1 ring-stone-600/15 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground ring-1 ring-foreground/10 ring-inset">
             <BellRing className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Attention center</h2>
           {items.length > 0 && (
-            <span className="tabular rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-[var(--brand-red)] ring-1 ring-red-600/15 ring-inset">{items.length}</span>
+            <span className="tabular rounded-full bg-red-50 dark:bg-red-500/15 px-2 py-0.5 text-xs font-semibold text-[var(--brand-red)] ring-1 ring-red-600/15 dark:ring-red-400/30 ring-inset">{items.length}</span>
           )}
         </div>
         <button
@@ -74,11 +74,11 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
                 onClick={() => setFilter(c.value)}
                 className={cn(
                   'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
-                  filter === c.value ? 'bg-stone-900 text-white' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  filter === c.value ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >
                 {c.label}
-                <span className={cn('tabular rounded-full px-1.5 text-[11px] font-semibold', filter === c.value ? 'bg-white/15 text-white' : 'bg-muted text-muted-foreground')}>{c.count}</span>
+                <span className={cn('tabular rounded-full px-1.5 text-[11px] font-semibold', filter === c.value ? 'bg-background/15 text-background' : 'bg-muted text-muted-foreground')}>{c.count}</span>
               </button>
             ))}
           </div>

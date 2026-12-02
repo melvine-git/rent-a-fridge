@@ -141,6 +141,89 @@
   --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.dark {
+  color-scheme: dark;
+
+  --background: #15120E;
+  --foreground: #F2EEE7;
+  --card: #1F1B15;
+  --card-foreground: #F2EEE7;
+  --popover: #262119;
+  --popover-foreground: #F2EEE7;
+  --primary: #E3000F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #2A251D;
+  --secondary-foreground: #F2EEE7;
+  --muted: #262119;
+  --muted-foreground: #A79E90;
+  --accent: #2E2820;
+  --accent-foreground: #F2EEE7;
+  --destructive: #F04438;
+  --border: #38311F;
+  --input: #463D2C;
+  --ring: #FF3B52;
+  --chart-1: #FF3B52;
+  --chart-2: #34D399;
+  --chart-3: #60A5FA;
+  --chart-4: #A78BFA;
+  --chart-5: #A8A29E;
+  --radius: 0.5rem;
+  --sidebar: #110E0B;
+  --sidebar-foreground: #E7E5E4;
+  --sidebar-primary: #E3000F;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #241F18;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #2A251E;
+  --sidebar-ring: #FF3B52;
+
+  /* Warm neutral scale, flipped for dark surfaces */
+  --warm-white: #15120E;
+  --warm-gray-50: #1F1B15;
+  --warm-gray-100: #262119;
+  --warm-gray-200: #38311F;
+  --warm-gray-300: #4A4132;
+  --warm-gray-400: #6E6455;
+  --warm-gray-500: #8F8577;
+  --warm-gray-600: #B3A998;
+  --warm-gray-700: #CFC7B9;
+  --warm-gray-800: #E3DCD0;
+  --warm-gray-900: #F2EEE7;
+
+  /* Status colors - dark-tuned */
+  --status-available: #34D399;
+  --status-available-bg: rgb(52 211 153 / 0.12);
+  --status-available-border: rgb(52 211 153 / 0.3);
+  --status-booked: #F04438;
+  --status-booked-bg: rgb(240 68 56 / 0.12);
+  --status-booked-border: rgb(240 68 56 / 0.3);
+  --status-delivery: #60A5FA;
+  --status-delivery-bg: rgb(96 165 250 / 0.12);
+  --status-delivery-border: rgb(96 165 250 / 0.3);
+  --status-collection: #A78BFA;
+  --status-collection-bg: rgb(167 139 250 / 0.12);
+  --status-collection-border: rgb(167 139 250 / 0.3);
+  --status-maintenance: #A8A29E;
+  --status-maintenance-bg: rgb(168 162 158 / 0.1);
+  --status-maintenance-border: rgb(168 162 158 / 0.25);
+  --status-on-hire: #60A5FA;
+  --status-on-hire-bg: rgb(96 165 250 / 0.12);
+  --status-confirmed: #A78BFA;
+  --status-confirmed-bg: rgb(167 139 250 / 0.12);
+  --status-collected: #A8A29E;
+  --status-collected-bg: rgb(168 162 158 / 0.1);
+
+  /* Shadows - deeper in dark mode */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.45), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.45);
+  --shadow-hover: 0 10px 40px -10px rgb(0 0 0 / 0.5);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-card-hover: 0 10px 40px -10px rgb(0 0 0 / 0.5);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -192,6 +275,13 @@
       -45deg,
       transparent 0 6px,
       rgb(0 0 0 / 0.035) 6px 7px
+    );
+  }
+  .dark .bg-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 6px,
+      rgb(255 255 255 / 0.05) 6px 7px
     );
   }
   .scrollbar-thin {

@@ -158,7 +158,7 @@ export function ImportDialog({ kind, open, onOpenChange, onDone }: { kind: Kind;
               <table className="w-full text-sm">
                 <tbody className="divide-y">
                   {drafts.slice(0, 50).map((d, i) => (
-                    <tr key={i} className={d.issue ? 'bg-red-50/60 text-red-700' : ''}>
+                    <tr key={i} className={d.issue ? 'bg-red-50/60 dark:bg-red-500/15 text-red-700 dark:text-red-400' : ''}>
                       <td className="px-3 py-2 font-medium">{d.label}</td>
                       <td className="px-3 py-2 text-muted-foreground">{d.issue ?? d.detail}</td>
                     </tr>
@@ -169,7 +169,7 @@ export function ImportDialog({ kind, open, onOpenChange, onDone }: { kind: Kind;
             </div>
           )}
           {result && result.skipped.length > 0 && (
-            <div className="max-h-32 overflow-y-auto rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2 text-xs text-amber-900">
+            <div className="max-h-32 overflow-y-auto rounded-lg border border-amber-200 dark:border-amber-400/30 bg-amber-50/60 dark:bg-amber-500/15 px-3 py-2 text-xs text-amber-900 dark:text-amber-300">
               {result.skipped.slice(0, 20).map((s, i) => (
                 <p key={i}>
                   Skipped {s.name}: {s.reason}

@@ -53,13 +53,13 @@ type BarKind = 'onhire' | 'delivery' | 'collection' | 'service' | 'scheduled' | 
 type Bar = { key: string; kind: BarKind; s: number; e: number; title: string; sub?: string; alert?: boolean; booking?: BookingWithDetails; href?: string };
 
 const BAR: Record<BarKind, { cls: string; icon?: LucideIcon; iconCls?: string }> = {
-  onhire: { cls: 'border-blue-300 bg-blue-50 text-blue-950 hover:bg-blue-100/80', icon: Truck, iconCls: 'text-blue-600' },
-  delivery: { cls: 'border-sky-200 bg-sky-50/70 text-sky-950 hover:bg-sky-100/80', icon: Truck, iconCls: 'text-sky-500' },
-  collection: { cls: 'border-orange-300 bg-orange-50 text-orange-950 hover:bg-orange-100/80', icon: Truck, iconCls: 'text-orange-600' },
-  service: { cls: 'border-violet-300 bg-violet-50 text-violet-950 hover:bg-violet-100/80', icon: Wrench, iconCls: 'text-violet-600' },
-  scheduled: { cls: 'border-violet-200 bg-violet-50/70 text-violet-950 hover:bg-violet-100/70', icon: Wrench, iconCls: 'text-violet-500' },
-  breakdown: { cls: 'border-red-300 bg-red-50 text-red-900 hover:bg-red-100/70', icon: TriangleAlert, iconCls: 'text-red-600' },
-  available: { cls: 'border-0 bg-green-50/60 text-green-700 hover:bg-green-100/60', icon: CircleCheck, iconCls: 'text-green-600' },
+  onhire: { cls: 'border-blue-300 dark:border-blue-400/30 bg-blue-50 dark:bg-blue-500/15 text-blue-950 dark:text-blue-300 hover:bg-blue-100/80 dark:hover:bg-blue-500/20', icon: Truck, iconCls: 'text-blue-600 dark:text-blue-400' },
+  delivery: { cls: 'border-sky-200 dark:border-sky-400/30 bg-sky-50/70 dark:bg-sky-500/15 text-sky-950 dark:text-sky-300 hover:bg-sky-100/80 dark:hover:bg-sky-500/20', icon: Truck, iconCls: 'text-sky-500' },
+  collection: { cls: 'border-orange-300 dark:border-orange-400/30 bg-orange-50 dark:bg-orange-500/15 text-orange-950 dark:text-orange-300 hover:bg-orange-100/80 dark:hover:bg-orange-500/20', icon: Truck, iconCls: 'text-orange-600 dark:text-orange-400' },
+  service: { cls: 'border-violet-300 dark:border-violet-400/30 bg-violet-50 dark:bg-violet-500/15 text-violet-950 dark:text-violet-300 hover:bg-violet-100/80 dark:hover:bg-violet-500/20', icon: Wrench, iconCls: 'text-violet-600 dark:text-violet-400' },
+  scheduled: { cls: 'border-violet-200 dark:border-violet-400/30 bg-violet-50/70 dark:bg-violet-500/15 text-violet-950 dark:text-violet-300 hover:bg-violet-100/70 dark:hover:bg-violet-500/20', icon: Wrench, iconCls: 'text-violet-500' },
+  breakdown: { cls: 'border-red-300 dark:border-red-400/30 bg-red-50 dark:bg-red-500/15 text-red-900 dark:text-red-300 hover:bg-red-100/70 dark:hover:bg-red-500/20', icon: TriangleAlert, iconCls: 'text-red-600 dark:text-red-400' },
+  available: { cls: 'border-0 bg-green-50/60 dark:bg-green-500/15 text-green-700 dark:text-green-400 hover:bg-green-100/60 dark:hover:bg-green-500/20', icon: CircleCheck, iconCls: 'text-green-600 dark:text-green-400' },
 };
 
 const LEGEND: { label: string; dot: string }[] = [
@@ -71,10 +71,10 @@ const LEGEND: { label: string; dot: string }[] = [
 ];
 
 const QUICK: { key: UnitDisplayStatus; label: string; badge: string }[] = [
-  { key: 'ON_HIRE', label: 'On hire', badge: 'bg-stone-100 text-stone-700' },
-  { key: 'AVAILABLE', label: 'Available', badge: 'bg-emerald-50 text-emerald-700' },
-  { key: 'MAINTENANCE', label: 'Service', badge: 'bg-orange-50 text-orange-700' },
-  { key: 'BREAKDOWN', label: 'Breakdown', badge: 'bg-red-50 text-red-700' },
+  { key: 'ON_HIRE', label: 'On hire', badge: 'bg-muted text-muted-foreground' },
+  { key: 'AVAILABLE', label: 'Available', badge: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' },
+  { key: 'MAINTENANCE', label: 'Service', badge: 'bg-orange-50 dark:bg-orange-500/15 text-orange-700 dark:text-orange-400' },
+  { key: 'BREAKDOWN', label: 'Breakdown', badge: 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400' },
 ];
 const ALL_STATUSES = QUICK.map((q) => q.key);
 
@@ -235,14 +235,14 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
   const siblings = selected ? bookings.filter((b) => bookingRef(b) === selectedRef) : [];
   const isLate = (b: Booking) => (b.status === 'CONFIRMED' && b.startDate < todayISO) || (b.status === 'ON_HIRE' && b.endDate < todayISO);
   const chip = (active: boolean) =>
-    cn('inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium whitespace-nowrap transition-colors', active ? 'border-red-200 bg-red-50 text-red-700' : 'bg-white text-foreground hover:bg-muted');
+    cn('inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium whitespace-nowrap transition-colors', active ? 'border-red-200 dark:border-red-400/30 bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400' : 'bg-card text-foreground hover:bg-muted');
 
   return (
     <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)]">
       {/* Filters */}
-      <aside className="h-fit space-y-5 rounded-2xl border bg-white p-4 shadow-(--shadow-xs) lg:sticky lg:top-20">
+      <aside className="h-fit space-y-5 rounded-2xl border bg-card p-4 shadow-(--shadow-xs) lg:sticky lg:top-20">
         <Section title="View">
-          <div className="grid grid-cols-2 gap-1 rounded-lg border bg-white p-0.5">
+          <div className="grid grid-cols-2 gap-1 rounded-lg border bg-card p-0.5">
             {(
               [
                 ['timeline', 'Timeline', CalendarRange],
@@ -253,7 +253,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                 key={v}
                 type="button"
                 onClick={() => onView(v)}
-                className={cn('inline-flex h-8 items-center justify-center gap-1.5 rounded-md text-[13px] font-medium transition-colors', view === v ? 'bg-red-50 text-red-700' : 'text-muted-foreground hover:text-foreground')}
+                className={cn('inline-flex h-8 items-center justify-center gap-1.5 rounded-md text-[13px] font-medium transition-colors', view === v ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400' : 'text-muted-foreground hover:text-foreground')}
               >
                 <Icon className="size-4" /> {label}
               </button>
@@ -264,7 +264,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
         {view === 'timeline' && (
           <>
             <Section title="Date range">
-              <button type="button" onClick={pickDate} className="flex h-9 w-full items-center gap-2 rounded-lg border bg-white px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted">
+              <button type="button" onClick={pickDate} className="flex h-9 w-full items-center gap-2 rounded-lg border bg-card px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted">
                 <CalendarDays className="size-4 text-muted-foreground" />
                 <span className="tabular flex-1 truncate text-left">{rangeLabel(days[0], days[numDays - 1])}</span>
                 <ChevronRight className="size-4 text-muted-foreground" />
@@ -293,7 +293,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                   {QUICK.map((q) => (
                     <li key={q.key}>
                       <label className="flex cursor-pointer items-center gap-2.5 rounded-md py-1 text-[13px] text-foreground">
-                        <input type="checkbox" checked={statuses.includes(q.key)} onChange={() => setStatuses((s) => toggle(s, q.key))} className="size-4 rounded accent-stone-900" />
+                        <input type="checkbox" checked={statuses.includes(q.key)} onChange={() => setStatuses((s) => toggle(s, q.key))} className="size-4 rounded accent-(--brand-red)" />
                         <span className="flex-1">{q.label}</span>
                         <span className={cn('tabular min-w-6 rounded-md px-1.5 py-0.5 text-center text-[11px] font-semibold', q.badge)}>{counts[q.key]}</span>
                       </label>
@@ -310,7 +310,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                   return (
                     <li key={t}>
                       <label className="flex cursor-pointer items-center gap-2.5 rounded-md py-1 text-[13px] text-foreground">
-                        <input type="checkbox" checked={types.includes(t)} onChange={() => setTypes((s) => toggle(s, t))} className="size-4 rounded accent-stone-900" />
+                        <input type="checkbox" checked={types.includes(t)} onChange={() => setTypes((s) => toggle(s, t))} className="size-4 rounded accent-(--brand-red)" />
                         <Icon className="size-4 text-muted-foreground" />
                         {UNIT_TYPE_LABELS[t]}
                       </label>
@@ -327,9 +327,9 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                   role="switch"
                   aria-checked={jobsOnly}
                   onClick={() => setJobsOnly((v) => !v)}
-                  className={cn('relative h-5 w-9 shrink-0 rounded-full transition-colors', jobsOnly ? 'bg-stone-900' : 'bg-stone-200')}
+                  className={cn('relative h-5 w-9 shrink-0 rounded-full transition-colors', jobsOnly ? 'bg-foreground' : 'bg-muted')}
                 >
-                  <span className={cn('absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition-transform', jobsOnly && 'translate-x-4')} />
+                  <span className={cn('absolute top-0.5 left-0.5 size-4 rounded-full bg-card shadow transition-transform', jobsOnly && 'translate-x-4')} />
                 </button>
                 Show only del/col
               </label>
@@ -350,11 +350,11 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
       {view === 'list' ? (
         <div className="min-w-0">{listSlot}</div>
       ) : (
-        <section className="min-w-0 overflow-hidden rounded-2xl border bg-white shadow-(--shadow-xs)">
+        <section className="min-w-0 overflow-hidden rounded-2xl border bg-card shadow-(--shadow-xs)">
           {/* Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center overflow-hidden rounded-lg border bg-white">
+              <div className="flex items-center overflow-hidden rounded-lg border bg-card">
                 <button type="button" onClick={() => shift(-1)} aria-label="Previous week" className="flex size-8 items-center justify-center hover:bg-muted">
                   <ChevronLeft className="size-4" />
                 </button>
@@ -372,7 +372,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex shrink-0 gap-1 rounded-lg bg-muted/60 p-0.5">
                 {([14, 28] as const).map((n) => (
-                  <button key={n} type="button" onClick={() => setNumDays(n)} className={cn('h-7 rounded-md px-3 text-[13px] font-medium transition-colors', numDays === n ? 'bg-red-50 text-red-700 shadow-sm ring-1 ring-red-200' : 'text-muted-foreground hover:text-foreground')}>
+                  <button key={n} type="button" onClick={() => setNumDays(n)} className={cn('h-7 rounded-md px-3 text-[13px] font-medium transition-colors', numDays === n ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 shadow-sm ring-1 ring-red-200 dark:ring-red-400/30' : 'text-muted-foreground hover:text-foreground')}>
                     {n / 7} weeks
                   </button>
                 ))}
@@ -380,7 +380,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
               <span className="mx-1 hidden h-6 w-px bg-border sm:block" />
               <div className="scrollbar-none -mx-1 flex w-full items-center gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:w-auto sm:min-w-0 sm:flex-1 sm:px-0 sm:pb-0 xl:flex-wrap xl:overflow-visible">
                 <button type="button" onClick={() => setTypes([])} className={chip(types.length === 0)}>
-                  All units <span className={cn('tabular rounded px-1 text-[11px] font-semibold', types.length === 0 ? 'bg-red-100/70' : 'bg-muted')}>{allUnits.length}</span>
+                  All units <span className={cn('tabular rounded px-1 text-[11px] font-semibold', types.length === 0 ? 'bg-red-100/70 dark:bg-red-500/20' : 'bg-muted')}>{allUnits.length}</span>
                 </button>
                 {(Object.keys(UNIT_TYPE_LABELS) as UnitType[]).map((t) => {
                   const Icon = UNIT_TYPE_ICON[t];
@@ -399,7 +399,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
           <div className="scrollbar-thin overflow-x-auto">
             <div className={numDays === 28 ? 'min-w-375' : 'min-w-250'}>
               <div className="flex border-b">
-                <div className="sticky left-0 z-20 flex w-32.5 shrink-0 border-r bg-white sm:w-60">
+                <div className="sticky left-0 z-20 flex w-32.5 shrink-0 border-r bg-card sm:w-60">
                   <button type="button" onClick={() => setSortDesc((d) => !d)} className="flex w-32.5 flex-col items-start justify-center px-4 py-2 text-left" title="Sort by unit">
                     <span className="flex items-center gap-1 text-[12px] font-semibold text-foreground">
                       Unit <ChevronsUpDown className="size-3 text-muted-foreground" />
@@ -415,7 +415,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                     const isToday = i === todayIndex;
                     const weekend = day.getDay() === 0 || day.getDay() === 6;
                     return (
-                      <div key={i} className={cn('flex flex-1 flex-col items-center justify-center gap-0.5 border-r py-2 last:border-r-0', isToday ? 'bg-red-50' : weekend && 'bg-stone-50')}>
+                      <div key={i} className={cn('flex flex-1 flex-col items-center justify-center gap-0.5 border-r py-2 last:border-r-0', isToday ? 'bg-red-50 dark:bg-red-500/15' : weekend && 'bg-muted')}>
                         <span className={cn('text-[10px] font-semibold tracking-wide uppercase', isToday ? 'text-(--brand-red)' : 'text-muted-foreground')}>
                           {day.toLocaleDateString('en-GB', { weekday: 'short' }).slice(0, numDays === 28 ? 1 : 3)}
                         </span>
@@ -443,33 +443,33 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                   const occ = Math.round((bookedDays(unit) / numDays) * 100);
                   return (
                     <div key={unit.id} className="group/row flex border-b last:border-b-0">
-                      <div className="sticky left-0 z-10 flex w-32.5 shrink-0 border-r bg-white transition-colors group-hover/row:bg-stone-50 sm:w-60">
+                      <div className="sticky left-0 z-10 flex w-32.5 shrink-0 border-r bg-card transition-colors group-hover/row:bg-muted sm:w-60">
                         <Link
                           href={`/units/${unit.id}`}
                           onMouseEnter={(e) => showHover(e, unit)}
                           onMouseLeave={() => setHover(null)}
                           className="flex w-32.5 items-center gap-2.5 px-3 py-2"
                         >
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-linear-to-b from-white to-stone-100 text-stone-700">
-                            <UnitTypeIcon type={unit.unitType} className="size-4 text-stone-700" />
+                          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-linear-to-b from-card to-muted text-muted-foreground">
+                            <UnitTypeIcon type={unit.unitType} className="size-4 text-muted-foreground" />
                           </span>
                           <span className="min-w-0">
                             <span className="font-mono-unit block text-[13px] font-semibold text-foreground">{unit.id}</span>
-                            <span className={cn('block truncate text-[11px]', status === 'BREAKDOWN' ? 'font-medium text-red-600' : 'text-muted-foreground')}>
+                            <span className={cn('block truncate text-[11px]', status === 'BREAKDOWN' ? 'font-medium text-red-600 dark:text-red-400' : 'text-muted-foreground')}>
                               {status === 'BREAKDOWN' ? 'Breakdown' : status === 'MAINTENANCE' ? 'In service' : UNIT_SIZE_LABELS[unit.size]}
                             </span>
                           </span>
                         </Link>
                         <div className="hidden flex-1 flex-col justify-center gap-1 px-2 sm:flex">
                           <span className="tabular text-[12px] font-semibold text-foreground">{occ}%</span>
-                          <span className="h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
+                          <span className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                             <span className={cn('block h-full rounded-full', occ >= 90 ? 'bg-red-500' : 'bg-emerald-500')} style={{ width: `${occ}%` }} />
                           </span>
                         </div>
                       </div>
-                      <div className={cn('relative flex h-13 flex-1', status === 'MAINTENANCE' && 'bg-hatch', status === 'BREAKDOWN' && 'bg-red-50/30')}>
+                      <div className={cn('relative flex h-13 flex-1', status === 'MAINTENANCE' && 'bg-hatch', status === 'BREAKDOWN' && 'bg-red-50/30 dark:bg-red-500/15')}>
                         {days.map((day, i) => (
-                          <div key={i} className={cn('flex-1 border-r border-border/50 last:border-r-0', i === todayIndex ? 'bg-red-50/50' : (day.getDay() === 0 || day.getDay() === 6) && 'bg-stone-50/70')} />
+                          <div key={i} className={cn('flex-1 border-r border-border/50 last:border-r-0', i === todayIndex ? 'bg-red-50/50 dark:bg-red-500/15' : (day.getDay() === 0 || day.getDay() === 6) && 'bg-muted')} />
                         ))}
                         {todayIndex >= 0 && <div className="pointer-events-none absolute inset-y-0 z-8 w-px bg-(--brand-red)" style={{ left: `${todayIndex * colWidth}%` }} />}
                         {barsFor(unit).map((bar) => {
@@ -508,7 +508,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                                 span >= 2 && (
                                   <span className="min-w-0 flex-1">
                                     <span className="block truncate text-[12px] leading-tight font-semibold">{bar.title}</span>
-                                    {bar.sub && <span className={cn('block truncate text-[10.5px] leading-tight', bar.alert ? 'font-medium text-red-600' : 'opacity-70')}>{bar.sub}</span>}
+                                    {bar.sub && <span className={cn('block truncate text-[10.5px] leading-tight', bar.alert ? 'font-medium text-red-600 dark:text-red-400' : 'opacity-70')}>{bar.sub}</span>}
                                   </span>
                                 )
                               )}
@@ -533,7 +533,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                 </span>
               ))}
               <span className="flex items-center gap-1.5">
-                <span className="relative h-3.5 w-6 rounded bg-green-50/60">
+                <span className="relative h-3.5 w-6 rounded bg-green-50/60 dark:bg-green-500/15">
                   <DashedOutline dash="4 3" radius={3} />
                 </span>
                 Available
@@ -546,7 +546,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
               <span className="flex shrink-0 items-center gap-1 font-semibold whitespace-nowrap text-foreground" title="Share of days booked across the units shown that can be hired">
                 Fleet occupancy: {fleetOccupancy}% <Info className="size-3 text-muted-foreground" />
               </span>
-              <span className="h-2 min-w-16 flex-1 overflow-hidden rounded-full bg-stone-200 md:w-40 md:flex-none">
+              <span className="h-2 min-w-16 flex-1 overflow-hidden rounded-full bg-muted md:w-40 md:flex-none">
                 <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${fleetOccupancy}%` }} />
               </span>
             </div>
@@ -573,7 +573,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
               </SheetHeader>
               <div className="scrollbar-thin flex-1 space-y-5 overflow-y-auto px-5 py-5">
                 {isLate(selected) && (
-                  <p className="flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700 ring-1 ring-red-200 ring-inset">
+                  <p className="flex items-center gap-2 rounded-lg bg-red-50 dark:bg-red-500/15 px-3 py-2 text-sm font-medium text-red-700 dark:text-red-400 ring-1 ring-red-200 dark:ring-red-400/30 ring-inset">
                     <TriangleAlert className="size-4" />
                     {selected.status === 'CONFIRMED' ? `Delivery was due ${formatDate(selected.startDate)}` : `Collection was due ${formatDate(selected.endDate)}`}
                   </p>
@@ -673,14 +673,14 @@ function UnitHoverCard({ unit, booking, x, y, today, occupancy }: { unit: Unit; 
   const service = nextServiceDate(unit);
   const capacity = formatCapacity(unit.specifications);
   return (
-    <div className="pointer-events-none fixed z-50 w-75 overflow-hidden rounded-xl border bg-white shadow-[0_12px_32px_-8px_rgb(0_0_0/0.25)]" style={{ left: x, top: y }} role="tooltip">
+    <div className="pointer-events-none fixed z-50 w-75 overflow-hidden rounded-xl border bg-card shadow-[0_12px_32px_-8px_rgb(0_0_0/0.25)]" style={{ left: x, top: y }} role="tooltip">
       <div className="flex items-center gap-3 border-b p-3.5">
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element -- served from the private uploads route
           <img src={photo} alt="" className="size-12 shrink-0 rounded-lg border object-cover" />
         ) : (
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border bg-linear-to-b from-white to-stone-100">
-            <UnitTypeIcon type={unit.unitType} className="size-5 text-stone-700" />
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border bg-linear-to-b from-card to-muted">
+            <UnitTypeIcon type={unit.unitType} className="size-5 text-muted-foreground" />
           </span>
         )}
         <div className="min-w-0 flex-1">
@@ -702,12 +702,12 @@ function UnitHoverCard({ unit, booking, x, y, today, occupancy }: { unit: Unit; 
         {unit.specifications?.doorAccess && <HoverFact label="Door access" value={unit.specifications.doorAccess} />}
       </dl>
       {(unit.breakdown || (status === 'MAINTENANCE' && unit.notes)) && (
-        <p className={cn('mx-3.5 mb-3.5 rounded-lg px-2.5 py-2 text-xs', unit.breakdown ? 'bg-red-50 text-red-800' : 'bg-violet-50 text-violet-900')}>
+        <p className={cn('mx-3.5 mb-3.5 rounded-lg px-2.5 py-2 text-xs', unit.breakdown ? 'bg-red-50 dark:bg-red-500/15 text-red-800 dark:text-red-400' : 'bg-violet-50 dark:bg-violet-500/15 text-violet-900 dark:text-violet-300')}>
           {unit.breakdown ? `Broken down ${formatDate(unit.breakdown.reportedAt)}${unit.breakdown.notes ? ` · ${unit.breakdown.notes}` : ''}` : unit.notes}
         </p>
       )}
       {booking && (
-        <div className="space-y-1 border-t bg-stone-50/70 p-3.5 text-xs">
+        <div className="space-y-1 border-t bg-muted p-3.5 text-xs">
           <p className="font-semibold text-foreground">{booking.customer.name}</p>
           <p className="tabular text-muted-foreground">
             {formatDateRange(booking.startDate, booking.endDate)} · {daysBetween(booking.startDate, booking.endDate)} days
@@ -724,7 +724,7 @@ function HoverFact({ label, value, warn }: { label: string; value: string; warn?
   return (
     <div className="min-w-0">
       <dt className="text-[11px] text-muted-foreground">{label}</dt>
-      <dd className={cn('truncate font-medium', warn ? 'text-red-600' : 'text-foreground')}>{value}</dd>
+      <dd className={cn('truncate font-medium', warn ? 'text-red-600 dark:text-red-400' : 'text-foreground')}>{value}</dd>
     </div>
   );
 }

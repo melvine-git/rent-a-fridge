@@ -264,7 +264,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
                           <Package className="size-3.5 text-muted-foreground" />
                           <span className="text-muted-foreground">{isDelivery ? 'Load:' : 'Bring back:'}</span>
                           {load.map((l) => (
-                            <span key={l} className="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800 ring-1 ring-amber-600/20 ring-inset">
+                            <span key={l} className="rounded bg-amber-50 dark:bg-amber-500/15 px-1.5 py-0.5 font-medium text-amber-800 dark:text-amber-400 ring-1 ring-amber-600/20 dark:ring-amber-400/30 ring-inset">
                               {l}
                             </span>
                           ))}
@@ -285,7 +285,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
                                 <span
                                   className={cn(
                                     'flex size-5 shrink-0 items-center justify-center rounded border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ring/50',
-                                    ticked ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-input bg-white'
+                                    ticked ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-input bg-card'
                                   )}
                                 >
                                   {ticked && <Check className="size-3.5" strokeWidth={3} />}
@@ -321,7 +321,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
                 <ExternalLink className="size-4" />
               </a>
             </div>
-            <span className={cn('block text-xs', w3wInvalid ? 'text-red-600' : 'text-muted-foreground')}>
+            <span className={cn('block text-xs', w3wInvalid ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground')}>
               {w3wInvalid ? 'Use three words separated by dots' : `Exact spot where the unit was ${isDelivery ? 'left' : 'collected'}`}
             </span>
           </label>
@@ -330,7 +330,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
             <select
               value={staffId}
               onChange={(e) => setStaffId(e.target.value)}
-              className="h-9 w-full rounded-lg border border-input bg-white px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {(drivers.length ? drivers : staff).map((s) => (
                 <option key={s.id} value={s.id}>
@@ -345,7 +345,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
         <div className="space-y-2">
           <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
             <input type="checkbox" checked={hasDamage} onChange={(e) => setHasDamage(e.target.checked)} className="size-4 accent-[var(--brand-red)]" />
-            <TriangleAlert className="size-4 text-amber-600" /> Report damage or issue
+            <TriangleAlert className="size-4 text-amber-600 dark:text-amber-400" /> Report damage or issue
           </label>
           {hasDamage && (
             <textarea
@@ -369,7 +369,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
         </div>
       </div>
 
-      <div className="space-y-2 border-t bg-white px-5 py-4">
+      <div className="space-y-2 border-t bg-card px-5 py-4">
         {missing.length > 0 && <p className="text-xs text-muted-foreground">Still needed: {missing.join(', ')}</p>}
         <div className="flex items-center gap-2">
           <Link href={`/bookings/${site.groupId ?? site.id}`} className="inline-flex h-10 items-center gap-1.5 rounded-md border px-3 text-sm font-medium hover:bg-muted">

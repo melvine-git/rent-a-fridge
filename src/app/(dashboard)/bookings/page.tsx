@@ -36,7 +36,7 @@ export default async function BookingsPage() {
         title="Bookings"
         description="Manage your active hires and upcoming collections."
         meta={
-          <span className="tabular rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 ring-1 ring-blue-600/15 ring-inset">
+          <span className="tabular rounded-full bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:text-blue-400 ring-1 ring-blue-600/15 dark:ring-blue-400/30 ring-inset">
             {onHireCount} out on hire
           </span>
         }

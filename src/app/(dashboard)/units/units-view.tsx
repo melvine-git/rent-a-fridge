@@ -51,17 +51,17 @@ interface UnitsViewProps {
 type Filter = 'all' | 'AVAILABLE' | 'ON_HIRE' | 'MAINTENANCE' | 'ISSUES';
 
 const TYPE_TINT: Record<UnitType, string> = {
-  COLD_STORE: 'bg-red-50 text-(--brand-red)',
-  UPRIGHT_FRIDGE: 'bg-emerald-50 text-emerald-700',
-  CHEST_FREEZER: 'bg-stone-100 text-stone-600',
-  STATIC: 'bg-gray-100 text-gray-600',
+  COLD_STORE: 'bg-red-50 dark:bg-red-500/15 text-(--brand-red)',
+  UPRIGHT_FRIDGE: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
+  CHEST_FREEZER: 'bg-muted text-muted-foreground',
+  STATIC: 'bg-muted text-muted-foreground',
 };
 
 const STATUS_PILL: Record<UnitDisplayStatus, { label: string; icon: LucideIcon; cls: string }> = {
-  AVAILABLE: { label: 'Available', icon: CircleCheck, cls: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
-  ON_HIRE: { label: 'On hire', icon: Play, cls: 'bg-blue-50 text-blue-700 ring-blue-200' },
-  MAINTENANCE: { label: 'Maintenance', icon: Wrench, cls: 'bg-amber-50 text-amber-800 ring-amber-200' },
-  BREAKDOWN: { label: 'Breakdown', icon: TriangleAlert, cls: 'bg-red-50 text-red-700 ring-red-200' },
+  AVAILABLE: { label: 'Available', icon: CircleCheck, cls: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 ring-emerald-200 dark:ring-emerald-400/30' },
+  ON_HIRE: { label: 'On hire', icon: Play, cls: 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 ring-blue-200 dark:ring-blue-400/30' },
+  MAINTENANCE: { label: 'Maintenance', icon: Wrench, cls: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 ring-amber-200 dark:ring-amber-400/30' },
+  BREAKDOWN: { label: 'Breakdown', icon: TriangleAlert, cls: 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 ring-red-200 dark:ring-red-400/30' },
 };
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
@@ -133,11 +133,11 @@ export function UnitsView({ units }: UnitsViewProps) {
   };
 
   const chips: { key: Filter; label: string; icon: LucideIcon; cls: string; active: string }[] = [
-    { key: 'all', label: 'All units', icon: SlidersHorizontal, cls: 'bg-white text-foreground ring-stone-200', active: 'bg-stone-900 text-white ring-stone-900' },
-    { key: 'AVAILABLE', label: 'Available', icon: CircleCheck, cls: 'bg-emerald-50 text-emerald-700 ring-emerald-200', active: 'bg-emerald-600 text-white ring-emerald-600' },
-    { key: 'ON_HIRE', label: 'On hire', icon: Play, cls: 'bg-blue-50 text-blue-700 ring-blue-200', active: 'bg-blue-600 text-white ring-blue-600' },
-    { key: 'MAINTENANCE', label: 'Maintenance', icon: Wrench, cls: 'bg-amber-50 text-amber-800 ring-amber-200', active: 'bg-amber-500 text-white ring-amber-500' },
-    { key: 'ISSUES', label: 'Issues', icon: CircleAlert, cls: 'bg-red-50 text-red-700 ring-red-200', active: 'bg-red-600 text-white ring-red-600' },
+    { key: 'all', label: 'All units', icon: SlidersHorizontal, cls: 'bg-card text-foreground ring-foreground/10', active: 'bg-foreground text-background ring-foreground/30' },
+    { key: 'AVAILABLE', label: 'Available', icon: CircleCheck, cls: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 ring-emerald-200 dark:ring-emerald-400/30', active: 'bg-emerald-600 text-white ring-emerald-600 dark:ring-emerald-400/30' },
+    { key: 'ON_HIRE', label: 'On hire', icon: Play, cls: 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 ring-blue-200 dark:ring-blue-400/30', active: 'bg-blue-600 text-white ring-blue-600 dark:ring-blue-400/30' },
+    { key: 'MAINTENANCE', label: 'Maintenance', icon: Wrench, cls: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 ring-amber-200 dark:ring-amber-400/30', active: 'bg-amber-500 text-white ring-amber-500 dark:ring-amber-400/30' },
+    { key: 'ISSUES', label: 'Issues', icon: CircleAlert, cls: 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 ring-red-200 dark:ring-red-400/30', active: 'bg-red-600 text-white ring-red-600 dark:ring-red-400/30' },
   ];
 
   return (
@@ -164,10 +164,10 @@ export function UnitsView({ units }: UnitsViewProps) {
                   aria-pressed={active}
                   className={cn(
                     'group flex items-center gap-4 rounded-2xl border border-white/70 bg-white/85 p-3 pr-4 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_28px_-14px_rgb(0_0_0/0.2)] backdrop-blur transition-all outline-none hover:-translate-y-0.5 hover:bg-white focus-visible:ring-2 focus-visible:ring-ring/40',
-                    active && 'ring-2 ring-stone-900'
+                    active && 'ring-2 ring-foreground/30'
                   )}
                 >
-                  <span className="h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-linear-to-b from-white to-stone-100 lg:w-36">
+                  <span className="h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-linear-to-b from-card to-muted lg:w-36">
                     <UnitIllustration type={t} className="transition-transform duration-300 group-hover:scale-105" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -181,8 +181,8 @@ export function UnitsView({ units }: UnitsViewProps) {
                       </span>
                     </span>
                     <span className="tabular block text-[28px] leading-tight font-bold text-foreground">{list.length}</span>
-                    <span className="block text-[13px] font-medium text-emerald-700">{free} available</span>
-                    <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-stone-200">
+                    <span className="block text-[13px] font-medium text-emerald-700 dark:text-emerald-400">{free} available</span>
+                    <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-muted">
                       <span className="block h-full rounded-full bg-emerald-600" style={{ width: `${list.length ? (free / list.length) * 100 : 0}%` }} />
                     </span>
                   </span>
@@ -195,12 +195,12 @@ export function UnitsView({ units }: UnitsViewProps) {
 
       <div className={cn('grid gap-4 lg:gap-6', selected && 'xl:grid-cols-[minmax(0,1fr)_360px]')}>
         {/* Equipment */}
-        <section className="min-w-0 overflow-hidden rounded-2xl border bg-white shadow-(--shadow-xs)">
+        <section className="min-w-0 overflow-hidden rounded-2xl border bg-card shadow-(--shadow-xs)">
           <header className="flex flex-col gap-3 px-5 pt-5 pb-4 lg:flex-row lg:items-center lg:justify-between">
             <h2 className="text-xl font-semibold tracking-tight whitespace-nowrap text-foreground">
               Your equipment
               {typeFilter !== 'all' && (
-                <button type="button" onClick={() => setTypeFilter('all')} className="ml-2 inline-flex items-center gap-1 rounded-full bg-stone-900 px-2 py-0.5 align-middle text-[11px] font-medium text-white">
+                <button type="button" onClick={() => setTypeFilter('all')} className="ml-2 inline-flex items-center gap-1 rounded-full bg-foreground px-2 py-0.5 align-middle text-[11px] font-medium text-background">
                   {UNIT_TYPE_LABELS[typeFilter]}s <X className="size-3" />
                 </button>
               )}
@@ -210,7 +210,7 @@ export function UnitsView({ units }: UnitsViewProps) {
                 <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input placeholder="Search by unit, type or location..." value={query} onChange={(e) => setQuery(e.target.value)} className="h-9 rounded-lg pl-9" />
               </div>
-              <div className="flex rounded-lg border bg-white p-0.5">
+              <div className="flex rounded-lg border bg-card p-0.5">
                 {(
                   [
                     ['gallery', 'Gallery', LayoutGrid],
@@ -221,7 +221,7 @@ export function UnitsView({ units }: UnitsViewProps) {
                     key={v}
                     type="button"
                     onClick={() => setLayout(v)}
-                    className={cn('inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors', layout === v ? 'bg-stone-900 text-white' : 'text-muted-foreground hover:text-foreground')}
+                    className={cn('inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors', layout === v ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground')}
                   >
                     <Icon className="size-4" /> {label}
                   </button>
@@ -231,7 +231,7 @@ export function UnitsView({ units }: UnitsViewProps) {
                 type="button"
                 onClick={() => setShowAddUnit(true)}
                 title="Add unit"
-                className="inline-flex size-9 items-center justify-center rounded-lg border bg-white text-foreground transition-colors hover:bg-muted"
+                className="inline-flex size-9 items-center justify-center rounded-lg border bg-card text-foreground transition-colors hover:bg-muted"
               >
                 <Plus className="size-4" />
                 <span className="sr-only">Add unit</span>
@@ -252,7 +252,7 @@ export function UnitsView({ units }: UnitsViewProps) {
                 >
                   <c.icon className="size-3.5" />
                   {c.label}
-                  <span className={cn('tabular rounded-full px-1.5 text-[11px] font-semibold', on ? 'bg-white/20' : 'bg-white/70')}>{n}</span>
+                  <span className={cn('tabular rounded-full px-1.5 text-[11px] font-semibold', on ? 'bg-white/20' : 'bg-background/70')}>{n}</span>
                 </button>
               );
             })}
@@ -277,7 +277,7 @@ export function UnitsView({ units }: UnitsViewProps) {
               }
             />
           ) : layout === 'gallery' ? (
-            <div className="grid grid-cols-2 gap-3 border-t bg-stone-50/50 p-3 sm:gap-4 sm:p-5 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 border-t bg-muted p-3 sm:gap-4 sm:p-5 lg:grid-cols-3">
               {filtered.map((u) => (
                 <EquipmentCard key={u.id} unit={u} selected={u.id === selected?.id} onSelect={() => select(u)} />
               ))}
@@ -344,7 +344,7 @@ export function UnitsView({ units }: UnitsViewProps) {
 function UnitImage({ unit, className, fit = 'contain' }: { unit: UnitWithHire; className?: string; fit?: 'contain' | 'cover' }) {
   const photo = unit.specifications?.photoUrls?.[0];
   return (
-    <div className={cn('overflow-hidden bg-white', className)}>
+    <div className={cn('overflow-hidden bg-card', className)}>
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element -- served from the private uploads route
         <img src={photo} alt={unit.id} loading="lazy" className={cn('h-full w-full', fit === 'cover' ? 'object-cover' : 'object-contain p-2')} />
@@ -367,8 +367,8 @@ function StatusPill({ unit, className }: { unit: UnitWithHire; className?: strin
 function UtilBar({ value, className }: { value: number; className?: string }) {
   return (
     <span className={cn('flex items-center gap-2', className)}>
-      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-200">
-        <span className="block h-full rounded-full bg-stone-800" style={{ width: `${value}%` }} />
+      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+        <span className="block h-full rounded-full bg-foreground" style={{ width: `${value}%` }} />
       </span>
       <span className="tabular w-8 text-right text-xs text-muted-foreground">{value}%</span>
     </span>
@@ -386,8 +386,8 @@ function EquipmentCard({ unit: u, selected, onSelect }: { unit: UnitWithHire; se
       onClick={onSelect}
       aria-pressed={selected}
       className={cn(
-        'group flex flex-col overflow-hidden rounded-2xl border bg-white text-left shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-all outline-none hover:-translate-y-0.5 hover:shadow-(--shadow-md) focus-visible:ring-2 focus-visible:ring-ring/40',
-        selected ? 'border-red-300 ring-2 ring-red-200' : 'hover:border-stone-300'
+        'group flex flex-col overflow-hidden rounded-2xl border bg-card text-left shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-all outline-none hover:-translate-y-0.5 hover:shadow-(--shadow-md) focus-visible:ring-2 focus-visible:ring-ring/40',
+        selected ? 'border-red-300 dark:border-red-400/30 ring-2 ring-red-200 dark:ring-red-400/30' : 'hover:border-border'
       )}
     >
       <div className="relative">
@@ -408,12 +408,12 @@ function EquipmentCard({ unit: u, selected, onSelect }: { unit: UnitWithHire; se
           {dims && <span className="tabular">{dims}</span>}
         </div>
         {late > 0 && (
-          <p className="flex items-center gap-1.5 rounded-lg bg-red-50 px-2.5 py-1.5 text-xs leading-tight font-medium text-red-700">
+          <p className="flex items-center gap-1.5 rounded-lg bg-red-50 dark:bg-red-500/15 px-2.5 py-1.5 text-xs leading-tight font-medium text-red-700 dark:text-red-400">
             <TriangleAlert className="size-3.5 shrink-0" /> Collection overdue · {late} {late === 1 ? 'day' : 'days'}
           </p>
         )}
         {late === 0 && service > 0 && (
-          <p className="flex items-center gap-1.5 rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-800">
+          <p className="flex items-center gap-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 px-2.5 py-1.5 text-xs font-medium text-amber-800 dark:text-amber-400">
             <Wrench className="size-3.5 shrink-0" /> Service overdue · {service} {service === 1 ? 'day' : 'days'}
           </p>
         )}
@@ -462,13 +462,13 @@ function DetailPanel({ unit: u, onClose }: { unit: UnitWithHire; onClose: () => 
     {
       icon: CalendarDays,
       label: 'Next service',
-      value: u.serviceDue ? <span className={cn(serviceOverdue(u) > 0 && 'font-medium text-red-600')}>{formatDate(u.serviceDue)}</span> : 'Not scheduled',
+      value: u.serviceDue ? <span className={cn(serviceOverdue(u) > 0 && 'font-medium text-red-600 dark:text-red-400')}>{formatDate(u.serviceDue)}</span> : 'Not scheduled',
     },
     { icon: BarChart3, label: 'Utilisation (90 days)', value: <UtilBar value={u.utilisation90} className="w-36" /> },
   ];
 
   return (
-    <aside className="hidden h-fit flex-col overflow-hidden rounded-2xl border bg-white shadow-(--shadow-xs) xl:sticky xl:top-20 xl:flex">
+    <aside className="hidden h-fit flex-col overflow-hidden rounded-2xl border bg-card shadow-(--shadow-xs) xl:sticky xl:top-20 xl:flex">
       <header className="flex items-start gap-3 px-5 pt-5">
         <div className="min-w-0 flex-1">
           <h2 className="text-2xl leading-tight font-bold tracking-tight text-foreground">{u.id}</h2>
@@ -488,8 +488,8 @@ function DetailPanel({ unit: u, onClose }: { unit: UnitWithHire; onClose: () => 
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 px-5 pt-4">
-        <div className="flex items-center gap-2.5 rounded-xl border bg-stone-50/60 p-3">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-muted-foreground ring-1 ring-stone-200">
+        <div className="flex items-center gap-2.5 rounded-xl border bg-muted p-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-card text-muted-foreground ring-1 ring-foreground/10">
             <User className="size-4" />
           </span>
           <span className="min-w-0">
@@ -500,21 +500,21 @@ function DetailPanel({ unit: u, onClose }: { unit: UnitWithHire; onClose: () => 
         <div
           className={cn(
             'flex items-center gap-2.5 rounded-xl border p-3',
-            second.tone === 'danger' ? 'border-red-100 bg-red-50' : second.tone === 'warning' ? 'border-amber-100 bg-amber-50' : 'bg-stone-50/60'
+            second.tone === 'danger' ? 'border-red-100 dark:border-red-400/30 bg-red-50 dark:bg-red-500/15' : second.tone === 'warning' ? 'border-amber-100 dark:border-amber-400/30 bg-amber-50 dark:bg-amber-500/15' : 'bg-muted'
           )}
         >
-          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg bg-white ring-1', second.tone === 'danger' ? 'text-red-600 ring-red-200' : second.tone === 'warning' ? 'text-amber-700 ring-amber-200' : 'text-muted-foreground ring-stone-200')}>
+          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg bg-card ring-1', second.tone === 'danger' ? 'text-red-600 dark:text-red-400 ring-red-200 dark:ring-red-400/30' : second.tone === 'warning' ? 'text-amber-700 dark:text-amber-400 ring-amber-200 dark:ring-amber-400/30' : 'text-muted-foreground ring-foreground/10')}>
             <CalendarDays className="size-4" />
           </span>
           <span className="min-w-0">
             <span className="block text-[11px] text-muted-foreground">{second.label}</span>
-            <span className={cn('line-clamp-2 block text-[13px] leading-snug font-semibold', second.tone === 'danger' ? 'text-red-700' : second.tone === 'warning' ? 'text-amber-800' : 'text-foreground')}>{second.value}</span>
+            <span className={cn('line-clamp-2 block text-[13px] leading-snug font-semibold', second.tone === 'danger' ? 'text-red-700 dark:text-red-400' : second.tone === 'warning' ? 'text-amber-800 dark:text-amber-400' : 'text-foreground')}>{second.value}</span>
           </span>
         </div>
       </div>
 
       {(u.breakdown?.notes || (status === 'MAINTENANCE' && u.notes)) && (
-        <p className={cn('mx-5 mt-3 rounded-lg px-3 py-2 text-xs', u.breakdown ? 'bg-red-50 text-red-800' : 'bg-amber-50 text-amber-900')}>{u.breakdown?.notes || u.notes}</p>
+        <p className={cn('mx-5 mt-3 rounded-lg px-3 py-2 text-xs', u.breakdown ? 'bg-red-50 dark:bg-red-500/15 text-red-800 dark:text-red-400' : 'bg-amber-50 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300')}>{u.breakdown?.notes || u.notes}</p>
       )}
 
       <dl className="divide-y px-5 pt-3">
@@ -539,7 +539,7 @@ function DetailPanel({ unit: u, onClose }: { unit: UnitWithHire; onClose: () => 
             <MoreHorizontal className="size-4" />
           </button>
           {menu && (
-            <div className="absolute right-0 bottom-12 z-20 w-52 overflow-hidden rounded-xl border bg-white py-1 text-sm shadow-(--shadow-lg)">
+            <div className="absolute right-0 bottom-12 z-20 w-52 overflow-hidden rounded-xl border bg-card py-1 text-sm shadow-(--shadow-lg)">
               {!outOfAction(u) && (
                 <MenuLink href={`/bookings/new?unit=${encodeURIComponent(u.id)}`} icon={CalendarPlus}>
                   Book {u.id}
@@ -622,7 +622,7 @@ function UnitsTable({ units, onOpen }: { units: UnitWithHire[]; onOpen: (u: Unit
                     <Link
                       href={`/bookings/new?unit=${encodeURIComponent(u.id)}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex h-8 items-center gap-1 rounded-md border bg-white px-2.5 text-xs font-medium opacity-0 transition-opacity group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100"
+                      className="inline-flex h-8 items-center gap-1 rounded-md border bg-card px-2.5 text-xs font-medium opacity-0 transition-opacity group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100"
                     >
                       <CalendarPlus className="size-3.5" /> Book
                     </Link>
@@ -650,7 +650,7 @@ function Availability({ unit }: { unit: UnitWithHire }) {
         <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted">
           <div className={cn('h-full rounded-full', d < 0 ? 'bg-red-500' : 'bg-sky-500')} style={{ width: `${(elapsed / total) * 100}%` }} />
         </div>
-        <div className={cn('mt-1 text-xs', d < 0 ? 'font-medium text-red-600' : 'text-muted-foreground')}>
+        <div className={cn('mt-1 text-xs', d < 0 ? 'font-medium text-red-600 dark:text-red-400' : 'text-muted-foreground')}>
           {d < 0 ? `Collection overdue by ${-d}d` : d === 0 ? 'Back today' : `Back ${formatDate(endDate)} · ${d} day${d > 1 ? 's' : ''} left`}
         </div>
       </div>
@@ -658,13 +658,13 @@ function Availability({ unit }: { unit: UnitWithHire }) {
   }
   if (unit.breakdown)
     return (
-      <span className="flex items-start gap-1.5 text-xs font-medium text-red-600">
+      <span className="flex items-start gap-1.5 text-xs font-medium text-red-600 dark:text-red-400">
         <TriangleAlert className="mt-px size-3.5 shrink-0" /> {unit.breakdown.notes || 'Broken down'}
       </span>
     );
   if (unit.status === 'MAINTENANCE')
     return (
-      <span className="flex items-start gap-1.5 text-xs text-amber-700">
+      <span className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400">
         <Wrench className="mt-px size-3.5 shrink-0" /> {unit.notes || 'In maintenance'}
       </span>
     );
@@ -677,7 +677,7 @@ function Availability({ unit }: { unit: UnitWithHire }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700">
+    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
       <span className="size-1.5 rounded-full bg-emerald-500" /> Free, no bookings
     </span>
   );
@@ -687,7 +687,7 @@ function ServiceDue({ date }: { date?: string }) {
   if (!date) return <span className="text-xs text-muted-foreground">Not scheduled</span>;
   const d = daysFromToday(date);
   return (
-    <span className={cn('tabular text-xs', d < 0 ? 'font-medium text-red-600' : d <= 14 ? 'font-medium text-amber-700' : 'text-foreground')}>
+    <span className={cn('tabular text-xs', d < 0 ? 'font-medium text-red-600 dark:text-red-400' : d <= 14 ? 'font-medium text-amber-700 dark:text-amber-400' : 'text-foreground')}>
       {formatDate(date)}
       <span className="block text-[11px] font-normal text-muted-foreground">{d < 0 ? `${-d} days overdue` : d === 0 ? 'Due today' : `in ${d} days`}</span>
     </span>

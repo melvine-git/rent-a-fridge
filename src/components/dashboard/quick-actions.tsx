@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, CalendarPlus, Refrigerator, Truck, Users, type LucideIcon } from 'lucide-react';
 
-const NEUTRAL_ICON = 'bg-stone-100 text-stone-600 ring-stone-600/15';
+const NEUTRAL_ICON = 'bg-muted text-muted-foreground ring-foreground/10';
 
 const ACTIONS: { href: string; label: string; sub: string; icon: LucideIcon }[] = [
   { href: '/bookings/new', label: 'New booking', sub: 'Reserve units for a customer', icon: CalendarPlus },
@@ -18,7 +18,7 @@ export function QuickActions() {
         <Link
           key={a.href}
           href={a.href}
-          className="hover-lift group flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-(--shadow-xs) sm:p-4"
+          className="hover-lift group flex items-center gap-3 rounded-2xl border bg-card p-3.5 shadow-(--shadow-xs) sm:p-4"
         >
           <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ${NEUTRAL_ICON}`}>
             <a.icon className="size-5" strokeWidth={2} />

@@ -157,7 +157,7 @@ export function EditBookingSheet({
                 <Plus /> Add
               </Button>
             </div>
-            {cancelIds.length > 0 && <p className="text-xs text-amber-700">{cancelIds.length} unit{cancelIds.length > 1 ? 's' : ''} will be removed from this booking when you save.</p>}
+            {cancelIds.length > 0 && <p className="text-xs text-amber-700 dark:text-amber-400">{cancelIds.length} unit{cancelIds.length > 1 ? 's' : ''} will be removed from this booking when you save.</p>}
           </Group>
 
           <Group title="Site & contact">
@@ -195,7 +195,7 @@ export function EditBookingSheet({
         </div>
 
         <div className="space-y-2 border-t px-5 py-4">
-          {problem && <p className="text-xs font-medium text-red-600">{problem}</p>}
+          {problem && <p className="text-xs font-medium text-red-600 dark:text-red-400">{problem}</p>}
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)} className="h-10 px-4">
               Cancel

@@ -13,10 +13,10 @@ import { setNotificationOverride } from '@/components/notifications/notification
 import type { AppNotification } from '@/types';
 
 const KIND_META: Record<AppNotification['kind'], { icon: typeof CircleAlert; className: string; label: string }> = {
-  ACTION_OVERDUE: { icon: CircleAlert, className: 'bg-red-50 text-red-600', label: 'Action overdue' },
-  COLLECTION_OVERDUE: { icon: PackageCheck, className: 'bg-amber-50 text-amber-700', label: 'Collection' },
-  SERVICE_DUE: { icon: Wrench, className: 'bg-stone-100 text-stone-600', label: 'Service' },
-  BREAKDOWN: { icon: TriangleAlert, className: 'bg-red-50 text-red-600', label: 'Breakdown' },
+  ACTION_OVERDUE: { icon: CircleAlert, className: 'bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-400', label: 'Action overdue' },
+  COLLECTION_OVERDUE: { icon: PackageCheck, className: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400', label: 'Collection' },
+  SERVICE_DUE: { icon: Wrench, className: 'bg-muted text-muted-foreground', label: 'Service' },
+  BREAKDOWN: { icon: TriangleAlert, className: 'bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-400', label: 'Breakdown' },
 };
 
 export function NotificationsPanel({
@@ -89,7 +89,7 @@ export function NotificationsPanel({
                           setNotificationOverride(n.id, { dismissed: true });
                           run(dismissNotification(n.id), 'Could not dismiss');
                         }}
-                        className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-600"
+                        className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400"
                         aria-label={`Dismiss "${n.title}"`}
                         title="Dismiss"
                       >

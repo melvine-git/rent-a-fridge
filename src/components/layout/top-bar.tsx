@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Fragment } from 'react';
 import { Bell, ChevronRight, Menu, Plus, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from './theme-toggle';
 
 const SEGMENT_LABELS: Record<string, string> = {
   dashboard: 'Dashboard',
@@ -28,7 +29,7 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
   const segments = pathname.split('/').filter(Boolean);
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-white/90 px-4 backdrop-blur supports-backdrop-filter:bg-white/75 sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-card/90 px-4 backdrop-blur supports-backdrop-filter:bg-card/75 sm:px-6">
       <button
         onClick={onMenuClick}
         className="-ml-1 flex size-9 items-center justify-center rounded-md text-foreground/70 hover:bg-muted lg:hidden"
@@ -67,8 +68,10 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
         >
           <Search className="size-4" />
           <span className="hidden md:inline">Search…</span>
-          <kbd className="ml-auto hidden rounded border bg-white px-1.5 py-0.5 text-[10px] font-medium md:inline">Ctrl K</kbd>
+          <kbd className="ml-auto hidden rounded border bg-card px-1.5 py-0.5 text-[10px] font-medium md:inline">Ctrl K</kbd>
         </button>
+
+        <ThemeToggle />
 
         <button
           onClick={onNotificationsClick}
@@ -77,7 +80,7 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
         >
           <Bell className="size-4" />
           {notificationCount > 0 && (
-            <span className="tabular absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--brand-red)] px-1 text-[10px] font-semibold text-white ring-2 ring-white">
+            <span className="tabular absolute -top-1.5 -right-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-(--brand-red) px-1 text-[10px] font-semibold text-white ring-2 ring-card">
               {notificationCount > 9 ? '9+' : notificationCount}
             </span>
           )}
@@ -86,7 +89,7 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
         {pathname !== '/bookings/new' && (
           <Link
             href="/bookings/new"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--brand-red)] px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-colors hover:bg-[var(--brand-red-dark)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-(--brand-red) px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-colors hover:bg-(--brand-red-dark)"
           >
             <Plus className="size-4" />
             <span className="hidden sm:inline">New booking</span>

@@ -19,24 +19,24 @@ export function ActionAlerts({ overdueBookings }: ActionAlertsProps) {
   if (visible.length === 0) return null;
 
   return (
-    <section className="overflow-hidden rounded-[var(--radius-lg)] border border-red-200 bg-white shadow-(--shadow-xs)">
+    <section className="overflow-hidden rounded-[var(--radius-lg)] border border-red-200 dark:border-red-400/30 bg-card shadow-(--shadow-xs)">
       <button
         onClick={() => setExpanded((e) => !e)}
-        className="flex w-full items-center gap-3 bg-red-50/70 px-4 py-3 text-left"
+        className="flex w-full items-center gap-3 bg-red-50/70 dark:bg-red-500/15 px-4 py-3 text-left"
         aria-expanded={expanded}
       >
-        <CircleAlert className="size-4 shrink-0 text-red-600" />
+        <CircleAlert className="size-4 shrink-0 text-red-600 dark:text-red-400" />
         <div className="min-w-0 flex-1">
-          <span className="text-sm font-semibold text-red-900">
+          <span className="text-sm font-semibold text-red-900 dark:text-red-300">
             {visible.length} booking{visible.length > 1 ? 's' : ''} need{visible.length === 1 ? 's' : ''} action
           </span>
-          <span className="ml-2 hidden text-sm text-red-800/70 sm:inline">Action date has passed</span>
+          <span className="ml-2 hidden text-sm text-red-800/70 dark:text-red-400 sm:inline">Action date has passed</span>
         </div>
-        <ChevronDown className={cn('size-4 text-red-700 transition-transform', expanded && 'rotate-180')} />
+        <ChevronDown className={cn('size-4 text-red-700 dark:text-red-400 transition-transform', expanded && 'rotate-180')} />
       </button>
 
       {expanded && (
-        <ul className="divide-y divide-red-100">
+        <ul className="divide-y divide-red-100 dark:divide-red-400/20">
           {visible.map((b) => {
             const overdue = -daysFromToday(b.actionDate!);
             return (
@@ -44,7 +44,7 @@ export function ActionAlerts({ overdueBookings }: ActionAlertsProps) {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="text-sm font-medium text-foreground">{b.actionDescription || 'Follow-up required'}</span>
-                    <span className="rounded bg-red-100 px-1.5 py-0.5 text-[11px] font-semibold text-red-700">
+                    <span className="rounded bg-red-100 dark:bg-red-500/20 px-1.5 py-0.5 text-[11px] font-semibold text-red-700 dark:text-red-400">
                       {overdue === 0 ? 'Due today' : `${overdue}d overdue`}
                     </span>
                   </div>

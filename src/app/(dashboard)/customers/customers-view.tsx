@@ -200,28 +200,28 @@ export function CustomersView({
       value: customers.length,
       description: 'All registered customers',
       icon: Users,
-      iconStyle: 'bg-blue-50 text-blue-600',
+      iconStyle: 'bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400',
     },
     {
       label: 'Active customers',
       value: activeCount,
       description: 'Currently have units on hire',
       icon: UserCheck,
-      iconStyle: 'bg-emerald-50 text-emerald-600',
+      iconStyle: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
     },
     {
       label: 'Inactive customers',
       value: inactiveCount,
       description: 'No active hires currently',
       icon: UserX,
-      iconStyle: 'bg-amber-50 text-amber-600',
+      iconStyle: 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400',
     },
     {
       label: 'Total bookings',
       value: totalBookings,
       description: 'Bookings across all customers',
       icon: ClipboardList,
-      iconStyle: 'bg-violet-50 text-violet-600',
+      iconStyle: 'bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400',
     },
   ];
 
@@ -275,7 +275,7 @@ export function CustomersView({
             return (
               <div
                 key={stat.label}
-                className="rounded-xl border bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+                className="rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
               >
                 <div className="flex items-start justify-between">
                   <div>
@@ -307,7 +307,7 @@ export function CustomersView({
         </div>
 
         {/* Customer directory */}
-        <section className="overflow-hidden rounded-xl border bg-white shadow-sm">
+        <section className="overflow-hidden rounded-xl border bg-card shadow-sm">
 
           {/* Search and filters */}
           <div className="flex flex-col gap-4 border-b p-4">

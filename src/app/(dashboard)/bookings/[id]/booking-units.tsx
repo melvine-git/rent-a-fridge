@@ -63,7 +63,7 @@ export function BookingUnits({ lines, staff }: { lines: LineDetail[]; staff: Sta
                 {l.status === 'CONFIRMED' && (
                   <button
                     onClick={() => setJob({ bookings: [l], type: 'delivery', delivered })}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-xs font-medium hover:bg-muted"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border bg-card px-2.5 text-xs font-medium hover:bg-muted"
                   >
                     <Truck className="size-3.5" /> Deliver
                   </button>
@@ -71,7 +71,7 @@ export function BookingUnits({ lines, staff }: { lines: LineDetail[]; staff: Sta
                 {l.status === 'ON_HIRE' && (
                   <button
                     onClick={() => setJob({ bookings: [l], type: 'collection', delivered })}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-xs font-medium hover:bg-muted"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border bg-card px-2.5 text-xs font-medium hover:bg-muted"
                   >
                     <PackageCheck className="size-3.5" /> Collect
                   </button>

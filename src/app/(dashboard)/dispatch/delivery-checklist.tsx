@@ -231,7 +231,7 @@ export function DeliveryChecklistComponent({ docket, onComplete }: DeliveryCheck
           </button>
         </div>
         <Input value={signedBy} onChange={(e) => setSignedBy(e.target.value)} placeholder="Full name of person signing" className="h-9" />
-        <div className="overflow-hidden rounded-md border border-dashed bg-white">
+        <div className="overflow-hidden rounded-md border border-dashed bg-card">
           <canvas
             ref={canvasRef}
             width={600}
@@ -269,7 +269,7 @@ function CheckRow({ label, checked, onChange }: { label: string; checked: boolea
       aria-pressed={checked}
       className={cn(
         'flex w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
-        checked ? 'border-emerald-200 bg-emerald-50/60 text-foreground' : 'bg-white text-foreground hover:bg-muted/40'
+        checked ? 'border-emerald-200 dark:border-emerald-400/30 bg-emerald-50/60 dark:bg-emerald-500/15 text-foreground' : 'bg-card text-foreground hover:bg-muted/40'
       )}
     >
       <span

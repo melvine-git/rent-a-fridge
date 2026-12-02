@@ -72,10 +72,10 @@ export function PerformanceChart({ months }: { months: PerformanceMonth[] }) {
                 className={cn(
                   'block w-full rounded-t-md transition-colors',
                   m.revenue === 0
-                    ? 'h-0.5 bg-stone-200'
+                    ? 'h-0.5 bg-muted'
                     : current
                       ? 'bg-[var(--brand-red)] group-hover:bg-[var(--brand-red-dark)]'
-                      : 'bg-stone-300 group-hover:bg-stone-400'
+                      : 'bg-muted-foreground/35 group-hover:bg-muted-foreground/55'
                 )}
               />
               <span className={cn('mt-1.5 text-center text-[11px]', current ? 'font-semibold text-foreground' : 'text-muted-foreground')}>

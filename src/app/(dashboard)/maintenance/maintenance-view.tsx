@@ -323,7 +323,7 @@ export function MaintenanceView({
           <ul className="divide-y">
             {allUnits.map((unit) => (
               <li key={unit.id} className="flex items-center gap-3 px-4 py-3">
-                <Activity className={unit.dataLoggerId ? 'size-4 text-emerald-600' : 'size-4 text-muted-foreground/50'} />
+                <Activity className={unit.dataLoggerId ? 'size-4 text-emerald-600 dark:text-emerald-400' : 'size-4 text-muted-foreground/50'} />
                 <UnitCode id={unit.id} className="w-20" />
                 <span className="flex-1 text-sm text-muted-foreground">
                   {unit.dataLoggerId ? <span className="font-mono text-xs text-foreground">{unit.dataLoggerId}</span> : 'Not configured'}

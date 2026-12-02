@@ -104,27 +104,27 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
       />
 
       {cancelled && (
-        <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-red-200 bg-red-50/70 px-4 py-3">
-          <Ban className="mt-0.5 size-4 shrink-0 text-red-600" />
+        <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-red-200 dark:border-red-400/30 bg-red-50/70 dark:bg-red-500/15 px-4 py-3">
+          <Ban className="mt-0.5 size-4 shrink-0 text-red-600 dark:text-red-400" />
           <div className="text-sm">
-            <span className="font-semibold text-red-900">This booking was cancelled</span>
-            {booking.cancellationReason && <span className="text-red-800/80"> · {booking.cancellationReason}</span>}
+            <span className="font-semibold text-red-900 dark:text-red-300">This booking was cancelled</span>
+            {booking.cancellationReason && <span className="text-red-800/80 dark:text-red-400"> · {booking.cancellationReason}</span>}
           </div>
         </div>
       )}
 
       {actionOverdue && (
-        <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-red-200 bg-red-50/70 px-4 py-3">
-          <CircleAlert className="mt-0.5 size-4 shrink-0 text-red-600" />
+        <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-red-200 dark:border-red-400/30 bg-red-50/70 dark:bg-red-500/15 px-4 py-3">
+          <CircleAlert className="mt-0.5 size-4 shrink-0 text-red-600 dark:text-red-400" />
           <div className="text-sm">
-            <span className="font-semibold text-red-900">{booking.actionDescription || 'Follow-up required'}</span>
-            <span className="text-red-800/80"> · action was due {formatDate(booking.actionDate)}</span>
+            <span className="font-semibold text-red-900 dark:text-red-300">{booking.actionDescription || 'Follow-up required'}</span>
+            <span className="text-red-800/80 dark:text-red-400"> · action was due {formatDate(booking.actionDate)}</span>
           </div>
         </div>
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <div className="rounded-2xl border bg-white p-4 shadow-(--shadow-xs)">
+        <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Hire period</span>
             <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red)">
@@ -136,30 +136,30 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
           </p>
           <p className="mt-1 truncate text-xs text-muted-foreground">{live.length > 1 ? 'Across all units' : 'Hire dates'}</p>
         </div>
-        <div className="rounded-2xl border bg-white p-4 shadow-(--shadow-xs)">
+        <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">{live.length === 1 ? 'Unit' : 'Units'}</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400">
               <Refrigerator className="size-4" />
             </span>
           </div>
           <p className="tabular mt-2 text-lg font-semibold text-foreground">{live.length}</p>
           <p className="font-mono-unit mt-1 truncate text-xs text-muted-foreground">{live.map((l) => l.unit.id).join(', ') || '—'}</p>
         </div>
-        <div className="rounded-2xl border bg-white p-4 shadow-(--shadow-xs)">
+        <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Site power</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400">
               <Zap className="size-4" />
             </span>
           </div>
           <p className="mt-2 text-lg font-semibold text-foreground">{powerLabel(booking)}</p>
           <p className="mt-1 truncate text-xs text-muted-foreground">{booking.application || 'Application not specified'}</p>
         </div>
-        <div className="rounded-2xl border bg-white p-4 shadow-(--shadow-xs)">
+        <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Quoted total</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
               <PoundSterling className="size-4" />
             </span>
           </div>
@@ -211,7 +211,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
               <DetailItem label="Application">{booking.application || <span className="text-muted-foreground">Not specified</span>}</DetailItem>
               {booking.accessInstructions && (
                 <DetailItem label="Access instructions" full>
-                  <span className="block rounded-md bg-amber-50 px-3 py-2 text-amber-900 ring-1 ring-amber-600/15 ring-inset">{booking.accessInstructions}</span>
+                  <span className="block rounded-md bg-amber-50 dark:bg-amber-500/15 px-3 py-2 text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">{booking.accessInstructions}</span>
                 </DetailItem>
               )}
             </DetailList>
@@ -280,7 +280,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
                 {proofs.map(({ line, docket }) => (
                   <JobRecord key={docket.id} title={`${docket.type === 'DELIVERY' ? 'Delivery' : 'Collection'} · ${line.unit.id}`} docket={docket} driver={staff[docket.staffId]} />
                 ))}
-                {proofs.length % 2 === 1 && <div className="hidden bg-white sm:block" />}
+                {proofs.length % 2 === 1 && <div className="hidden bg-card sm:block" />}
               </div>
             </Panel>
           )}
@@ -333,7 +333,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
               )}
               <DetailItem label="Payment">
                 {paid ? (
-                  <span className="font-medium text-emerald-700">Received{booking.paidAt ? ` ${formatDate(booking.paidAt, { year: true })}` : ''} · dispatch can proceed</span>
+                  <span className="font-medium text-emerald-700 dark:text-emerald-400">Received{booking.paidAt ? ` ${formatDate(booking.paidAt, { year: true })}` : ''} · dispatch can proceed</span>
                 ) : (
                   <span className="text-muted-foreground">Not marked as paid</span>
                 )}
@@ -364,14 +364,14 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
 
 function JobRecord({ title, docket, driver }: { title: string; docket: DeliveryDocket; driver?: string }) {
   return (
-    <div className="space-y-3 bg-white p-4">
+    <div className="space-y-3 bg-card p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</span>
         <Pill tone="success">Completed</Pill>
       </div>
       {docket.signatureData ? (
         // eslint-disable-next-line @next/next/no-img-element -- data URL captured on site, not an optimisable asset
-        <img src={docket.signatureData} alt={`Signature of ${docket.signedBy}`} className="h-20 w-full rounded-md border bg-white object-contain" />
+        <img src={docket.signatureData} alt={`Signature of ${docket.signedBy}`} className="h-20 w-full rounded-md border bg-card object-contain" />
       ) : (
         <div className="flex h-20 items-center justify-center rounded-md border border-dashed text-xs text-muted-foreground">No drawn signature on file</div>
       )}
@@ -404,7 +404,7 @@ function JobRecord({ title, docket, driver }: { title: string; docket: DeliveryD
         )}
       </dl>
       {docket.damageNotes && (
-        <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900 ring-1 ring-amber-600/15 ring-inset">
+        <p className="rounded-md bg-amber-50 dark:bg-amber-500/15 px-3 py-2 text-xs text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">
           <span className="font-semibold">Damage reported:</span> {docket.damageNotes}
         </p>
       )}

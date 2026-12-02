@@ -131,8 +131,8 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
               className={cn(
                 "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium whitespace-nowrap transition-colors",
                 status === p.value
-                  ? "bg-stone-900 text-white"
-                  : "border bg-white text-muted-foreground hover:bg-muted hover:text-foreground",
+                  ? "bg-foreground text-background"
+                  : "border bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
               {p.label}
@@ -140,7 +140,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
                 className={cn(
                   "tabular rounded-full px-1.5 text-[11px] font-semibold",
                   status === p.value
-                    ? "bg-white/15 text-white"
+                    ? "bg-background/15 text-background"
                     : "bg-muted text-muted-foreground",
                 )}
               >
@@ -165,8 +165,8 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
                   className={cn(
                     "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors",
                     active
-                      ? "border-stone-900 bg-stone-900 text-white"
-                      : "bg-white text-muted-foreground hover:bg-muted hover:text-foreground",
+                      ? "border-foreground/30 bg-foreground text-background"
+                      : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
                   <UnitTypeIcon type={t} className="size-3.5" />
@@ -182,7 +182,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Unit, customer or site"
-                className="h-8 w-full bg-white pl-8 text-[13px]"
+                className="h-8 w-full bg-card pl-8 text-[13px]"
               />
               {query && (
                 <button
@@ -211,7 +211,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
       {/* Cards */}
       {filtered.length === 0 ? (
         status === "ON_HIRE" && !filtersActive ? (
-          <div className="rounded-2xl border bg-white shadow-(--shadow-xs)">
+          <div className="rounded-2xl border bg-card shadow-(--shadow-xs)">
             <EmptyState
               icon={KeyRound}
               title="No active hires right now"
@@ -219,7 +219,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
             />
           </div>
         ) : (
-          <div className="rounded-2xl border bg-white shadow-(--shadow-xs)">
+          <div className="rounded-2xl border bg-card shadow-(--shadow-xs)">
             <EmptyState
               icon={Search}
               title="No units match these filters"
@@ -235,13 +235,13 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
               href={`/units/${u.id}`}
               data-card
               className="hover-lift group flex flex-col rounded-2xl
-              border bg-white p-4 shadow-(--shadow-xs)"
+              border bg-card p-4 shadow-(--shadow-xs)"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span
                     className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl
-                    bg-stone-50 ring-1 ring-stone-200/80 ring-inset"
+                    bg-muted ring-1 ring-foreground/10 ring-inset"
                   >
                     <UnitIllustration type={u.unitType} className="p-1" />
                   </span>

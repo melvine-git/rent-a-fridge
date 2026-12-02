@@ -2,13 +2,13 @@ import { cn } from '@/lib/utils';
 import { initials } from '@/lib/format';
 
 const PALETTE = [
-  'bg-rose-100 text-rose-700',
-  'bg-sky-100 text-sky-700',
-  'bg-emerald-100 text-emerald-700',
-  'bg-amber-100 text-amber-800',
-  'bg-violet-100 text-violet-700',
-  'bg-teal-100 text-teal-700',
-  'bg-stone-200 text-stone-700',
+  'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
+  'bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400',
+  'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
+  'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-400',
+  'bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-400',
+  'bg-teal-100 dark:bg-teal-500/20 text-teal-700 dark:text-teal-400',
+  'bg-muted text-muted-foreground',
 ];
 
 function hash(s: string) {

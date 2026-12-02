@@ -19,13 +19,13 @@ export function AttachmentLinks({ files, onRemove }: { files?: Attachment[]; onR
   return (
     <ul className="flex flex-wrap gap-1.5">
       {files.map((a) => (
-        <li key={a.url} className="inline-flex max-w-full items-center rounded-md border bg-white text-xs">
+        <li key={a.url} className="inline-flex max-w-full items-center rounded-md border bg-card text-xs">
           <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex min-w-0 items-center gap-1.5 px-2 py-1 hover:underline" title={a.name}>
-            {a.type === 'application/pdf' ? <FileText className="size-3.5 shrink-0 text-red-600" /> : <ImageIcon className="size-3.5 shrink-0 text-sky-600" />}
+            {a.type === 'application/pdf' ? <FileText className="size-3.5 shrink-0 text-red-600 dark:text-red-400" /> : <ImageIcon className="size-3.5 shrink-0 text-sky-600 dark:text-sky-400" />}
             <span className="truncate">{a.name}</span>
           </a>
           {onRemove && (
-            <button type="button" onClick={() => onRemove(a)} className="flex size-6 items-center justify-center border-l text-muted-foreground hover:text-red-600" aria-label={`Remove ${a.name}`}>
+            <button type="button" onClick={() => onRemove(a)} className="flex size-6 items-center justify-center border-l text-muted-foreground hover:text-red-600 dark:hover:text-red-400" aria-label={`Remove ${a.name}`}>
               <X className="size-3" />
             </button>
           )}
@@ -44,7 +44,7 @@ function OrderNumbers({ value, onChange }: { value: string[]; onChange: (v: stri
     setDraft('');
   };
   return (
-    <div className="flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border border-input bg-white px-2 py-1 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
+    <div className="flex min-h-9 flex-wrap items-center gap-1.5 rounded-lg border border-input bg-card px-2 py-1 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
       {value.map((o) => (
         <span key={o} className="inline-flex items-center gap-1 rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
           {o}
@@ -227,7 +227,7 @@ export function ServiceRecordDialog({ open, onOpenChange, onSaved, units, unitId
                     <FileText className="size-4 shrink-0 text-muted-foreground" />
                     <span className="min-w-0 flex-1 truncate">{f.name}</span>
                     <span className="text-xs text-muted-foreground">{formatFileSize(f.size)}</span>
-                    <button type="button" onClick={() => setFiles((p) => p.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-red-600" aria-label={`Remove ${f.name}`}>
+                    <button type="button" onClick={() => setFiles((p) => p.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-red-600 dark:hover:text-red-400" aria-label={`Remove ${f.name}`}>
                       <Trash2 className="size-3.5" />
                     </button>
                   </li>

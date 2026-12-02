@@ -5,10 +5,10 @@ import { FleetDonut, type DonutSlice } from './fleet-donut';
 /** Fleet Overview: donut of units by status with counts, percentages and a link to the fleet page. */
 export function FleetOverviewCard({ slices, total }: { slices: DonutSlice[]; total: number }) {
   return (
-    <section className="flex flex-col rounded-2xl border bg-white shadow-(--shadow-xs)">
+    <section className="flex flex-col rounded-2xl border bg-card shadow-(--shadow-xs)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-stone-100 text-stone-600 ring-1 ring-stone-600/15 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground ring-1 ring-foreground/10 ring-inset">
             <PieChart className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Fleet overview</h2>

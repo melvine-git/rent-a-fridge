@@ -37,7 +37,7 @@ export function SegmentedControl<T extends string>({
             className={cn(
               'inline-flex items-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
               size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-8 px-3 text-[13px]',
-              active ? 'bg-white text-foreground shadow-(--shadow-sm)' : 'text-muted-foreground hover:text-foreground'
+              active ? 'bg-card text-foreground shadow-(--shadow-sm)' : 'text-muted-foreground hover:text-foreground'
             )}
           >
             {opt.icon}
