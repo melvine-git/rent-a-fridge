@@ -19,7 +19,7 @@ export function ActionAlerts({ overdueBookings }: ActionAlertsProps) {
   if (visible.length === 0) return null;
 
   return (
-    <section className="overflow-hidden rounded-[var(--radius-lg)] border border-red-200 bg-white shadow-[var(--shadow-xs)]">
+    <section className="overflow-hidden rounded-[var(--radius-lg)] border border-red-200 bg-white shadow-(--shadow-xs)">
       <button
         onClick={() => setExpanded((e) => !e)}
         className="flex w-full items-center gap-3 bg-red-50/70 px-4 py-3 text-left"

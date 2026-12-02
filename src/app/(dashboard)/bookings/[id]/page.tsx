@@ -124,7 +124,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <div className="rounded-2xl border bg-white p-4 shadow-[var(--shadow-xs)]">
+        <div className="rounded-2xl border bg-white p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Hire period</span>
             <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red)">
@@ -136,7 +136,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
           </p>
           <p className="mt-1 truncate text-xs text-muted-foreground">{live.length > 1 ? 'Across all units' : 'Hire dates'}</p>
         </div>
-        <div className="rounded-2xl border bg-white p-4 shadow-[var(--shadow-xs)]">
+        <div className="rounded-2xl border bg-white p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">{live.length === 1 ? 'Unit' : 'Units'}</span>
             <span className="flex size-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
@@ -146,7 +146,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
           <p className="tabular mt-2 text-lg font-semibold text-foreground">{live.length}</p>
           <p className="font-mono-unit mt-1 truncate text-xs text-muted-foreground">{live.map((l) => l.unit.id).join(', ') || '—'}</p>
         </div>
-        <div className="rounded-2xl border bg-white p-4 shadow-[var(--shadow-xs)]">
+        <div className="rounded-2xl border bg-white p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Site power</span>
             <span className="flex size-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
@@ -156,7 +156,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
           <p className="mt-2 text-lg font-semibold text-foreground">{powerLabel(booking)}</p>
           <p className="mt-1 truncate text-xs text-muted-foreground">{booking.application || 'Application not specified'}</p>
         </div>
-        <div className="rounded-2xl border bg-white p-4 shadow-[var(--shadow-xs)]">
+        <div className="rounded-2xl border bg-white p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Quoted total</span>
             <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">

@@ -80,7 +80,7 @@ export function KpiDrilldown({ cards, variant = 'default' }: { cards: DrilldownC
               onClick={() => onClick(card)}
               aria-expanded={card.items.length === 1 ? undefined : isOpen}
               className={cn(
-                'surface group relative block p-4 text-left transition-shadow outline-none hover:shadow-[var(--shadow-md)] focus-visible:ring-2 focus-visible:ring-ring/40',
+                'surface group relative block p-4 text-left transition-shadow outline-none hover:shadow-(--shadow-md) focus-visible:ring-2 focus-visible:ring-ring/40',
                 isOpen && 'ring-2 ring-foreground/15'
               )}
             >

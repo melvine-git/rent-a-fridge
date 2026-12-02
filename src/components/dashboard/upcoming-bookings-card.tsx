@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, CalendarClock } from 'lucide-react';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { EmptyState } from '@/components/app/empty-state';
 import { formatDate } from '@/lib/format';
 import type { BookingStatus } from '@/types';
 
@@ -15,10 +16,10 @@ export interface UpcomingBookingRow {
 /** Card listing the next few upcoming bookings, one row per booking (multi-unit groups counted once). */
 export function UpcomingBookingsCard({ rows }: { rows: UpcomingBookingRow[] }) {
   return (
-    <section data-motion className="flex flex-col rounded-2xl border bg-white shadow-(--shadow-xs)">
+    <section className="flex flex-col rounded-2xl border bg-white shadow-(--shadow-xs)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-violet-50 text-violet-600 ring-1 ring-violet-600/15 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-stone-100 text-stone-600 ring-1 ring-stone-600/15 ring-inset">
             <CalendarClock className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Upcoming bookings</h2>
@@ -28,9 +29,12 @@ export function UpcomingBookingsCard({ rows }: { rows: UpcomingBookingRow[] }) {
         </Link>
       </header>
       {rows.length === 0 ? (
-        <p className="flex flex-1 items-center justify-center px-5 py-10 text-center text-sm text-muted-foreground">
-          No upcoming bookings. New ones will appear here.
-        </p>
+        <EmptyState
+          compact
+          icon={CalendarClock}
+          title="No upcoming bookings"
+          description="Confirmed bookings waiting for delivery will appear here."
+        />
       ) : (
         <ul className="divide-y">
           {rows.map((b) => (

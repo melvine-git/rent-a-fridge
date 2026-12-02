@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { readDb, writeDb } from './db';
 import { saveImage, saveFile, deleteImage, IMAGE_TYPES, MAX_UPLOAD_BYTES, DOCUMENT_TYPES, MAX_DOCUMENT_BYTES } from './uploads';
 import { formatAddress } from './format';
-import { nextServiceDate, COMPONENT_LABELS, bookingGroupStatus, quoteTotals } from './domain';
+import { nextServiceDate, COMPONENT_LABELS, bookingGroupStatus, quoteTotals, round2 } from './domain';
 import { parseCsv, textToRows } from './import-parse';
 import type { LineJob } from './hire-steps';
 import type {
@@ -1819,8 +1819,35 @@ export async function getDashboardData() {
     .sort((a, b) => b.at.localeCompare(a.at))
     .slice(0, 6);
 
+  // Business performance: billed revenue and booking count per month for the last 6 months.
+  // Revenue recognises each booking group in the month its first unit goes on hire.
+  const perfMonths: { key: string; label: string; revenue: number; bookings: number }[] = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() - i);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    perfMonths.push({ key, label: d.toLocaleDateString('en-GB', { month: 'short' }), revenue: 0, bookings: 0 });
+  }
+  const perfIndex = new Map(perfMonths.map((m, i) => [m.key, i]));
+  const perfGroups = new Map<string, Booking[]>();
+  for (const b of db.bookings) perfGroups.set(groupIdOf(b), [...(perfGroups.get(groupIdOf(b)) ?? []), b]);
+  for (const lines of perfGroups.values()) {
+    if (bookingGroupStatus(lines.map((l) => l.status)) === 'CANCELLED') continue;
+    const start = lines.map((l) => l.startDate).sort()[0];
+    const idx = perfIndex.get(start.slice(0, 7));
+    if (idx === undefined) continue;
+    const quote = lines.find((l) => l.quote)?.quote;
+    perfMonths[idx].revenue += quoteTotals(lines, quote).total;
+    perfMonths[idx].bookings += 1;
+  }
+  const performance = {
+    months: perfMonths.map((m) => ({ ...m, revenue: round2(m.revenue) })),
+  };
+
   return {
     activity,
+    performance,
     units: db.units,
     deliveries: details(
       db.bookings.filter((b) => b.status === 'CONFIRMED' && (b.startDate === todayStr || b.startDate === tomorrowStr))

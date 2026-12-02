@@ -299,7 +299,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
                     aria-pressed={active}
                     className={cn(
                       'flex min-w-[80px] flex-1 shrink-0 flex-col items-center rounded-2xl border px-1.5 py-2.5 whitespace-nowrap text-center transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
-                      active ? 'border-stone-900 bg-stone-900 text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]' : 'border-white/70 bg-white/85 backdrop-blur hover:bg-white hover:shadow-[var(--shadow-sm)]'
+                      active ? 'border-stone-900 bg-stone-900 text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]' : 'border-white/70 bg-white/85 backdrop-blur hover:bg-white hover:shadow-(--shadow-sm)'
                     )}
                   >
                     <span className={cn('text-[11px] font-medium', active ? 'text-white/70' : 'text-muted-foreground')}>
@@ -322,7 +322,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
 
       <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
         {/* Run */}
-        <section className="relative overflow-hidden rounded-2xl border bg-white shadow-[var(--shadow-xs)] lg:col-span-2">
+        <section className="relative overflow-hidden rounded-2xl border bg-white shadow-(--shadow-xs) lg:col-span-2">
           <header className="flex flex-wrap items-start justify-between gap-3 px-6 pt-5 pb-4">
             <div>
               <h2 className="text-lg font-semibold tracking-tight text-foreground">
@@ -436,7 +436,7 @@ function RoundButton({ icon: Icon, label, onClick, disabled }: { icon: LucideIco
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/90 text-foreground shadow-[var(--shadow-sm)] backdrop-blur transition-colors hover:bg-white disabled:opacity-40"
+      className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/90 text-foreground shadow-(--shadow-sm) backdrop-blur transition-colors hover:bg-white disabled:opacity-40"
     >
       <Icon className="size-4" />
     </button>
@@ -483,7 +483,7 @@ function EndOfRun({ title, text }: { title: string; text: string }) {
   return (
     <div className="relative mt-6 flex flex-col items-center gap-2 overflow-hidden px-6 pt-8 pb-12 text-center">
       <HeroScene className="opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_55%)] [&>div:first-child]:bg-none" />
-      <span className="relative flex size-11 items-center justify-center rounded-full border bg-white text-muted-foreground shadow-[var(--shadow-xs)]">
+      <span className="relative flex size-11 items-center justify-center rounded-full border bg-white text-muted-foreground shadow-(--shadow-xs)">
         <CalendarCheck className="size-5" />
       </span>
       <p className="relative text-[15px] font-semibold text-foreground">{title}</p>
@@ -549,7 +549,7 @@ function StopRow({
         className={cn(
           'flex min-w-0 flex-col gap-4 rounded-xl border p-4 text-left transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-ring/40 sm:flex-row',
           stop.overdue ? 'border-red-100 bg-red-50/50' : 'bg-white',
-          selected ? 'shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] ring-1 ring-red-200' : 'hover:shadow-[var(--shadow-sm)]'
+          selected ? 'shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] ring-1 ring-red-200' : 'hover:shadow-(--shadow-sm)'
         )}
       >
         <div className="min-w-0 flex-1 space-y-2">
@@ -614,7 +614,7 @@ function StopRow({
               onAction();
             }}
             className={cn(
-              'inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold text-white shadow-[var(--shadow-xs)] transition-colors sm:flex-none',
+              'inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold text-white shadow-(--shadow-xs) transition-colors sm:flex-none',
               isDelivery ? 'bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]' : 'bg-emerald-600 hover:bg-emerald-700'
             )}
           >
@@ -670,7 +670,7 @@ function DoneRow({ stop, selected, onSelect }: { stop: DoneStop; selected: boole
         aria-pressed={selected}
         className={cn(
           'flex min-w-0 flex-col gap-3 rounded-xl border bg-white p-4 text-left transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-ring/40 sm:flex-row sm:items-center',
-          selected ? 'shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] ring-1 ring-stone-300' : 'hover:shadow-[var(--shadow-sm)]'
+          selected ? 'shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] ring-1 ring-stone-300' : 'hover:shadow-(--shadow-sm)'
         )}
       >
         <div className="min-w-0 flex-1 space-y-1.5">
@@ -750,7 +750,7 @@ function VanLoad({
       : 'No stops left on this run';
 
   return (
-    <section className="h-fit overflow-hidden rounded-2xl border bg-white shadow-[var(--shadow-xs)]">
+    <section className="h-fit overflow-hidden rounded-2xl border bg-white shadow-(--shadow-xs)">
       <div className="flex items-center gap-3 border-b px-5 py-4">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[var(--brand-red)]">
           <Package className="size-5" />

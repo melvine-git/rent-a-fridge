@@ -66,6 +66,19 @@ export function formatRelativeDay(value: string | Date): string {
   return diff > 0 ? `in ${diff} days` : `${Math.abs(diff)} days ago`;
 }
 
+/** "just now", "12m ago", "3h ago", "2d ago" — for timestamps; dates fall back to formatDate. */
+export function formatTimeAgo(value: string | Date): string {
+  const then = toDate(value).getTime();
+  const mins = Math.max(0, Math.round((Date.now() - then) / 60_000));
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days}d ago`;
+  return formatDate(value);
+}
+
 export function initials(name: string): string {
   return name
     .split(/\s+/)

@@ -46,7 +46,7 @@ export function BookingsList({ list, today }: { list: BookingListItem[]; today: 
   }, [list, filter, query]);
 
   return (
-    <section className="overflow-hidden rounded-2xl border bg-white shadow-[var(--shadow-xs)]">
+    <section className="overflow-hidden rounded-2xl border bg-white shadow-(--shadow-xs)">
       <div className="flex flex-col gap-3 border-b px-4 py-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="scrollbar-none -mx-4 overflow-x-auto px-4 xl:mx-0 xl:px-0">
           <SegmentedControl

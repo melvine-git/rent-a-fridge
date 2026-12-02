@@ -73,7 +73,7 @@
   --chart-3: #2563EB;
   --chart-4: #7C3AED;
   --chart-5: #78716C;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --sidebar: #1C1917;
   --sidebar-foreground: #E7E5E4;
   --sidebar-primary: #E3000F;
@@ -294,30 +294,6 @@
   75% { transform: rotate(-4deg); }
 }
 
-/* Seamless belt/marquee loops: the track holds two identical copies, so
-   translating by -50% lands exactly on the second copy's start. */
-@keyframes marquee-x {
-  to { transform: translateX(-50%); }
-}
-@keyframes marquee-y {
-  to { transform: translateY(-50%); }
-}
-.animate-marquee-x {
-  animation: marquee-x 42s linear infinite;
-}
-.animate-marquee-y {
-  animation: marquee-y 40s linear infinite;
-}
-.marquee-viewport {
-  overflow: hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-x,
-  .animate-marquee-y {
-    animation: none;
-  }
-  .marquee-viewport {
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
+::selection {
+  background: rgb(227 0 15 / 0.14);
 }

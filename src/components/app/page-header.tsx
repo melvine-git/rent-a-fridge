@@ -32,7 +32,7 @@ export function PageHeader({ title, description, actions, breadcrumbs, meta, cla
           </nav>
         )}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+          <h1 className="text-[26px] leading-8 font-semibold tracking-[-0.02em] text-foreground">{title}</h1>
           {meta}
         </div>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}

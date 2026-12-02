@@ -21,7 +21,7 @@ interface AlertBannerProps {
 export function AlertBanner({ tone, icon: Icon, title, description, action, children, className }: AlertBannerProps) {
   const t = TONES[tone];
   return (
-    <section className={cn('overflow-hidden rounded-[var(--radius-lg)] border bg-white shadow-[var(--shadow-xs)]', t.wrap, className)}>
+    <section className={cn('overflow-hidden rounded-[var(--radius-lg)] border bg-white shadow-(--shadow-xs)', t.wrap, className)}>
       <div className={cn('flex items-center gap-3 px-4 py-3', t.head)}>
         <Icon className={cn('size-4 shrink-0', t.icon)} />
         <div className="min-w-0 flex-1">

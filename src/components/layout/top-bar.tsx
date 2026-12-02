@@ -86,7 +86,7 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
         {pathname !== '/bookings/new' && (
           <Link
             href="/bookings/new"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--brand-red)] px-3 text-sm font-medium text-white shadow-[var(--shadow-xs)] transition-colors hover:bg-[var(--brand-red-dark)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--brand-red)] px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-colors hover:bg-[var(--brand-red-dark)]"
           >
             <Plus className="size-4" />
             <span className="hidden sm:inline">New booking</span>

@@ -47,7 +47,7 @@ export function KpiCard({ label, value, hint, icon: Icon, tone = 'neutral', href
 
   const className = 'surface group relative block p-4 transition-shadow';
   return href ? (
-    <Link href={href} className={cn(className, 'hover:shadow-[var(--shadow-md)] focus-visible:ring-2 focus-visible:ring-ring/40 outline-none')}>
+    <Link href={href} className={cn(className, 'hover:shadow-(--shadow-md) focus-visible:ring-2 focus-visible:ring-ring/40 outline-none')}>
       {body}
     </Link>
   ) : (
