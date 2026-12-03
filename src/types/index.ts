@@ -257,6 +257,8 @@ export interface Admin {
   username: string;
   /** `scrypt:<salt>:<hash>` — never expose to the client */
   passwordHash: string;
+  /** `/api/uploads/...` URL of the profile photo, if any */
+  photoUrl?: string;
   createdAt: string;
 }
 
@@ -357,7 +359,7 @@ export interface AppNotification {
 export interface ShellData {
   counts: { deliveriesToday: number; collectionsDue: number; actionsOverdue: number; serviceDue: number };
   /** The signed-in operator shown in the top bar */
-  operator?: { name: string; role: string };
+  operator?: { name: string; role: string; photoUrl?: string };
   notifications: AppNotification[];
   searchIndex: { type: 'customer' | 'unit' | 'booking' | 'component' | 'service'; id: string; label: string; sublabel: string; keywords?: string; href: string }[];
 }

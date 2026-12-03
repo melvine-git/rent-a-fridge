@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
+import { deleteImage, IMAGE_TYPES, MAX_UPLOAD_BYTES, saveImage } from '@/lib/uploads';
 import {
   createSession,
   deleteAdmin,
@@ -72,7 +73,7 @@ export async function removeAdminAction(formData: FormData): Promise<void> {
   revalidatePath('/admins');
 }
 
-export async function updateCredentialsAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+export async function updateProfileAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const me = await getSessionAdmin();
   if (!me) redirect('/login');
 
@@ -82,8 +83,8 @@ export async function updateCredentialsAction(_prev: AuthFormState, formData: Fo
   const confirmPassword = str(formData, 'confirmPassword');
 
   if (username.length < 3) return { error: 'Username must be at least 3 characters.' };
-  if (!verifyPassword(currentPassword, me.passwordHash)) return { error: 'Current password is incorrect.' };
   if (newPassword) {
+    if (!verifyPassword(currentPassword, me.passwordHash)) return { error: 'Current password is incorrect.' };
     if (newPassword.length < 8) return { error: 'New password must be at least 8 characters.' };
     if (newPassword !== confirmPassword) return { error: 'New passwords do not match.' };
   }
@@ -93,7 +94,25 @@ export async function updateCredentialsAction(_prev: AuthFormState, formData: Fo
     return { error: 'An admin with that username already exists.' };
   }
 
-  await updateAdmin({ ...me, username, passwordHash: newPassword ? hashPassword(newPassword) : me.passwordHash });
-  revalidatePath('/admins');
-  return { success: 'Credentials updated.' };
+  // Optional profile photo — stored in the uploads bucket next to unit photos
+  let photoUrl = me.photoUrl;
+  const photo = formData.get('photo');
+  if (photo instanceof File && photo.size > 0) {
+    if (!IMAGE_TYPES[photo.type]) return { error: 'Profile photo must be a JPEG, PNG, WebP or GIF image.' };
+    if (photo.size > MAX_UPLOAD_BYTES) return { error: 'Profile photo must be under 8 MB.' };
+    photoUrl = await saveImage(['avatars'], Buffer.from(await photo.arrayBuffer()), photo.type);
+    if (me.photoUrl) await deleteImage(me.photoUrl);
+  }
+
+  await updateAdmin({ ...me, username, photoUrl, passwordHash: newPassword ? hashPassword(newPassword) : me.passwordHash });
+  revalidatePath('/', 'layout');
+  return { success: 'Profile updated.' };
+}
+
+export async function removeProfilePhotoAction(): Promise<void> {
+  const me = await getSessionAdmin();
+  if (!me) redirect('/login');
+  if (me.photoUrl) await deleteImage(me.photoUrl);
+  await updateAdmin({ ...me, photoUrl: undefined });
+  revalidatePath('/', 'layout');
 }

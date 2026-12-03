@@ -47,7 +47,7 @@ export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) 
         aria-haspopup="menu"
         className="flex h-9 items-center gap-2 rounded-full py-1 pr-3 pl-1 transition-colors hover:bg-muted"
       >
-        <Avatar name={name} size="sm" className="rounded-full" />
+        <Avatar name={name} src={operator?.photoUrl} size="sm" className="rounded-full" />
         <span className="hidden text-left md:block">
           <span className="block text-[13px] leading-tight font-medium text-foreground">{name}</span>
           <span className="block text-[11px] leading-tight text-muted-foreground">{role}</span>
@@ -65,7 +65,7 @@ export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) 
             <div className="text-xs text-muted-foreground">{role}</div>
           </div>
           <div className="mt-1.5 space-y-0.5">
-            <Link href="/admins" role="menuitem" onClick={() => setOpen(false)} className={itemCls}>
+            <Link href="/profile" role="menuitem" onClick={() => setOpen(false)} className={itemCls}>
               <UserRound className="size-4 text-pink-600 dark:text-pink-400" /> My Profile
             </Link>
             <Link href="/admins" role="menuitem" onClick={() => setOpen(false)} className={itemCls}>

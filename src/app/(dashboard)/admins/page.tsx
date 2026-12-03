@@ -9,11 +9,11 @@ export default async function AdminsPage() {
   const me = await getSessionAdmin();
   if (!me) redirect('/login');
 
-  const admins: AdminRow[] = (await listAdmins()).map((a) => ({ id: a.id, username: a.username, createdAt: a.createdAt }));
+  const admins: AdminRow[] = (await listAdmins()).map((a) => ({ id: a.id, username: a.username, photoUrl: a.photoUrl, createdAt: a.createdAt }));
   return (
     <div className="space-y-5 lg:space-y-6">
       <PageHeader title="Administrators" description="Manage who can sign in to the dashboard." />
-      <AdminsView admins={admins} meId={me.id} meUsername={me.username} />
+      <AdminsView admins={admins} meId={me.id} />
     </div>
   );
 }

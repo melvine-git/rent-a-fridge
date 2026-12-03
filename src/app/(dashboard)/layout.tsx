@@ -15,7 +15,7 @@ export default async function DashboardLayout({
 
   const data = await getShellData();
   return (
-    <Shell data={data} operator={{ name: admin.username, role: 'Administrator' }}>
+    <Shell data={data} operator={{ name: admin.username, role: 'Administrator', photoUrl: admin.photoUrl }}>
       {children}
     </Shell>
   );

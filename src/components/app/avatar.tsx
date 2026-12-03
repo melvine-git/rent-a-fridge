@@ -17,19 +17,26 @@ function hash(s: string) {
   return Math.abs(h);
 }
 
-export function Avatar({ name, size = 'md', className }: { name: string; size?: 'sm' | 'md' | 'lg'; className?: string }) {
+export function Avatar({ name, src, size = 'md', className }: { name: string; src?: string; size?: 'sm' | 'md' | 'lg'; className?: string }) {
+  const cls = cn(
+    'flex shrink-0 items-center justify-center overflow-hidden rounded-md font-semibold',
+    size === 'sm' && 'size-7 text-[11px]',
+    size === 'md' && 'size-9 text-xs',
+    size === 'lg' && 'size-12 text-sm',
+    !src && PALETTE[hash(name) % PALETTE.length],
+    className
+  );
+  if (src) {
+    return (
+      <span aria-hidden className={cls}>
+        {/* Small avatar thumbnails; plain img avoids next/image domain config for same-origin API routes */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" className="size-full object-cover" />
+      </span>
+    );
+  }
   return (
-    <span
-      aria-hidden
-      className={cn(
-        'flex shrink-0 items-center justify-center rounded-md font-semibold',
-        size === 'sm' && 'size-7 text-[11px]',
-        size === 'md' && 'size-9 text-xs',
-        size === 'lg' && 'size-12 text-sm',
-        PALETTE[hash(name) % PALETTE.length],
-        className
-      )}
-    >
+    <span aria-hidden className={cls}>
       {initials(name)}
     </span>
   );

@@ -19,6 +19,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   units: 'Fleet',
   maintenance: 'Maintenance',
   admins: 'Administrators',
+  profile: 'Profile',
   new: 'New booking',
 };
 
