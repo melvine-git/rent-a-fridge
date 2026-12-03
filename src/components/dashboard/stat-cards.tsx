@@ -15,10 +15,10 @@ export interface StatCardItem {
   trend?: { pct: number; label: string };
 }
 
-/** Statistic cards in a clean responsive grid — white surfaces, pink icon chips, optional trends. */
+/** Statistic cards in a 2-column grid — white surfaces, pink icon chips, optional trends. */
 export function StatCards({ items }: { items: StatCardItem[] }) {
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 xl:grid-cols-5">
+    <div className="grid h-full grid-cols-2 gap-3 lg:gap-4">
       {items.map((c) => (
         <Link
           key={c.key}

@@ -1,6 +1,5 @@
 import { getDashboardData, getShellData } from '@/lib/actions';
 import { StatCards, type StatCardItem } from '@/components/dashboard/stat-cards';
-import { QuickActions } from '@/components/dashboard/quick-actions';
 import { PerformanceCard } from '@/components/dashboard/performance-card';
 import { FleetOverviewCard } from '@/components/dashboard/fleet-overview-card';
 import { FleetManagement, type FleetRow } from '@/components/dashboard/fleet-management';
@@ -8,7 +7,7 @@ import { UpcomingBookingsCard, type UpcomingBookingRow } from '@/components/dash
 import { AttentionPanel } from '@/components/dashboard/attention-panel';
 import { RecentActivityCard } from '@/components/dashboard/recent-activity-card';
 import { bookingGroupStatus, unitDisplayStatus } from '@/lib/domain';
-import { Boxes, ChartLine, CircleCheck, KeyRound, Wrench } from 'lucide-react';
+import { Boxes, ChartLine, KeyRound, Wrench } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,7 +40,6 @@ export default async function DashboardPage() {
   const statItems: StatCardItem[] = [
     { key: 'total', label: 'Total units', sub: 'Fleet size', icon: Boxes, href: '/units', value: total },
     { key: 'onHire', label: 'On hire', sub: 'Out with customers', icon: KeyRound, href: '/units', value: onHire },
-    { key: 'available', label: 'Available', sub: 'Ready to deploy', icon: CircleCheck, href: '/units', value: available },
     { key: 'servicing', label: 'In service', sub: 'Maintenance & breakdown', icon: Wrench, href: '/maintenance', value: servicing },
     {
       key: 'revenue',
@@ -90,21 +88,24 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-5 lg:space-y-6">
-      <StatCards items={statItems} />
-
-      <QuickActions />
-
-      <PerformanceCard data={data.performance} kpis={performanceKpis} />
+      <div className="grid items-stretch gap-4 lg:grid-cols-5 lg:gap-6">
+        <div className="lg:col-span-3">
+          <StatCards items={statItems} />
+        </div>
+        <div className="lg:col-span-2">
+          <FleetOverviewCard slices={slices} total={units.length} />
+        </div>
+      </div>
 
       <div className="grid items-start gap-4 lg:grid-cols-5 lg:gap-6">
         <div className="space-y-4 lg:col-span-3 lg:space-y-5">
-          <FleetManagement rows={fleetRows} />
-          <FleetOverviewCard slices={slices} total={units.length} />
+          <PerformanceCard data={data.performance} kpis={performanceKpis} />
+          <RecentActivityCard items={data.activity} />
         </div>
         <div className="space-y-4 lg:col-span-2 lg:space-y-5">
+          <FleetManagement rows={fleetRows} />
           <UpcomingBookingsCard rows={upcomingRows} />
           <AttentionPanel items={attention} />
-          <RecentActivityCard items={data.activity} />
         </div>
       </div>
     </div>
