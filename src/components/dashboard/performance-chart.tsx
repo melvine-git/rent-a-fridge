@@ -170,7 +170,7 @@ export function PerformanceChart({ data }: { data: PerformanceData }) {
             ))}
 
             {/* per-point hover zones */}
-            {pts.map((p, i) => {
+            {pts.map((p) => {
               const w = (W - 2 * PAD_X) / rows.length;
               return (
                 <rect

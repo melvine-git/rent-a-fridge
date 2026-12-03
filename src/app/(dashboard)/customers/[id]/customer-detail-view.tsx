@@ -341,7 +341,7 @@ export function CustomerDetailView({
               href={`/bookings/new?customer=${encodeURIComponent(
                 customer.id
               )}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--brand-red)] px-3 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-red-dark)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] px-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
               <CalendarPlus className="size-4" />
               Book for customer
@@ -834,7 +834,7 @@ export function CustomerDetailView({
 
             <Button
               onClick={handleSaveEdit}
-              className="h-9 px-4 hover:bg-[var(--brand-red-dark)]"
+              className="h-9 px-4"
             >
               Save changes
             </Button>
@@ -935,7 +935,7 @@ export function CustomerDetailView({
 
             <Button
               onClick={handleAddAddress}
-              className="h-9 px-4 hover:bg-[var(--brand-red-dark)]"
+              className="h-9 px-4"
             >
               Add address
             </Button>
@@ -1073,7 +1073,7 @@ export function CustomerDetailView({
 
             <Button
               onClick={handleSavePreferences}
-              className="h-9 px-4 hover:bg-[var(--brand-red-dark)]"
+              className="h-9 px-4"
             >
               Save preferences
             </Button>

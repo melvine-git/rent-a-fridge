@@ -182,7 +182,7 @@ export function ImportDialog({ kind, open, onOpenChange, onDone }: { kind: Kind;
           <Button variant="outline" onClick={() => onOpenChange(false)} className="h-9 px-4">
             Close
           </Button>
-          <Button onClick={run} disabled={!ready.length || isSaving} className="h-9 gap-1.5 px-4 hover:bg-(--brand-red-dark)">
+          <Button onClick={run} disabled={!ready.length || isSaving} className="h-9 gap-1.5 px-4">
             {isSaving && <Loader2 className="animate-spin" />}
             {isSaving ? 'Importing…' : `Import ${ready.length} ${kind === 'customers' ? 'customers' : 'bookings'}`}
           </Button>

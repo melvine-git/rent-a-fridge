@@ -200,7 +200,7 @@ export function EditBookingSheet({
             <Button variant="outline" onClick={() => onOpenChange(false)} className="h-10 px-4">
               Cancel
             </Button>
-            <Button onClick={save} disabled={!canSave || isPending} className="h-10 flex-1 gap-1.5 font-semibold hover:bg-[var(--brand-red-dark)]">
+            <Button onClick={save} disabled={!canSave || isPending} className="h-10 flex-1 gap-1.5 font-semibold">
               {isPending && <Loader2 className="animate-spin" />}
               {isPending ? 'Saving…' : 'Save changes'}
             </Button>

@@ -95,12 +95,12 @@ export function BookingActions({ reference, lines, staff, units }: Props) {
         </button>
       )}
       {toDeliver.length > 0 && (
-        <Button onClick={() => setJob({ bookings: toDeliver, type: 'delivery', delivered })} className="h-9 gap-1.5 px-3 hover:bg-(--brand-red-dark)">
+        <Button onClick={() => setJob({ bookings: toDeliver, type: 'delivery', delivered })} className="h-9 gap-1.5 px-3">
           <Truck /> Record delivery
         </Button>
       )}
       {onHire.length > 0 && (
-        <Button onClick={() => setJob({ bookings: onHire, type: 'collection', delivered })} className="h-9 gap-1.5 bg-emerald-600 px-3 hover:bg-emerald-700">
+        <Button onClick={() => setJob({ bookings: onHire, type: 'collection', delivered })} className="h-9 gap-1.5 bg-emerald-600 bg-none px-3 hover:bg-emerald-700">
           <PackageCheck /> Record collection
         </Button>
       )}
@@ -145,7 +145,7 @@ export function BookingActions({ reference, lines, staff, units }: Props) {
             <Button variant="outline" onClick={() => setCancelOpen(false)} className="h-9 px-4">
               Keep booking
             </Button>
-            <Button onClick={doCancel} disabled={isCancelling} className="h-9 bg-red-600 px-4 hover:bg-red-700">
+            <Button onClick={doCancel} disabled={isCancelling} className="h-9 bg-red-600 bg-none px-4 hover:bg-red-700">
               {isCancelling ? 'Cancelling…' : 'Cancel booking'}
             </Button>
           </DialogFooter>

@@ -69,7 +69,7 @@ export function FleetManagement({ rows }: { rows: FleetRow[] }) {
             onClick={() => setTab(t.value)}
             className={cn(
               'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors sm:px-3',
-              tab === t.value ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              tab === t.value ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
             {t.value === 'all' ? (
@@ -80,7 +80,7 @@ export function FleetManagement({ rows }: { rows: FleetRow[] }) {
             ) : (
               t.label
             )}
-            <span className={cn('tabular rounded-full px-1.5 text-[11px] font-semibold', tab === t.value ? 'bg-background/15 text-background' : 'bg-muted text-muted-foreground')}>{t.count}</span>
+            <span className={cn('tabular rounded-full px-1.5 text-[11px] font-semibold', tab === t.value ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground')}>{t.count}</span>
           </button>
         ))}
       </div>

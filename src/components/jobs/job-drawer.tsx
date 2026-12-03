@@ -378,7 +378,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
           <Button
             onClick={handleConfirm}
             disabled={missing.length > 0 || isPending}
-            className={cn('h-10 flex-1 text-sm font-semibold', isDelivery ? 'hover:bg-[var(--brand-red-dark)]' : 'bg-emerald-600 hover:bg-emerald-700')}
+            className={cn('h-10 flex-1 text-sm font-semibold', isDelivery ? '' : 'bg-emerald-600 bg-none hover:bg-emerald-700')}
           >
             <CircleCheck />
             {isPending ? 'Confirming…' : `Confirm ${isDelivery ? 'delivery' : 'collection'}${active.length > 1 ? ` (${active.length} units)` : ''}`}

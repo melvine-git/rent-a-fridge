@@ -45,7 +45,7 @@ export default async function BookingsPage() {
         actions={
           <Link
             href="/bookings/new"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-(--brand-red) px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-colors hover:bg-(--brand-red-dark)"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-opacity hover:opacity-90"
           >
             <Plus className="size-4" />
             New booking

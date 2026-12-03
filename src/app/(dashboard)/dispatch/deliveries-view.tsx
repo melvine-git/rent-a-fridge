@@ -193,7 +193,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
       <section className="relative -mx-4 -mt-6 px-4 pt-6 pb-2 sm:-mx-6 sm:px-6 lg:-mx-8 lg:-mt-8 lg:px-8 lg:pt-8">
         <HeroScene image={heroImage} />
         <div className={cn('relative space-y-5', heroImage && 'xl:max-w-[68%]')}>
-          <div className={heroImage ? undefined : 'xl:max-w-[1000px]'}>
+          <div className={heroImage ? undefined : 'xl:max-w-250'}>
             <KpiDrilldown
               variant="hero"
               cards={[
@@ -281,7 +281,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
           {/* Day rail */}
           <div className="flex items-center gap-2">
             <RoundButton icon={ChevronLeft} label="Previous week" disabled={week === -WEEKS_BACK} onClick={() => setWeek((w) => Math.max(-WEEKS_BACK, w - 1))} />
-            <div className="flex flex-1 gap-2 overflow-x-auto py-1 [scrollbar-width:none]">
+            <div className="flex flex-1 gap-2 overflow-x-auto py-1 scrollbar-none">
               {days.map((d) => {
                 const isPast = d < today;
                 const list = isPast ? doneOn(d) : stopsOn(d);
@@ -298,11 +298,11 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
                     }}
                     aria-pressed={active}
                     className={cn(
-                      'flex min-w-[80px] flex-1 shrink-0 flex-col items-center rounded-2xl border px-1.5 py-2.5 whitespace-nowrap text-center transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
-                      active ? 'border-foreground/30 bg-foreground text-background shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]' : 'border-white/70 bg-white/85 backdrop-blur hover:bg-white hover:shadow-(--shadow-sm)'
+                      'flex min-w-20 flex-1 shrink-0 flex-col items-center rounded-2xl border px-1.5 py-2.5 whitespace-nowrap text-center transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
+                      active ? 'border-transparent bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]' : 'border-white/70 bg-white/85 backdrop-blur hover:bg-white hover:shadow-(--shadow-sm)'
                     )}
                   >
-                    <span className={cn('text-[11px] font-medium', active ? 'text-background/70' : 'text-muted-foreground')}>
+                    <span className={cn('text-[11px] font-medium', active ? 'text-white/75' : 'text-muted-foreground')}>
                       {d === today ? 'Today' : d === tomorrow ? 'Tomorrow' : dayLabel(d, { weekday: 'short' })}
                     </span>
                     <span className="tabular text-[13px] font-semibold">{d === today || d === tomorrow ? dayLabel(d, { weekday: 'short', day: 'numeric', month: 'short' }) : dayLabel(d, { day: 'numeric', month: 'short' })}</span>
@@ -357,7 +357,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
                   type="button"
                   onClick={() => (run.length < 2 && !editing ? needTwo('Edit run') : setEditing((e) => !e))}
                   title="Reorder the stops by hand"
-                  className={cn('inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors', editing ? 'border-foreground/30 bg-foreground text-background hover:bg-foreground' : 'bg-card hover:bg-muted')}
+                  className={cn('inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors', editing ? 'border-transparent bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' : 'bg-card hover:bg-muted')}
                 >
                   {editing ? <Check className="size-4" /> : <PencilLine className="size-4" />} {editing ? 'Done' : 'Edit run'}
                 </button>
@@ -387,7 +387,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
           ) : (
             <>
               <ol className="relative space-y-3 px-4 pt-5 sm:px-6">
-                <span className="absolute top-8 bottom-6 left-[62px] hidden w-0.5 rounded-full sm:block bg-gradient-to-b from-[var(--brand-red)] via-red-200 to-transparent" aria-hidden />
+                <span className="absolute top-8 bottom-6 left-15.5 hidden w-0.5 rounded-full sm:block bg-linear-to-b from-(--brand-red) via-red-200 to-transparent" aria-hidden />
                 {run.map((s, i) => (
                   <StopRow
                     key={s.key}
@@ -455,7 +455,7 @@ function Stepper({ stop, jobs, today, tomorrow }: { stop: Stop; jobs: Record<str
             <li key={s.title} className="relative flex flex-col items-center text-center">
               {next && (
                 <span
-                  className={cn('absolute top-[11px] left-1/2 h-0.5 w-full', next.state === 'done' ? 'bg-foreground' : next.state === 'current' ? 'bg-[var(--brand-red)]' : 'bg-muted')}
+                  className={cn('absolute top-2.75 left-1/2 h-0.5 w-full', next.state === 'done' ? 'bg-foreground' : next.state === 'current' ? 'bg-(--brand-red)' : 'bg-muted')}
                   aria-hidden
                 />
               )}
@@ -463,14 +463,14 @@ function Stepper({ stop, jobs, today, tomorrow }: { stop: Stop; jobs: Record<str
                 className={cn(
                   'relative z-10 flex size-6 items-center justify-center rounded-full',
                   s.state === 'done' && 'bg-foreground text-background',
-                  s.state === 'current' && 'border-2 border-[var(--brand-red)] bg-card',
+                  s.state === 'current' && 'border-2 border-(--brand-red) bg-card',
                   s.state === 'todo' && 'border-2 border-border bg-card'
                 )}
               >
                 {s.state === 'done' && <Check className="size-3.5" strokeWidth={3} />}
               </span>
-              <span className={cn('mt-2 px-1 text-[11px] leading-tight font-semibold sm:text-xs', s.state === 'current' ? 'text-[var(--brand-red)]' : s.state === 'todo' ? 'text-muted-foreground' : 'text-foreground')}>{s.title}</span>
-              <span className={cn('tabular mt-0.5 text-[10.5px] sm:text-[11px]', s.state === 'current' ? 'font-medium text-[var(--brand-red)]' : 'text-muted-foreground')}>{s.time}</span>
+              <span className={cn('mt-2 px-1 text-[11px] leading-tight font-semibold sm:text-xs', s.state === 'current' ? 'text-(--brand-red)' : s.state === 'todo' ? 'text-muted-foreground' : 'text-foreground')}>{s.title}</span>
+              <span className={cn('tabular mt-0.5 text-[10.5px] sm:text-[11px]', s.state === 'current' ? 'font-medium text-(--brand-red)' : 'text-muted-foreground')}>{s.time}</span>
             </li>
           );
         })}
@@ -482,7 +482,7 @@ function Stepper({ stop, jobs, today, tomorrow }: { stop: Stop; jobs: Record<str
 function EndOfRun({ title, text }: { title: string; text: string }) {
   return (
     <div className="relative mt-6 flex flex-col items-center gap-2 overflow-hidden px-6 pt-8 pb-12 text-center">
-      <HeroScene className="opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_55%)] [&>div:first-child]:bg-none" />
+      <HeroScene className="opacity-60 mask-[linear-gradient(to_bottom,transparent,black_55%)] [&>div:first-child]:bg-none" />
       <span className="relative flex size-11 items-center justify-center rounded-full border bg-card text-muted-foreground shadow-(--shadow-xs)">
         <CalendarCheck className="size-5" />
       </span>
@@ -524,8 +524,8 @@ function StopRow({
     <li className="relative grid grid-cols-[48px_minmax(0,1fr)] gap-x-3 sm:grid-cols-[56px_minmax(0,1fr)] sm:gap-x-4">
       {/* Time + sequence on the run line */}
       <div className="flex flex-col items-center gap-1.5 pt-3">
-        <span className={cn('tabular rounded-md px-2 py-0.5 text-[13px] font-semibold', hot ? 'bg-red-50 dark:bg-red-500/15 text-[var(--brand-red)] ring-1 ring-red-200 dark:ring-red-400/30' : 'bg-muted text-foreground')}>{stop.time ?? 'Any'}</span>
-        <span className={cn('relative z-10 flex size-3.5 items-center justify-center rounded-full border-2 bg-card', hot ? 'border-[var(--brand-red)]' : 'border-border')} />
+        <span className={cn('tabular rounded-md px-2 py-0.5 text-[13px] font-semibold', hot ? 'bg-red-50 dark:bg-red-500/15 text-(--brand-red) ring-1 ring-red-200 dark:ring-red-400/30' : 'bg-muted text-foreground')}>{stop.time ?? 'Any'}</span>
+        <span className={cn('relative z-10 flex size-3.5 items-center justify-center rounded-full border-2 bg-card', hot ? 'border-(--brand-red)' : 'border-border')} />
         {editing ? (
           <span className="flex flex-col gap-0.5">
             <button type="button" onClick={onUp} disabled={!onUp} aria-label="Move up" className="flex size-6 items-center justify-center rounded-md border bg-card hover:bg-muted disabled:opacity-30">
@@ -607,7 +607,7 @@ function StopRow({
           )}
         </div>
 
-        <div className="flex shrink-0 items-start gap-2 sm:w-[140px] sm:flex-col sm:items-stretch">
+        <div className="flex shrink-0 items-start gap-2 sm:w-35 sm:flex-col sm:items-stretch">
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -615,7 +615,7 @@ function StopRow({
             }}
             className={cn(
               'inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold text-white shadow-(--shadow-xs) transition-colors sm:flex-none',
-              isDelivery ? 'bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]' : 'bg-emerald-600 hover:bg-emerald-700'
+              isDelivery ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] hover:opacity-90' : 'bg-emerald-600 hover:bg-emerald-700'
             )}
           >
             {isDelivery ? <Truck className="size-4" /> : <PackageCheck className="size-4" />}
@@ -752,7 +752,7 @@ function VanLoad({
   return (
     <section className="h-fit overflow-hidden rounded-2xl border bg-card shadow-(--shadow-xs)">
       <div className="flex items-center gap-3 border-b px-5 py-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-50 dark:bg-red-500/15 text-[var(--brand-red)]">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-50 dark:bg-red-500/15 text-(--brand-red)">
           <Package className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
@@ -812,7 +812,7 @@ function VanLoad({
           <span
             className={cn(
               'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold',
-              status === 'In progress' ? 'bg-red-50 dark:bg-red-500/15 text-[var(--brand-red)]' : status === 'Complete' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-muted text-muted-foreground'
+              status === 'In progress' ? 'bg-red-50 dark:bg-red-500/15 text-(--brand-red)' : status === 'Complete' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-muted text-muted-foreground'
             )}
           >
             {status}

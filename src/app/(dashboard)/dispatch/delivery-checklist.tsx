@@ -252,7 +252,7 @@ export function DeliveryChecklistComponent({ docket, onComplete }: DeliveryCheck
       <Button
         onClick={handleComplete}
         disabled={isSubmitting || !signedBy || completed}
-        className="h-10 w-full gap-1.5 font-semibold hover:bg-[var(--brand-red-dark)]"
+        className="h-10 w-full gap-1.5 font-semibold"
       >
         {isSubmitting && <Loader2 className="animate-spin" />}
         {completed ? 'Already completed' : isSubmitting ? 'Completing…' : `Complete ${docket.type === 'DELIVERY' ? 'delivery' : 'collection'}`}

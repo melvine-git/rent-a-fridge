@@ -630,7 +630,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
               <div className="flex gap-2 border-t px-5 py-4">
                 <Link
                   href={`/bookings/${selectedRef}`}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md bg-(--brand-red) text-sm font-medium text-white hover:bg-(--brand-red-dark)"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-sm font-medium text-white transition-opacity hover:opacity-90"
                 >
                   Open booking <ArrowUpRight className="size-4" />
                 </Link>

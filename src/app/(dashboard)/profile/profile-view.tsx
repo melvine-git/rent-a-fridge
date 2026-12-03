@@ -121,7 +121,7 @@ export function ProfileView({ username, photoUrl }: { username: string; photoUrl
             <div className="flex-1">
               <Feedback state={state} />
             </div>
-            <Button type="submit" disabled={pending} className="bg-(--brand-red) text-white hover:bg-(--brand-red-dark)">
+            <Button type="submit" disabled={pending}>
               {pending ? 'Saving…' : 'Save changes'}
             </Button>
           </div>

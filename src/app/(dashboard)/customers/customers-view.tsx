@@ -259,7 +259,7 @@ export function CustomersView({
 
             <Button
               onClick={() => setIsDialogOpen(true)}
-              className="h-9 gap-2 px-3.5 hover:bg-(--brand-red-dark)"
+              className="h-9 gap-2 px-3.5"
             >
               <Plus className="size-4" />
               Add customer
@@ -613,7 +613,7 @@ export function CustomersView({
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-9 gap-2 px-4 hover:bg-(--brand-red-dark)"
+                className="h-9 gap-2 px-4"
               >
                 {isSubmitting ? (
                   'Adding…'

@@ -256,7 +256,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             <Button variant="outline" onClick={() => setServiceDialog({ key: Date.now() })} className="h-9 bg-card px-3">
               Log repair
             </Button>
-            <Button onClick={() => saveBreakdown(null)} className="h-9 bg-emerald-600 px-3 hover:bg-emerald-700">
+            <Button onClick={() => saveBreakdown(null)} className="h-9 bg-emerald-600 bg-none px-3 hover:bg-emerald-700">
               Mark fixed
             </Button>
           </div>
@@ -650,7 +650,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
 
       <Button
         onClick={handleSaveEdit}
-        className="h-9 rounded-lg bg-(--brand-red) px-5 text-sm font-medium text-white shadow-sm transition hover:bg-(--brand-red-dark)"
+        className="h-9 rounded-lg bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] px-5 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90"
       >
         Save changes
       </Button>
@@ -720,7 +720,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             <Button variant="outline" onClick={() => setShowSpecsEdit(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button onClick={handleSaveSpecs} className="h-9 px-4 hover:bg-(--brand-red-dark)">
+            <Button onClick={handleSaveSpecs} className="h-9 px-4">
               Save specifications
             </Button>
           </DialogFooter>
@@ -776,7 +776,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             <Button variant="outline" onClick={() => setShowAddBOM(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button onClick={handleSaveBOM} className="h-9 px-4 hover:bg-(--brand-red-dark)">
+            <Button onClick={handleSaveBOM} className="h-9 px-4">
               {editingBOM ? 'Save changes' : 'Add component'}
             </Button>
           </DialogFooter>
@@ -796,7 +796,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             <Button variant="outline" onClick={() => setDeleteOpen(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button onClick={handleDeleteUnit} className="h-9 bg-red-600 px-4 hover:bg-red-700">
+            <Button onClick={handleDeleteUnit} className="h-9 bg-red-600 bg-none px-4 hover:bg-red-700">
               Delete unit
             </Button>
           </DialogFooter>
@@ -837,7 +837,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             <Button variant="outline" onClick={() => setBreakdownOpen(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button onClick={() => saveBreakdown(breakdownNotes)} className="h-9 bg-red-600 px-4 hover:bg-red-700">
+            <Button onClick={() => saveBreakdown(breakdownNotes)} className="h-9 bg-red-600 bg-none px-4 hover:bg-red-700">
               Mark as breakdown
             </Button>
           </DialogFooter>
@@ -865,7 +865,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             <Button variant="outline" onClick={() => setScheduleOpen(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button onClick={() => saveSchedule(scheduleDate)} disabled={!scheduleDate} className="h-9 px-4 hover:bg-(--brand-red-dark)">
+            <Button onClick={() => saveSchedule(scheduleDate)} disabled={!scheduleDate} className="h-9 px-4">
               Save date
             </Button>
           </DialogFooter>

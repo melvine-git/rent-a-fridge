@@ -525,7 +525,7 @@ export function NewBookingForm({ customers, allUnits, initialCustomerId, initial
             <Button type="button" variant="outline" onClick={() => router.back()} className="h-10 px-4">
               Cancel
             </Button>
-            <Button type="submit" disabled={isSubmitting || !ready} className="h-10 flex-1 gap-1.5 font-semibold hover:bg-[var(--brand-red-dark)]">
+            <Button type="submit" disabled={isSubmitting || !ready} className="h-10 flex-1 gap-1.5 font-semibold">
               {isSubmitting ? <Loader2 className="animate-spin" /> : <CalendarRange />}
               {isSubmitting ? 'Creating…' : 'Create booking'}
             </Button>
@@ -545,7 +545,7 @@ export function NewBookingForm({ customers, allUnits, initialCustomerId, initial
             <Button type="button" variant="outline" onClick={() => setShowNewCustomerDialog(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button type="button" onClick={handleAddCustomer} disabled={isAddingCustomer} className="h-9 px-4 hover:bg-[var(--brand-red-dark)]">
+            <Button type="button" onClick={handleAddCustomer} disabled={isAddingCustomer} className="h-9 px-4">
               {isAddingCustomer ? 'Adding…' : 'Add customer'}
             </Button>
           </DialogFooter>
@@ -571,7 +571,7 @@ export function NewBookingForm({ customers, allUnits, initialCustomerId, initial
             <Button type="button" variant="outline" onClick={() => setShowNewAddressDialog(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button type="button" onClick={handleAddAddress} className="h-9 px-4 hover:bg-[var(--brand-red-dark)]">
+            <Button type="button" onClick={handleAddAddress} className="h-9 px-4">
               Save address
             </Button>
           </DialogFooter>

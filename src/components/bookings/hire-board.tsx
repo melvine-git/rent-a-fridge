@@ -131,7 +131,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
               className={cn(
                 "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium whitespace-nowrap transition-colors",
                 status === p.value
-                  ? "bg-foreground text-background"
+                  ? "bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white"
                   : "border bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
@@ -140,7 +140,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
                 className={cn(
                   "tabular rounded-full px-1.5 text-[11px] font-semibold",
                   status === p.value
-                    ? "bg-background/15 text-background"
+                    ? "bg-white/20 text-white"
                     : "bg-muted text-muted-foreground",
                 )}
               >
@@ -165,7 +165,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
                   className={cn(
                     "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors",
                     active
-                      ? "border-foreground/30 bg-foreground text-background"
+                      ? "border-transparent bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white"
                       : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >

@@ -156,7 +156,7 @@ export function MaintenanceView({
           { value: 'datalogger', label: 'Data loggers' },
         ]}
         trailing={
-          <Button onClick={() => openDialog()} className="h-8 gap-1.5 px-3 hover:bg-[var(--brand-red-dark)]">
+          <Button onClick={() => openDialog()} className="h-8 gap-1.5 px-3">
             <Plus /> Log service
           </Button>
         }

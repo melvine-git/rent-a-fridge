@@ -25,12 +25,12 @@ export function TabBar<T extends string>({ value, onChange, tabs, className, tra
               onClick={() => onChange(t.value)}
               className={cn(
                 'flex items-center gap-2 border-b-2 pt-1 pb-2.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:text-foreground',
-                active ? 'border-[var(--brand-red)] text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+                active ? 'border-(--brand-red) text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
               )}
             >
               {t.label}
               {t.count !== undefined && (
-                <span className={cn('tabular rounded px-1.5 py-px text-xs', active ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground')}>
+                <span className={cn('tabular rounded px-1.5 py-px text-xs', active ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' : 'bg-muted text-muted-foreground')}>
                   {t.count}
                 </span>
               )}

@@ -157,7 +157,7 @@ export function ServiceableComponents({ components }: { components: ServiceableC
             <Button variant="outline" onClick={() => setDraft(null)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button onClick={save} disabled={isSaving || !draft?.name.trim()} className="h-9 px-4 hover:bg-[var(--brand-red-dark)]">
+            <Button onClick={save} disabled={isSaving || !draft?.name.trim()} className="h-9 px-4">
               {isSaving ? 'Saving…' : 'Save'}
             </Button>
           </DialogFooter>
@@ -174,7 +174,7 @@ export function ServiceableComponents({ components }: { components: ServiceableC
             <Button variant="outline" onClick={() => setConfirmDelete(null)} className="h-9 px-4">
               Keep
             </Button>
-            <Button onClick={remove} disabled={isSaving} className="h-9 bg-red-600 px-4 hover:bg-red-700">
+            <Button onClick={remove} disabled={isSaving} className="h-9 bg-red-600 bg-none px-4 hover:bg-red-700">
               Remove
             </Button>
           </DialogFooter>

@@ -47,7 +47,7 @@ export function LoginForm() {
             </p>
           )}
 
-          <Button type="submit" size="lg" disabled={pending} className="h-10 w-full bg-(--brand-red) text-white hover:bg-(--brand-red-dark)">
+          <Button type="submit" size="lg" disabled={pending} className="h-10 w-full">
             {pending ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>

@@ -100,7 +100,7 @@ export function AdminsView({ admins, meId }: { admins: AdminRow[]; meId: string 
             <p className="text-xs text-muted-foreground">Minimum 8 characters. Share it with the new admin securely.</p>
           </div>
           <Feedback state={addState} />
-          <Button type="submit" disabled={addPending} className="bg-(--brand-red) text-white hover:bg-(--brand-red-dark)">
+          <Button type="submit" disabled={addPending}>
             {addPending ? 'Adding…' : 'Add administrator'}
           </Button>
         </form>

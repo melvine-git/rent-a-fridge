@@ -84,12 +84,12 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
                 className={cn(
                   'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowraptransition-colors',
                   filter === c.value 
-                  ? 'bg-foreground text-background' 
+                  ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' 
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >
                 {c.label}
-                <span className={cn('tabular rounded-full px-1.5 text-[11px] font-semibold', filter === c.value ? 'bg-background/15 text-background' : 'bg-muted text-muted-foreground')}>{c.count}</span>
+                <span className={cn('tabular rounded-full px-1.5 text-[11px] font-semibold', filter === c.value ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground')}>{c.count}</span>
               </button>
             ))}
           </div>
