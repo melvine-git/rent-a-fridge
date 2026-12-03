@@ -26,12 +26,35 @@ const RANGES: { id: Range; label: string; noun: string }[] = [
   { id: 'years', label: 'Years', noun: 'year' },
 ];
 
-const compactGBP = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', notation: 'compact', maximumFractionDigits: 1 });
+const W = 640;
+const H = 180;
+const PAD_X = 12;
+const PAD_TOP = 14;
+const PAD_BOTTOM = 26;
+const GREEN = '#16A34A';
+
+/** Catmull-Rom → cubic bezier smoothing for a gentle line curve. */
+function smoothPath(pts: { x: number; y: number }[]): string {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1x = p1.x + (p2.x - p0.x) / 6;
+    const c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6;
+    const c2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
+  }
+  return d;
+}
 
 /**
- * Interactive revenue chart with a Weeks / Months / Years selector.
- * CSS bar columns with a hover tooltip (revenue + bookings); bars animate
- * subtly when the timeline changes. Current period is highlighted in brand red.
+ * Revenue line chart with a Weeks / Months / Years selector. Green line over a
+ * low-opacity green gradient area; hover shows a pinned readout. Animates
+ * subtly when the timeline changes.
  */
 export function PerformanceChart({ data }: { data: PerformanceData }) {
   const [range, setRange] = useState<Range>('months');
@@ -41,6 +64,16 @@ export function PerformanceChart({ data }: { data: PerformanceData }) {
   const noun = RANGES.find((r) => r.id === range)!.noun;
   const max = Math.max(...rows.map((m) => m.revenue), 1);
   const active = rows.find((m) => m.key === hovered) ?? null;
+
+  const innerH = H - PAD_TOP - PAD_BOTTOM;
+  const pts = rows.map((m, i) => ({
+    ...m,
+    x: PAD_X + (i * (W - 2 * PAD_X)) / Math.max(rows.length - 1, 1),
+    y: PAD_TOP + innerH - (m.revenue / max) * innerH,
+  }));
+  const line = smoothPath(pts);
+  const area = `${line} L ${pts[pts.length - 1]?.x ?? PAD_X} ${H - PAD_BOTTOM} L ${pts[0]?.x ?? PAD_X} ${H - PAD_BOTTOM} Z`;
+  const activePt = pts.find((p) => p.key === hovered) ?? null;
 
   return (
     <div>
@@ -56,7 +89,7 @@ export function PerformanceChart({ data }: { data: PerformanceData }) {
               {active.bookings} {active.bookings === 1 ? 'booking' : 'bookings'}
             </p>
           ) : (
-            <p className="truncate text-xs text-muted-foreground">Hover a {noun} for details</p>
+            <p className="truncate text-xs text-muted-foreground">Hover the chart for details</p>
           )}
         </div>
 
@@ -89,53 +122,72 @@ export function PerformanceChart({ data }: { data: PerformanceData }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.18 }}
-          className="flex h-40 items-end gap-1 border-b border-border/70 sm:gap-2"
+          onMouseLeave={() => setHovered(null)}
         >
-          {rows.map((m, i) => {
-            const current = i === rows.length - 1;
-            const pct = m.revenue > 0 ? Math.max((m.revenue / max) * 100, 3) : 0;
-            return (
-              <button
-                key={m.key}
-                type="button"
-                onMouseEnter={() => setHovered(m.key)}
-                onMouseLeave={() => setHovered(null)}
-                onFocus={() => setHovered(m.key)}
-                onBlur={() => setHovered(null)}
-                aria-label={`${m.label}: ${GBP.format(m.revenue)}, ${m.bookings} bookings`}
-                className="group flex h-full min-w-0 flex-1 flex-col justify-end outline-none"
+          <svg viewBox={`0 0 ${W} ${H}`} className="block h-44 w-full" role="img" aria-label={`Revenue by ${noun}`}>
+            <defs>
+              <linearGradient id="rev-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={GREEN} stopOpacity="0.25" />
+                <stop offset="100%" stopColor={GREEN} stopOpacity="0" />
+              </linearGradient>
+            </defs>
+
+            {/* baseline */}
+            <line x1={PAD_X} y1={H - PAD_BOTTOM} x2={W - PAD_X} y2={H - PAD_BOTTOM} stroke="var(--border)" strokeWidth="1" />
+
+            <motion.path d={area} fill="url(#rev-gradient)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }} />
+            <motion.path
+              d={line}
+              fill="none"
+              stroke={GREEN}
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.9, ease: 'easeOut' }}
+            />
+
+            {/* hovered point */}
+            {activePt && (
+              <>
+                <line x1={activePt.x} y1={activePt.y} x2={activePt.x} y2={H - PAD_BOTTOM} stroke={GREEN} strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 3" />
+                <circle cx={activePt.x} cy={activePt.y} r="4.5" fill={GREEN} stroke="var(--card)" strokeWidth="2" />
+              </>
+            )}
+
+            {/* x labels */}
+            {pts.map((p) => (
+              <text
+                key={p.key}
+                x={p.x}
+                y={H - 8}
+                textAnchor="middle"
+                className={cn('fill-(--muted-foreground) text-[10px]', p.key === hovered && 'font-semibold')}
+                style={{ fontWeight: p.key === hovered ? 600 : 400 }}
               >
-                <span
-                  className={cn(
-                    'mb-1.5 block truncate text-center text-[10px] font-medium tabular transition-colors',
-                    hovered === m.key || current ? 'text-foreground' : 'text-muted-foreground/60'
-                  )}
+                {p.label}
+              </text>
+            ))}
+
+            {/* per-point hover zones */}
+            {pts.map((p, i) => {
+              const w = (W - 2 * PAD_X) / rows.length;
+              return (
+                <rect
+                  key={`hit-${p.key}`}
+                  x={p.x - w / 2}
+                  y={0}
+                  width={w}
+                  height={H - PAD_BOTTOM}
+                  fill="transparent"
+                  onMouseEnter={() => setHovered(p.key)}
+                  onFocus={() => setHovered(p.key)}
                 >
-                  {m.revenue > 0 ? compactGBP.format(m.revenue) : '—'}
-                </span>
-                <motion.span
-                  initial={{ scaleY: 0 }}
-                  animate={{ scaleY: 1 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 + i * 0.04 }}
-                  style={{ height: m.revenue === 0 ? '2px' : `${pct}%`, transformOrigin: 'bottom' }}
-                  className={cn(
-                    'block w-full rounded-t-md transition-colors',
-                    m.revenue === 0
-                      ? 'h-0.5 bg-muted'
-                      : current
-                        ? 'bg-(--brand-red) group-hover:bg-(--brand-red-dark)'
-                        : 'bg-muted-foreground/35 group-hover:bg-muted-foreground/55'
-                  )}
-                />
-                <span className={cn('mt-1.5 truncate text-center text-[11px]', current ? 'font-semibold text-foreground' : 'text-muted-foreground')}>
-                  {m.label}
-                </span>
-                <span className="truncate text-center text-[10px] text-muted-foreground/70 tabular">
-                  {m.bookings} {m.bookings === 1 ? 'bk' : 'bks'}
-                </span>
-              </button>
-            );
-          })}
+                  <title>{`${p.label}: ${GBP.format(p.revenue)}, ${p.bookings} bookings`}</title>
+                </rect>
+              );
+            })}
+          </svg>
         </motion.div>
       </AnimatePresence>
 
