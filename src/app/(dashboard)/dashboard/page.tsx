@@ -1,4 +1,6 @@
 import { getDashboardData, getShellData } from '@/lib/actions';
+import { getSessionAdmin } from '@/lib/auth';
+import { greeting } from '@/lib/format';
 import { StatCards, type StatCardItem } from '@/components/dashboard/stat-cards';
 import { PerformanceCard } from '@/components/dashboard/performance-card';
 import { FleetOverviewCard } from '@/components/dashboard/fleet-overview-card';
@@ -12,7 +14,7 @@ import { Boxes, ChartLine, KeyRound, Wrench } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
-  const [data, shell] = await Promise.all([getDashboardData(), getShellData()]);
+  const [data, shell, admin] = await Promise.all([getDashboardData(), getShellData(), getSessionAdmin()]);
   const { units, upcoming, today } = data;
 
   // Fleet statistics — counted from live unit records and their display status
@@ -88,21 +90,23 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-5 lg:space-y-6">
-      <div className="grid items-stretch gap-4 lg:grid-cols-5 lg:gap-6">
-        <div className="lg:col-span-3">
-          <StatCards items={statItems} />
+      <section className="rounded-4xl bg-gradient-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] p-5 shadow-(--shadow-md) sm:p-6">
+        <div className="mb-5">
+          <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+            {greeting()}{admin ? `, ${admin.username}` : ''}
+          </h2>
+          <p className="mt-1 text-sm text-white/75">Here&apos;s what&apos;s going on today.</p>
         </div>
-        <div className="lg:col-span-2">
-          <FleetOverviewCard slices={slices} total={units.length} />
-        </div>
-      </div>
+        <StatCards items={statItems} />
+      </section>
 
-      <div className="grid items-start gap-4 lg:grid-cols-5 lg:gap-6">
-        <div className="space-y-4 lg:col-span-3 lg:space-y-5">
+      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
+        <div className="space-y-4 lg:space-y-5">
           <PerformanceCard data={data.performance} kpis={performanceKpis} />
+          <FleetOverviewCard slices={slices} total={units.length} />
           <RecentActivityCard items={data.activity} />
         </div>
-        <div className="space-y-4 lg:col-span-2 lg:space-y-5">
+        <div className="space-y-4 lg:space-y-5">
           <FleetManagement rows={fleetRows} />
           <UpcomingBookingsCard rows={upcomingRows} />
           <AttentionPanel items={attention} />

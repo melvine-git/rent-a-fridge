@@ -38,7 +38,7 @@ export function ProfileView({ username, photoUrl }: { username: string; photoUrl
       {/* Profile photo */}
       <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) lg:col-span-2">
         <header className="flex items-center gap-2.5 border-b px-5 py-4">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 ring-1 ring-pink-600/20 ring-inset dark:text-pink-400 dark:ring-pink-400/25">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600 ring-1 ring-blue-600/20 ring-inset dark:text-blue-400 dark:ring-blue-400/25">
             <ImagePlus className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Profile photo</h2>
@@ -71,7 +71,7 @@ export function ProfileView({ username, photoUrl }: { username: string; photoUrl
       {/* Details + password */}
       <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) lg:col-span-3">
         <header className="flex items-center gap-2.5 border-b px-5 py-4">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 ring-1 ring-pink-600/20 ring-inset dark:text-pink-400 dark:ring-pink-400/25">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600 ring-1 ring-blue-600/20 ring-inset dark:text-blue-400 dark:ring-blue-400/25">
             <UserRound className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Account details</h2>

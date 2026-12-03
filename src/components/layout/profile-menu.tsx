@@ -66,10 +66,10 @@ export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) 
           </div>
           <div className="mt-1.5 space-y-0.5">
             <Link href="/profile" role="menuitem" onClick={() => setOpen(false)} className={itemCls}>
-              <UserRound className="size-4 text-pink-600 dark:text-pink-400" /> My Profile
+              <UserRound className="size-4 text-blue-600 dark:text-blue-400" /> My Profile
             </Link>
             <Link href="/admins" role="menuitem" onClick={() => setOpen(false)} className={itemCls}>
-              <Settings className="size-4 text-pink-600 dark:text-pink-400" /> Account Settings
+              <Settings className="size-4 text-blue-600 dark:text-blue-400" /> Account Settings
             </Link>
             <div className="border-t pt-1.5">
               <button

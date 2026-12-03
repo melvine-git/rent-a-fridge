@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import type { AppNotification } from '@/types';
 import { useMergedNotifications } from '@/components/notifications/notification-overrides';
 
-const NEUTRAL_ICON = 'bg-pink-600/10 text-pink-600 dark:text-pink-400 ring-pink-600/20 dark:ring-pink-400/25';
+const NEUTRAL_ICON = 'bg-blue-600/10 text-blue-600 dark:text-blue-400 ring-blue-600/20 dark:ring-blue-400/25';
 
 const KIND_META: Record<AppNotification['kind'], { icon: LucideIcon; label: string }> = {
   BREAKDOWN: { icon: OctagonAlert, label: 'Breakdowns' },
@@ -46,8 +46,8 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
       hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600
-            dark:text-pink-400 ring-1 ring-pink-600/20 dark:ring-pink-400/25 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600
+            dark:text-blue-400 ring-1 ring-blue-600/20 dark:ring-blue-400/25 ring-inset">
             <BellRing className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Attention center</h2>

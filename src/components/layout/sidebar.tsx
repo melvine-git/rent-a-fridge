@@ -102,20 +102,20 @@ export function Sidebar({ isOpen, onClose, counts }: SidebarProps) {
                       onClick={onClose}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative flex h-9 items-center gap-3 rounded-lg px-2.5 text-[13px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-(--sidebar-ring)/60',
+                        'relative flex h-9 items-center gap-3 rounded-lg px-2.5 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-(--sidebar-ring)/60',
                         active
-                          ? 'bg-(--sidebar-primary) text-sidebar-primary-foreground shadow-(--shadow-sm)'
+                          ? 'ml-1.5 bg-[#6770D2]/20 text-sidebar-foreground'
                           : 'text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                       )}
                     >
-                      <item.icon className={cn('size-4 shrink-0', active ? 'text-sidebar-primary-foreground' : 'text-pink-600 dark:text-pink-400')} strokeWidth={2.2} />
+                      <item.icon className="size-4 shrink-0" strokeWidth={2.2} />
                       <span className="flex-1 truncate">{item.label}</span>
                       {!!item.count && (
                         <span
                           className={cn(
                             'tabular min-w-5 rounded px-1.5 py-px text-center text-[11px] font-semibold',
                             active
-                              ? 'bg-white/20 text-sidebar-primary-foreground'
+                              ? 'bg-[#6770D2]/25 text-sidebar-foreground'
                               : item.urgent
                                 ? 'bg-(--sidebar-primary) text-sidebar-primary-foreground'
                                 : 'bg-sidebar-accent text-sidebar-foreground/70'
@@ -138,10 +138,10 @@ export function Sidebar({ isOpen, onClose, counts }: SidebarProps) {
           <div className="text-xs font-medium text-sidebar-foreground">Andy Keery Refrigeration</div>
           <div className="mt-2 space-y-1.5">
             <a href="tel:+442892622633" className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-foreground">
-              <Phone className="size-3.5 text-pink-600 dark:text-pink-400" /> +44 28 9262 2633
+              <Phone className="size-3.5" /> +44 28 9262 2633
             </a>
             <a href="mailto:info@rent-a-fridge.co.uk" className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-foreground">
-              <Mail className="size-3.5 text-pink-600 dark:text-pink-400" /> info@rent-a-fridge.co.uk
+              <Mail className="size-3.5" /> info@rent-a-fridge.co.uk
             </a>
           </div>
         </div>

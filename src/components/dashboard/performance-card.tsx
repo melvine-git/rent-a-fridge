@@ -38,7 +38,7 @@ export function PerformanceCard({ data, kpis }: { data: PerformanceData; kpis: P
     <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200 hover:scale-101 hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 ring-1 ring-pink-600/20 ring-inset dark:text-pink-400 dark:ring-pink-400/25">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600 ring-1 ring-blue-600/20 ring-inset dark:text-blue-400 dark:ring-blue-400/25">
             <ChartColumn className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Business performance</h2>
@@ -57,7 +57,7 @@ export function PerformanceCard({ data, kpis }: { data: PerformanceData; kpis: P
               {s.sub}
               {'progress' in s && s.progress !== undefined && (
                 <span className="h-1 w-16 overflow-hidden rounded-full bg-muted">
-                  <span className="block h-full rounded-full bg-pink-600 transition-[width] duration-700" style={{ width: `${Math.min(100, Math.max(0, s.progress))}%` }} />
+                  <span className="block h-full rounded-full bg-blue-600 transition-[width] duration-700" style={{ width: `${Math.min(100, Math.max(0, s.progress))}%` }} />
                 </span>
               )}
             </p>
