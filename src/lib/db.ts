@@ -1,6 +1,8 @@
 import 'server-only';
+import { createHash } from 'crypto';
+import { cookies } from 'next/headers';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { Database } from '@/types';
+import type { AuthSession, Database } from '@/types';
 
 type Collection = 'staff' | 'customers' | 'units' | 'bookings' | 'dockets' | 'serviceableComponents' | 'notifications';
 
@@ -36,7 +38,26 @@ function snapshot(db: Database): Record<Collection, Map<string, string>> {
   return snap;
 }
 
+/**
+ * Every request-scoped data access requires a valid login session. Calls made
+ * outside a request (CLI scripts, migrations seeds) are allowed through.
+ */
+async function requireSession(): Promise<void> {
+  let token: string | undefined;
+  try {
+    token = (await cookies()).get('raf_session')?.value;
+  } catch {
+    return; // No request context (scripts) — nothing to check against
+  }
+  if (!token) throw new Error('Unauthorized');
+  const hash = createHash('sha256').update(token).digest('hex');
+  const { data, error } = await supabase().from('sessions').select('data').eq('data->>tokenHash', hash).limit(1);
+  const session = data?.[0]?.data as AuthSession | undefined;
+  if (error || !session || Date.parse(session.expiresAt) <= Date.now()) throw new Error('Unauthorized');
+}
+
 export async function readDb(): Promise<Database> {
+  await requireSession();
   const keys = Object.keys(TABLES) as Collection[];
   const results = await Promise.all(
     keys.map((key) => supabase().from(TABLES[key]).select('data').order('seq'))
@@ -59,6 +80,7 @@ export async function readDb(): Promise<Database> {
 }
 
 export async function writeDb(db: Database): Promise<void> {
+  await requireSession();
   const before = loaded.get(db);
   if (!before) throw new Error('writeDb must be given a database returned by readDb');
   const after = snapshot(db);

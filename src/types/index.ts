@@ -252,6 +252,23 @@ export interface NotificationState {
   dismissed?: boolean;
 }
 
+export interface Admin {
+  id: string;
+  username: string;
+  /** `scrypt:<salt>:<hash>` — never expose to the client */
+  passwordHash: string;
+  createdAt: string;
+}
+
+/** Opaque login session; the cookie holds the raw token, the table stores its sha256. */
+export interface AuthSession {
+  id: string;
+  adminId: string;
+  tokenHash: string;
+  createdAt: string;
+  expiresAt: string;
+}
+
 export interface Database {
   staff: Staff[];
   customers: Customer[];
@@ -339,8 +356,8 @@ export interface AppNotification {
 
 export interface ShellData {
   counts: { deliveriesToday: number; collectionsDue: number; actionsOverdue: number; serviceDue: number };
-  /** The signed-in operator shown in the top bar (no auth yet — first manager/admin on record) */
-  operator?: { name: string; role: Staff['role'] };
+  /** The signed-in operator shown in the top bar */
+  operator?: { name: string; role: string };
   notifications: AppNotification[];
   searchIndex: { type: 'customer' | 'unit' | 'booking' | 'component' | 'service'; id: string; label: string; sublabel: string; keywords?: string; href: string }[];
 }

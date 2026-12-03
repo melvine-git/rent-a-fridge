@@ -1,21 +1,32 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { cn } from '@/lib/utils';
 
+const QUERY = '(prefers-reduced-motion: reduce)';
+
+function useReducedMotion(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(QUERY);
+      mq.addEventListener('change', cb);
+      return () => mq.removeEventListener('change', cb);
+    },
+    () => window.matchMedia(QUERY).matches,
+    () => false
+  );
+}
+
 /**
- * Typewriter text: reveals `text` character by character on mount/when it changes.
+ * Typewriter text: reveals `text` character by character on mount.
  * Renders the full string immediately under reduced motion.
  */
 export function TypedText({ text, className }: { text: string; className?: string }) {
+  const reduced = useReducedMotion();
   const [len, setLen] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setLen(text.length);
-      return;
-    }
-    setLen(0);
+    if (reduced) return;
     const id = setInterval(() => {
       setLen((l) => {
         if (l >= text.length) {
@@ -26,13 +37,14 @@ export function TypedText({ text, className }: { text: string; className?: strin
       });
     }, 28);
     return () => clearInterval(id);
-  }, [text]);
+  }, [text, reduced]);
 
+  const visible = reduced ? text : text.slice(0, len);
   const done = len >= text.length;
   return (
     <span className={className} aria-label={text}>
-      <span aria-hidden>{text.slice(0, len)}</span>
-      <span aria-hidden className={cn('ml-px inline-block w-px animate-pulse text-pink-600 dark:text-pink-400', done && 'opacity-0')}>
+      <span aria-hidden>{visible}</span>
+      <span aria-hidden className={cn('ml-px inline-block w-px animate-pulse text-pink-600 dark:text-pink-400', (done || reduced) && 'opacity-0')}>
         |
       </span>
     </span>

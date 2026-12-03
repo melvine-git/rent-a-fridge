@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { ChevronDown, LogOut, Settings, UserRound } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Avatar } from '@/components/app/avatar';
+import { logoutAction } from '@/lib/auth-actions';
 import type { ShellData } from '@/types';
 
 const ROLE_LABELS: Record<string, string> = {
@@ -14,6 +16,7 @@ const ROLE_LABELS: Record<string, string> = {
 
 export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) {
   const [open, setOpen] = useState(false);
+  const [pending, startTransition] = useTransition();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -62,19 +65,20 @@ export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) 
             <div className="text-xs text-muted-foreground">{role}</div>
           </div>
           <div className="mt-1.5 space-y-0.5">
-            <button role="menuitem" onClick={() => setOpen(false)} className={itemCls}>
+            <Link href="/admins" role="menuitem" onClick={() => setOpen(false)} className={itemCls}>
               <UserRound className="size-4 text-pink-600 dark:text-pink-400" /> My Profile
-            </button>
-            <button role="menuitem" onClick={() => setOpen(false)} className={itemCls}>
+            </Link>
+            <Link href="/admins" role="menuitem" onClick={() => setOpen(false)} className={itemCls}>
               <Settings className="size-4 text-pink-600 dark:text-pink-400" /> Account Settings
-            </button>
+            </Link>
             <div className="border-t pt-1.5">
               <button
                 role="menuitem"
-                onClick={() => setOpen(false)}
+                disabled={pending}
+                onClick={() => startTransition(() => logoutAction())}
                 className={cn(itemCls, 'text-(--brand-red) hover:bg-(--brand-red)/8 hover:text-(--brand-red)')}
               >
-                <LogOut className="size-4" /> Logout
+                <LogOut className="size-4" /> {pending ? 'Logging out…' : 'Logout'}
               </button>
             </div>
           </div>

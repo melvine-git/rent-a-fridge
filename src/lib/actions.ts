@@ -1716,9 +1716,6 @@ export async function getShellData(): Promise<ShellData> {
       actionsOverdue: visible.filter((n) => n.kind === 'ACTION_OVERDUE').length,
       serviceDue: visible.filter((n) => n.kind === 'SERVICE_DUE' || n.kind === 'BREAKDOWN').length,
     },
-    operator: ((s) => (s ? { name: s.name, role: s.role } : undefined))(
-      db.staff.find((s) => s.role === 'MANAGER' || s.role === 'ADMIN') ?? db.staff[0]
-    ),
     notifications: visible,
     searchIndex: [
       ...db.customers.map((c) => ({

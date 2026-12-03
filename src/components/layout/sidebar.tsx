@@ -9,6 +9,7 @@ import {
   CalendarDays,
   Truck,
   Users,
+  ShieldCheck,
   Box,
   Wrench,
   Phone,
@@ -43,7 +44,10 @@ function buildNav(counts: ShellData['counts']): { section: string; items: NavIte
     },
     {
       section: 'Accounts',
-      items: [{ href: '/customers', label: 'Customers', icon: Users }],
+      items: [
+        { href: '/customers', label: 'Customers', icon: Users },
+        { href: '/admins', label: 'Admins', icon: ShieldCheck },
+      ],
     },
   ];
 }

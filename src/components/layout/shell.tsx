@@ -9,7 +9,7 @@ import { useMergedNotifications } from '@/components/notifications/notification-
 import { Toaster } from '@/components/ui/sonner';
 import type { ShellData } from '@/types';
 
-export function Shell({ children, data }: { children: React.ReactNode; data: ShellData }) {
+export function Shell({ children, data, operator }: { children: React.ReactNode; data: ShellData; operator?: ShellData['operator'] }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -42,7 +42,7 @@ export function Shell({ children, data }: { children: React.ReactNode; data: She
           onSearchClick={() => setSearchOpen(true)}
           onNotificationsClick={() => setNotificationsOpen(true)}
           notificationCount={notifications.filter((n) => !n.read).length}
-          operator={data.operator}
+          operator={operator}
         />
         <main className="flex-1">
           <div className="mx-auto w-full max-w-360 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>

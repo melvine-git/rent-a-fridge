@@ -6,6 +6,7 @@
 - Data lives in Supabase (Postgres + Storage), accessed only server-side in `src/lib/db.ts` / `src/lib/uploads.ts` with `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (in `.env.local` locally, Vercel env vars in production). Local dev and the live site share the same Supabase data.
 - Schema: `supabase/migrations/`. Each table stores one record per row as `data jsonb`; `readDb()` loads everything and `writeDb(db)` upserts/deletes only changed rows.
 - `data/db.json` is the old file store, kept only as the source for `scripts/seed-supabase.mjs`.
+- Auth: session-cookie login (`raf_session`) backed by `admins` + `sessions` tables — see `supabase/migrations/20261215000000_auth.sql`. `src/lib/auth.ts` does scrypt hashing and session CRUD against Supabase directly; `src/lib/auth-actions.ts` holds the server actions. Every `readDb`/`writeDb` call in `src/lib/db.ts` requires a valid session in a request context. First run seeds `admin` / `admin123`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
