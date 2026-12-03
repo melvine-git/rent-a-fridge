@@ -19,7 +19,7 @@ export function UpcomingBookingsCard({ rows }: { rows: UpcomingBookingRow[] }) {
     <section className="flex flex-col rounded-2xl border bg-card shadow-(--shadow-xs)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground ring-1 ring-foreground/10 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 dark:text-pink-400 ring-1 ring-pink-600/20 dark:ring-pink-400/25 ring-inset">
             <CalendarClock className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Upcoming bookings</h2>

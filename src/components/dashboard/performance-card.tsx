@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, ChartColumn } from 'lucide-react';
 import { AnimatedNumber } from './animated-number';
-import { PerformanceChart, type PerformanceMonth } from './performance-chart';
+import { PerformanceChart, type PerformanceData } from './performance-chart';
 
 export interface PerformanceKpis {
   /** Billed revenue for the current (partial) month, incl. VAT */
@@ -13,8 +13,8 @@ export interface PerformanceKpis {
   monthLabel: string;
 }
 
-/** Business Performance Overview: month-to-date KPIs plus a 6-month revenue/booking chart. */
-export function PerformanceCard({ months, kpis }: { months: PerformanceMonth[]; kpis: PerformanceKpis }) {
+/** Business Performance Overview: month-to-date KPIs plus a revenue/booking chart with timeline selector. */
+export function PerformanceCard({ data, kpis }: { data: PerformanceData; kpis: PerformanceKpis }) {
   const stats = [
     {
       label: `Revenue · ${kpis.monthLabel}`,
@@ -38,7 +38,7 @@ export function PerformanceCard({ months, kpis }: { months: PerformanceMonth[]; 
     <section className="flex flex-col rounded-2xl border bg-card shadow-(--shadow-xs)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground ring-1 ring-foreground/10 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 ring-1 ring-pink-600/20 ring-inset dark:text-pink-400 dark:ring-pink-400/25">
             <ChartColumn className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Business performance</h2>
@@ -57,7 +57,7 @@ export function PerformanceCard({ months, kpis }: { months: PerformanceMonth[]; 
               {s.sub}
               {'progress' in s && s.progress !== undefined && (
                 <span className="h-1 w-16 overflow-hidden rounded-full bg-muted">
-                  <span className="block h-full rounded-full bg-blue-500 transition-[width] duration-700" style={{ width: `${Math.min(100, Math.max(0, s.progress))}%` }} />
+                  <span className="block h-full rounded-full bg-pink-600 transition-[width] duration-700" style={{ width: `${Math.min(100, Math.max(0, s.progress))}%` }} />
                 </span>
               )}
             </p>
@@ -66,7 +66,7 @@ export function PerformanceCard({ months, kpis }: { months: PerformanceMonth[]; 
       </div>
 
       <div className="border-t px-5 py-4">
-        <PerformanceChart months={months} />
+        <PerformanceChart data={data} />
       </div>
     </section>
   );

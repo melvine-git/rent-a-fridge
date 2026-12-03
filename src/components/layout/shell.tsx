@@ -36,12 +36,13 @@ export function Shell({ children, data }: { children: React.ReactNode; data: She
   return (
     <div className="min-h-screen bg-background">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} counts={data.counts} />
-      <div className="flex min-h-screen flex-col lg:pl-60">
+      <div className="flex min-h-screen flex-col lg:pl-66">
         <TopBar
           onMenuClick={() => setSidebarOpen(true)}
           onSearchClick={() => setSearchOpen(true)}
           onNotificationsClick={() => setNotificationsOpen(true)}
           notificationCount={notifications.filter((n) => !n.read).length}
+          operator={data.operator}
         />
         <main className="flex-1">
           <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>

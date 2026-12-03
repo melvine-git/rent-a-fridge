@@ -4,12 +4,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 export default function DashboardLoading() {
   return (
     <div className="space-y-5 lg:space-y-6" aria-busy="true" aria-label="Loading dashboard">
-      {/* Hero panel */}
-      <Skeleton className="h-44 w-full rounded-2xl sm:h-48" />
-
       {/* Stat cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        {Array.from({ length: 4 }).map((_, i) => (
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 xl:grid-cols-5">
+        {Array.from({ length: 5 }).map((_, i) => (
           <Skeleton key={i} className="h-28 rounded-xl" />
         ))}
       </div>

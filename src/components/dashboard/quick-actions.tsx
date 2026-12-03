@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, CalendarPlus, Refrigerator, Truck, Users, type LucideIcon } from 'lucide-react';
 
-const NEUTRAL_ICON = 'bg-muted text-muted-foreground ring-foreground/10';
+const NEUTRAL_ICON = 'bg-pink-600/10 text-pink-600 dark:text-pink-400 ring-pink-600/20 dark:ring-pink-400/25';
 
 const ACTIONS: { href: string; label: string; sub: string; icon: LucideIcon }[] = [
   { href: '/bookings/new', label: 'New booking', sub: 'Reserve units for a customer', icon: CalendarPlus },

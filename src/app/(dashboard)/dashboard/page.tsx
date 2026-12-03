@@ -1,7 +1,5 @@
-import Link from 'next/link';
 import { getDashboardData, getShellData } from '@/lib/actions';
-import { GreetingHero, type HeroIssue } from '@/components/dashboard/greeting-hero';
-import { StatCards } from '@/components/dashboard/stat-cards';
+import { StatCards, type StatCardItem } from '@/components/dashboard/stat-cards';
 import { QuickActions } from '@/components/dashboard/quick-actions';
 import { PerformanceCard } from '@/components/dashboard/performance-card';
 import { FleetOverviewCard } from '@/components/dashboard/fleet-overview-card';
@@ -10,45 +8,51 @@ import { UpcomingBookingsCard, type UpcomingBookingRow } from '@/components/dash
 import { AttentionPanel } from '@/components/dashboard/attention-panel';
 import { RecentActivityCard } from '@/components/dashboard/recent-activity-card';
 import { bookingGroupStatus, unitDisplayStatus } from '@/lib/domain';
-import { groupVisits } from '@/lib/jobs';
-import { greeting } from '@/lib/format';
-import { Truck } from 'lucide-react';
+import { Boxes, ChartLine, CircleCheck, KeyRound, Wrench } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
 export default async function DashboardPage() {
   const [data, shell] = await Promise.all([getDashboardData(), getShellData()]);
-  const { units, deliveries, collections, upcoming, today } = data;
-
-  // One-line summary of the day under the greeting
-  const late = upcoming.filter((u) => u.startDate < today).length;
-  const overdue = collections.filter((b) => b.endDate < today).length;
-  const breakdown = units.filter((u) => unitDisplayStatus(u) === 'BREAKDOWN').length;
-  const issues: HeroIssue[] = [
-    late ? { label: `${plural(late, 'delivery', 'deliveries')} late`, href: '/dispatch', tone: 'danger' as const } : null,
-    overdue ? { label: `${plural(overdue, 'collection', 'collections')} overdue`, href: '/dispatch', tone: 'warning' as const } : null,
-    breakdown ? { label: `${plural(breakdown, 'unit', 'units')} broken down`, href: '/units', tone: 'danger' as const } : null,
-  ].filter((x) => x !== null);
-  const todayJobs =
-    groupVisits(deliveries, (b) => b.startDate).filter((l) => l[0].startDate <= today).length +
-    groupVisits(collections, (b) => b.endDate).filter((l) => l[0].endDate <= today).length;
+  const { units, upcoming, today } = data;
 
   // Fleet statistics — counted from live unit records and their display status
   const display = units.map((u) => unitDisplayStatus(u));
-  const stats = {
-    total: units.length,
-    onHire: display.filter((s) => s === 'ON_HIRE').length,
-    maintenance: display.filter((s) => s === 'MAINTENANCE').length,
-    brokenDown: display.filter((s) => s === 'BREAKDOWN').length,
-  };
+  const total = units.length;
+  const onHire = display.filter((s) => s === 'ON_HIRE').length;
   const available = display.filter((s) => s === 'AVAILABLE').length;
+  const servicing = display.filter((s) => s === 'MAINTENANCE' || s === 'BREAKDOWN').length;
   const slices = [
     { label: 'Available', value: available, color: '#16A34A' },
-    { label: 'On hire', value: stats.onHire, color: '#2563EB' },
-    { label: 'Under maintenance', value: stats.maintenance, color: '#F59E0B' },
-    { label: 'Broken down', value: stats.brokenDown, color: '#3A3734' },
+    { label: 'On hire', value: onHire, color: '#2563EB' },
+    { label: 'Under maintenance', value: display.filter((s) => s === 'MAINTENANCE').length, color: '#F59E0B' },
+    { label: 'Broken down', value: display.filter((s) => s === 'BREAKDOWN').length, color: '#3A3734' },
+  ];
+
+  // Stat cards — fleet counts plus billed revenue; only revenue has real
+  // historical data (monthly aggregates), so only it shows a trend.
+  const months = data.performance.months;
+  const thisMonth = months.at(-1);
+  const lastMonth = months.at(-2);
+  const revenueTrend =
+    thisMonth && lastMonth && lastMonth.revenue > 0
+      ? { pct: Math.round(((thisMonth.revenue - lastMonth.revenue) / lastMonth.revenue) * 100), label: 'vs last month' }
+      : undefined;
+  const statItems: StatCardItem[] = [
+    { key: 'total', label: 'Total units', sub: 'Fleet size', icon: Boxes, href: '/units', value: total },
+    { key: 'onHire', label: 'On hire', sub: 'Out with customers', icon: KeyRound, href: '/units', value: onHire },
+    { key: 'available', label: 'Available', sub: 'Ready to deploy', icon: CircleCheck, href: '/units', value: available },
+    { key: 'servicing', label: 'In service', sub: 'Maintenance & breakdown', icon: Wrench, href: '/maintenance', value: servicing },
+    {
+      key: 'revenue',
+      label: 'Revenue',
+      sub: `Billed in ${thisMonth?.label ?? 'this month'}`,
+      icon: ChartLine,
+      href: '/bookings',
+      value: thisMonth?.revenue ?? 0,
+      format: 'gbp',
+      trend: revenueTrend,
+    },
   ];
 
   // Fleet rows — on-hire units show their hire site; everything else is in the yard
@@ -75,43 +79,22 @@ export default async function DashboardPage() {
   const attention = shell.notifications.slice(0, 5);
 
   // Business performance — current month KPIs from the monthly aggregates
-  const thisMonth = data.performance.months.at(-1);
   const activeHires = new Set(data.hires.map((h) => h.groupId ?? h.id)).size;
   const performanceKpis = {
     revenue: thisMonth?.revenue ?? 0,
     bookings: thisMonth?.bookings ?? 0,
-    utilisation: stats.total > 0 ? (stats.onHire / stats.total) * 100 : 0,
+    utilisation: total > 0 ? (onHire / total) * 100 : 0,
     activeHires,
     monthLabel: new Date().toLocaleDateString('en-GB', { month: 'long' }),
   };
 
-  // No login system exists in the app; greet the first office staff member on record
-  const operator = data.staff.find((s) => s.role === 'MANAGER' || s.role === 'ADMIN') ?? data.staff[0];
-  const firstName = operator?.name.split(' ')[0];
-
   return (
     <div className="space-y-5 lg:space-y-6">
-      <GreetingHero
-        date={new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-        day={new Date().toLocaleDateString('en-GB', { weekday: 'long' })}
-        greeting={`${greeting()}${firstName ? `, ${firstName}` : ''}`}
-        issues={issues}
-        jobsToday={todayJobs}
-        action={
-          <Link
-            href="/dispatch"
-            className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-lg bg-white px-4 text-sm font-semibold text-stone-950 shadow-(--shadow-md) transition-colors hover:bg-stone-200"
-          >
-            <Truck className="size-4" /> Open dispatch
-          </Link>
-        }
-      />
-
-      <StatCards stats={stats} />
+      <StatCards items={statItems} />
 
       <QuickActions />
 
-      <PerformanceCard months={data.performance.months} kpis={performanceKpis} />
+      <PerformanceCard data={data.performance} kpis={performanceKpis} />
 
       <div className="grid items-start gap-4 lg:grid-cols-5 lg:gap-6">
         <div className="space-y-4 lg:col-span-3 lg:space-y-5">

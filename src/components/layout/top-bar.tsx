@@ -6,6 +6,8 @@ import { Fragment } from 'react';
 import { Bell, ChevronRight, Menu, Plus, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
+import { ProfileMenu } from './profile-menu';
+import type { ShellData } from '@/types';
 
 const SEGMENT_LABELS: Record<string, string> = {
   dashboard: 'Dashboard',
@@ -22,14 +24,16 @@ interface TopBarProps {
   onSearchClick: () => void;
   onNotificationsClick: () => void;
   notificationCount: number;
+  operator?: ShellData['operator'];
 }
 
-export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notificationCount }: TopBarProps) {
+export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notificationCount, operator }: TopBarProps) {
   const pathname = usePathname();
   const segments = pathname.split('/').filter(Boolean);
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-card/90 px-4 backdrop-blur supports-backdrop-filter:bg-card/75 sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b px-4
+      sm:px-6 bg-white/0">
       <button
         onClick={onMenuClick}
         className="-ml-1 flex size-9 items-center justify-center rounded-md text-foreground/70 hover:bg-muted lg:hidden"
@@ -95,6 +99,8 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
             <span className="hidden sm:inline">New booking</span>
           </Link>
         )}
+
+        <ProfileMenu operator={operator} />
       </div>
     </header>
   );

@@ -1716,6 +1716,9 @@ export async function getShellData(): Promise<ShellData> {
       actionsOverdue: visible.filter((n) => n.kind === 'ACTION_OVERDUE').length,
       serviceDue: visible.filter((n) => n.kind === 'SERVICE_DUE' || n.kind === 'BREAKDOWN').length,
     },
+    operator: ((s) => (s ? { name: s.name, role: s.role } : undefined))(
+      db.staff.find((s) => s.role === 'MANAGER' || s.role === 'ADMIN') ?? db.staff[0]
+    ),
     notifications: visible,
     searchIndex: [
       ...db.customers.map((c) => ({
@@ -1819,30 +1822,60 @@ export async function getDashboardData() {
     .sort((a, b) => b.at.localeCompare(a.at))
     .slice(0, 6);
 
-  // Business performance: billed revenue and booking count per month for the last 6 months.
-  // Revenue recognises each booking group in the month its first unit goes on hire.
-  const perfMonths: { key: string; label: string; revenue: number; bookings: number }[] = [];
-  for (let i = 5; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(1);
-    d.setMonth(d.getMonth() - i);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    perfMonths.push({ key, label: d.toLocaleDateString('en-GB', { month: 'short' }), revenue: 0, bookings: 0 });
-  }
-  const perfIndex = new Map(perfMonths.map((m, i) => [m.key, i]));
+  // Business performance: billed revenue and booking count per period (week/month/year).
+  // Revenue recognises each booking group in the period its first unit goes on hire.
   const perfGroups = new Map<string, Booking[]>();
   for (const b of db.bookings) perfGroups.set(groupIdOf(b), [...(perfGroups.get(groupIdOf(b)) ?? []), b]);
-  for (const lines of perfGroups.values()) {
-    if (bookingGroupStatus(lines.map((l) => l.status)) === 'CANCELLED') continue;
-    const start = lines.map((l) => l.startDate).sort()[0];
-    const idx = perfIndex.get(start.slice(0, 7));
-    if (idx === undefined) continue;
-    const quote = lines.find((l) => l.quote)?.quote;
-    perfMonths[idx].revenue += quoteTotals(lines, quote).total;
-    perfMonths[idx].bookings += 1;
-  }
+
+  const aggregate = (buckets: { key: string; label: string }[], keyOf: (iso: string) => string) => {
+    const index = new Map(buckets.map((b, i) => [b.key, i]));
+    const rows = buckets.map((b) => ({ ...b, revenue: 0, bookings: 0 }));
+    for (const lines of perfGroups.values()) {
+      if (bookingGroupStatus(lines.map((l) => l.status)) === 'CANCELLED') continue;
+      const start = lines.map((l) => l.startDate).sort()[0];
+      const idx = index.get(keyOf(start));
+      if (idx === undefined) continue;
+      const quote = lines.find((l) => l.quote)?.quote;
+      rows[idx].revenue += quoteTotals(lines, quote).total;
+      rows[idx].bookings += 1;
+    }
+    return rows.map((r) => ({ ...r, revenue: round2(r.revenue) }));
+  };
+
+  // Monday of the current week, then the 8 weeks ending now
+  const mondayOf = (d: Date) => {
+    const m = new Date(d);
+    m.setHours(0, 0, 0, 0);
+    m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
+    return m;
+  };
+  const thisMonday = mondayOf(new Date());
+  const localKey = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const weekBuckets = Array.from({ length: 8 }, (_, i) => {
+    const d = new Date(thisMonday);
+    d.setDate(d.getDate() - (7 - i) * 7);
+    return { key: localKey(d), label: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) };
+  });
+  const monthBuckets = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() - (5 - i));
+    return { key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, label: d.toLocaleDateString('en-GB', { month: 'short' }) };
+  });
+  const thisYear = new Date().getFullYear();
+  const yearBuckets = Array.from({ length: 5 }, (_, i) => ({ key: String(thisYear - (4 - i)), label: `'${String(thisYear - (4 - i)).slice(2)}` }));
+
+  const mondayKeyOf = (iso: string) => {
+    const d = new Date(`${iso}T00:00:00`);
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return localKey(d);
+  };
+
   const performance = {
-    months: perfMonths.map((m) => ({ ...m, revenue: round2(m.revenue) })),
+    weeks: aggregate(weekBuckets, mondayKeyOf),
+    months: aggregate(monthBuckets, (iso) => iso.slice(0, 7)),
+    years: aggregate(yearBuckets, (iso) => iso.slice(0, 4)),
   };
 
   return {

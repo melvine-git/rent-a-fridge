@@ -339,6 +339,8 @@ export interface AppNotification {
 
 export interface ShellData {
   counts: { deliveriesToday: number; collectionsDue: number; actionsOverdue: number; serviceDue: number };
+  /** The signed-in operator shown in the top bar (no auth yet — first manager/admin on record) */
+  operator?: { name: string; role: Staff['role'] };
   notifications: AppNotification[];
   searchIndex: { type: 'customer' | 'unit' | 'booking' | 'component' | 'service'; id: string; label: string; sublabel: string; keywords?: string; href: string }[];
 }
