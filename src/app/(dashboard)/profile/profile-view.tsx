@@ -5,6 +5,7 @@ import { CircleCheck, ImagePlus, Trash2, TriangleAlert, UserRound } from 'lucide
 import { removeProfilePhotoAction, updateProfileAction, type AuthFormState } from '@/lib/auth-actions';
 import { Avatar } from '@/components/app/avatar';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Button } from '@/components/ui/button';
 
 function Feedback({ state }: { state: AuthFormState }) {
@@ -105,15 +106,15 @@ export function ProfileView({ username, photoUrl }: { username: string; photoUrl
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <label htmlFor="pf-current" className="text-sm font-medium text-foreground">Current password</label>
-            <Input id="pf-current" name="currentPassword" type="password" autoComplete="current-password" className="h-9" placeholder="Required only when changing password" />
+            <PasswordInput id="pf-current" name="currentPassword" autoComplete="current-password" className="h-9" placeholder="Required only when changing password" />
           </div>
           <div className="space-y-1.5">
             <label htmlFor="pf-new" className="text-sm font-medium text-foreground">New password</label>
-            <Input id="pf-new" name="newPassword" type="password" autoComplete="new-password" minLength={8} className="h-9" />
+            <PasswordInput id="pf-new" name="newPassword" autoComplete="new-password" minLength={8} className="h-9" />
           </div>
           <div className="space-y-1.5">
             <label htmlFor="pf-confirm" className="text-sm font-medium text-foreground">Confirm new password</label>
-            <Input id="pf-confirm" name="confirmPassword" type="password" autoComplete="new-password" className="h-9" />
+            <PasswordInput id="pf-confirm" name="confirmPassword" autoComplete="new-password" className="h-9" />
           </div>
 
           <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">

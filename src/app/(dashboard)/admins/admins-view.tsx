@@ -5,6 +5,7 @@ import { CircleCheck, ShieldCheck, Trash2, TriangleAlert, UserPlus } from 'lucid
 import { addAdminAction, removeAdminAction, type AuthFormState } from '@/lib/auth-actions';
 import { Avatar } from '@/components/app/avatar';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Button } from '@/components/ui/button';
 import { formatDate } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -95,7 +96,7 @@ export function AdminsView({ admins, meId }: { admins: AdminRow[]; meId: string 
           </div>
           <div className="space-y-1.5">
             <label htmlFor="add-password" className="text-sm font-medium text-foreground">Password</label>
-            <Input id="add-password" name="password" type="password" autoComplete="new-password" required minLength={8} className="h-9" />
+            <PasswordInput id="add-password" name="password" autoComplete="new-password" required minLength={8} className="h-9" />
             <p className="text-xs text-muted-foreground">Minimum 8 characters. Share it with the new admin securely.</p>
           </div>
           <Feedback state={addState} />

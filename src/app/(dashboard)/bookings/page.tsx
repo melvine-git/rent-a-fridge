@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Plus } from 'lucide-react';
 import { bookingsForCalendar, getUnitsWithHire, getOverdueActionBookings, getBookingsList } from '@/lib/actions';
 import { BookingsWorkspace } from './bookings-workspace';
 import { HireBoard, type HireBoardRow } from '@/components/bookings/hire-board';
@@ -39,6 +41,15 @@ export default async function BookingsPage() {
           <span className="tabular rounded-full bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:text-blue-400 ring-1 ring-blue-600/15 dark:ring-blue-400/30 ring-inset">
             {onHireCount} out on hire
           </span>
+        }
+        actions={
+          <Link
+            href="/bookings/new"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-(--brand-red) px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-colors hover:bg-(--brand-red-dark)"
+          >
+            <Plus className="size-4" />
+            New booking
+          </Link>
         }
       />
       <ActionAlerts overdueBookings={overdueBookings} />

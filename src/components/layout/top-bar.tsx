@@ -1,10 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { Bell, Menu, Plus, Search } from 'lucide-react';
+import { Bell, Menu, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { TypedText } from '@/components/app/typed-text';
 import { ThemeToggle } from './theme-toggle';
@@ -39,22 +37,8 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
   const day = now.getDate();
   const ord = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
   const dateStr = `${now.toLocaleDateString('en-GB', { weekday: 'long' })}, ${now.toLocaleDateString('en-GB', { month: 'long' })} ${day}${ord} ${now.getFullYear()}`;
-  const bgRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLButtonElement>(null);
   const [searchExpanded, setSearchExpanded] = useState(false);
-
-  // Transparent until the page scrolls — GSAP fades in the background/backdrop layer
-  useEffect(() => {
-    const layer = bgRef.current;
-    if (!layer) return;
-    gsap.set(layer, { opacity: 0 });
-    const onScroll = () => {
-      gsap.to(layer, { opacity: window.scrollY > 8 ? 1 : 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   // Collapse the expanded search pill on outside click / Escape
   useEffect(() => {
@@ -73,7 +57,7 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
 
   return (
     <header className="sticky top-3 z-30 mx-3 flex h-14 items-center gap-3 rounded-2xl px-4 sm:px-5 py-8">
-      <div ref={bgRef} className="pointer-events-none absolute inset-0 -z-10 rounded-2xl border bg-card/90 shadow-(--shadow-md) backdrop-blur supports-backdrop-filter:bg-card/75" />
+      <div className="pointer-events-none absolute inset-0 -z-10 rounded-2xl border bg-card/90 shadow-(--shadow-md) backdrop-blur supports-backdrop-filter:bg-card/75" />
       <button
         onClick={onMenuClick}
         className="-ml-1 flex size-9 items-center justify-center rounded-md text-foreground/70 hover:bg-muted lg:hidden"
@@ -119,16 +103,6 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
             </span>
           )}
         </button>
-
-        {pathname !== '/bookings/new' && (
-          <Link
-            href="/bookings/new"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-(--brand-red) px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-colors hover:bg-(--brand-red-dark)"
-          >
-            <Plus className="size-4" />
-            <span className="hidden sm:inline">New booking</span>
-          </Link>
-        )}
 
         <ProfileMenu operator={operator} />
       </div>

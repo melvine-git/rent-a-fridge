@@ -5,6 +5,7 @@ import { useActionState } from 'react';
 import { KeyRound, TriangleAlert, UserRound } from 'lucide-react';
 import { loginAction, type AuthFormState } from '@/lib/auth-actions';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Button } from '@/components/ui/button';
 
 export function LoginForm() {
@@ -36,7 +37,7 @@ export function LoginForm() {
             </label>
             <div className="relative">
               <KeyRound className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input id="password" name="password" type="password" autoComplete="current-password" required className="h-10 pl-9" placeholder="••••••••" />
+              <PasswordInput id="password" name="password" autoComplete="current-password" required className="h-10 pl-9" placeholder="••••••••" />
             </div>
           </div>
 

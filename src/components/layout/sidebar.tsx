@@ -104,7 +104,7 @@ export function Sidebar({ isOpen, onClose, counts }: SidebarProps) {
                       className={cn(
                         'relative flex h-9 items-center gap-3 rounded-lg px-2.5 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-(--sidebar-ring)/60',
                         active
-                          ? 'ml-1.5 bg-[#6770D2]/20 text-sidebar-foreground'
+                          ? 'ml-1.5 border-l-2 border-[#8B5CF6] bg-[#6770D2]/20 text-sidebar-foreground'
                           : 'text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                       )}
                     >
