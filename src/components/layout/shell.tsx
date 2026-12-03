@@ -45,7 +45,7 @@ export function Shell({ children, data }: { children: React.ReactNode; data: She
           operator={data.operator}
         />
         <main className="flex-1">
-          <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
+          <div className="mx-auto w-full max-w-360 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
         </main>
       </div>
       <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} index={data.searchIndex} />

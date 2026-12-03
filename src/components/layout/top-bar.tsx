@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { Bell, ChevronRight, Menu, Plus, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
@@ -30,10 +31,41 @@ interface TopBarProps {
 export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notificationCount, operator }: TopBarProps) {
   const pathname = usePathname();
   const segments = pathname.split('/').filter(Boolean);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLButtonElement>(null);
+  const [searchExpanded, setSearchExpanded] = useState(false);
+
+  // Transparent until the page scrolls — GSAP fades in the background/backdrop layer
+  useEffect(() => {
+    const layer = bgRef.current;
+    if (!layer) return;
+    gsap.set(layer, { opacity: 0 });
+    const onScroll = () => {
+      gsap.to(layer, { opacity: window.scrollY > 8 ? 1 : 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Collapse the expanded search pill on outside click / Escape
+  useEffect(() => {
+    if (!searchExpanded) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!searchRef.current?.contains(e.target as Node)) setSearchExpanded(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSearchExpanded(false);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [searchExpanded]);
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b px-4
-      sm:px-6 bg-white/0">
+    <header className="sticky top-3 z-30 mx-3 flex h-14 items-center gap-3 rounded-2xl px-4 sm:px-5">
+      <div ref={bgRef} className="pointer-events-none absolute inset-0 -z-10 rounded-2xl border bg-card/90 shadow-(--shadow-md) backdrop-blur supports-backdrop-filter:bg-card/75" />
       <button
         onClick={onMenuClick}
         className="-ml-1 flex size-9 items-center justify-center rounded-md text-foreground/70 hover:bg-muted lg:hidden"
@@ -67,19 +99,27 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
 
       <div className="ml-auto flex items-center gap-2">
         <button
-          onClick={onSearchClick}
-          className="flex h-9 items-center gap-2 rounded-md border bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:bg-muted md:w-72"
+          ref={searchRef}
+          onClick={() => (searchExpanded ? onSearchClick() : setSearchExpanded(true))}
+          aria-expanded={searchExpanded}
+          aria-label="Search"
+          className={cn(
+            'flex h-9 items-center gap-2 overflow-hidden rounded-full border bg-muted/40 text-sm whitespace-nowrap text-muted-foreground transition-all duration-300 hover:bg-muted',
+            searchExpanded ? 'w-40 px-3 md:w-72' : 'w-9 justify-center px-0'
+          )}
         >
-          <Search className="size-4" />
-          <span className="hidden md:inline">Search…</span>
-          <kbd className="ml-auto hidden rounded border bg-card px-1.5 py-0.5 text-[10px] font-medium md:inline">Ctrl K</kbd>
+          <Search className="size-4 shrink-0" />
+          <span className={cn('hidden md:inline', !searchExpanded && 'md:hidden')}>Search…</span>
+          <kbd className={cn('ml-auto hidden rounded border bg-card px-1.5 py-0.5 text-[10px] font-medium md:inline', !searchExpanded && 'md:hidden')}>
+            Ctrl K
+          </kbd>
         </button>
 
         <ThemeToggle />
 
         <button
           onClick={onNotificationsClick}
-          className="relative flex size-9 items-center justify-center rounded-md border text-foreground/70 transition-colors hover:bg-muted"
+          className="relative flex size-9 items-center justify-center rounded-full border text-foreground/70 transition-colors hover:bg-muted"
           aria-label={`Notifications${notificationCount ? ` (${notificationCount})` : ''}`}
         >
           <Bell className="size-4" />

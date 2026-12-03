@@ -42,9 +42,9 @@ export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) 
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex h-9 items-center gap-2 rounded-md border py-1 pr-2 pl-1 transition-colors hover:bg-muted"
+        className="flex h-9 items-center gap-2 rounded-full py-1 pr-3 pl-1 transition-colors hover:bg-muted"
       >
-        <Avatar name={name} size="sm" />
+        <Avatar name={name} size="sm" className="rounded-full" />
         <span className="hidden text-left md:block">
           <span className="block text-[13px] leading-tight font-medium text-foreground">{name}</span>
           <span className="block text-[11px] leading-tight text-muted-foreground">{role}</span>
