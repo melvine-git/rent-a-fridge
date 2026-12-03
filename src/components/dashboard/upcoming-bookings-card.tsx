@@ -16,7 +16,7 @@ export interface UpcomingBookingRow {
 /** Card listing the next few upcoming bookings, one row per booking (multi-unit groups counted once). */
 export function UpcomingBookingsCard({ rows }: { rows: UpcomingBookingRow[] }) {
   return (
-    <section className="flex flex-col rounded-2xl border bg-card shadow-(--shadow-xs)">
+    <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200 hover:scale-101 hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
           <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 dark:text-pink-400 ring-1 ring-pink-600/20 dark:ring-pink-400/25 ring-inset">

@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Bell, ChevronRight, Menu, Plus, Search } from 'lucide-react';
+import { Bell, Menu, Plus, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { TypedText } from '@/components/app/typed-text';
 import { ThemeToggle } from './theme-toggle';
 import { ProfileMenu } from './profile-menu';
 import type { ShellData } from '@/types';
@@ -31,6 +32,11 @@ interface TopBarProps {
 export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notificationCount, operator }: TopBarProps) {
   const pathname = usePathname();
   const segments = pathname.split('/').filter(Boolean);
+  const title = SEGMENT_LABELS[segments[0]] ?? 'Dashboard';
+  const now = new Date();
+  const day = now.getDate();
+  const ord = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
+  const dateStr = `${now.toLocaleDateString('en-GB', { weekday: 'long' })}, ${now.toLocaleDateString('en-GB', { month: 'long' })} ${day}${ord} ${now.getFullYear()}`;
   const bgRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLButtonElement>(null);
   const [searchExpanded, setSearchExpanded] = useState(false);
@@ -64,7 +70,7 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
   }, [searchExpanded]);
 
   return (
-    <header className="sticky top-3 z-30 mx-3 flex h-14 items-center gap-3 rounded-2xl px-4 sm:px-5">
+    <header className="sticky top-3 z-30 mx-3 flex h-14 items-center gap-3 rounded-2xl px-4 sm:px-5 py-8">
       <div ref={bgRef} className="pointer-events-none absolute inset-0 -z-10 rounded-2xl border bg-card/90 shadow-(--shadow-md) backdrop-blur supports-backdrop-filter:bg-card/75" />
       <button
         onClick={onMenuClick}
@@ -74,28 +80,10 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
         <Menu className="size-5" />
       </button>
 
-      {/* Only on detail pages, where it is the way back; top-level pages carry their own title */}
-      <nav aria-label="Breadcrumb" className={cn('hidden min-w-0 items-center gap-1.5 text-sm', segments.length > 1 && 'sm:flex')}>
-        {segments.map((seg, i) => {
-          const href = '/' + segments.slice(0, i + 1).join('/');
-          const last = i === segments.length - 1;
-          const label = SEGMENT_LABELS[seg] ?? decodeURIComponent(seg);
-          return (
-            <Fragment key={href}>
-              {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-muted-foreground/60" />}
-              {last ? (
-                <span className={cn('truncate font-medium text-foreground', !SEGMENT_LABELS[seg] && 'font-mono-unit text-[13px]')}>
-                  {label}
-                </span>
-              ) : (
-                <Link href={href} className="truncate text-muted-foreground hover:text-foreground">
-                  {label}
-                </Link>
-              )}
-            </Fragment>
-          );
-        })}
-      </nav>
+      <div className="min-w-0">
+        <h1 className="truncate text-base leading-tight font-semibold text-foreground">{title}</h1>
+        <TypedText text={dateStr} className="block truncate text-[11px] leading-tight text-muted-foreground" />
+      </div>
 
       <div className="ml-auto flex items-center gap-2">
         <button

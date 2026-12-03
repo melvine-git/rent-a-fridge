@@ -42,28 +42,37 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
   ].filter((c) => c.count > 0 || c.value === 'ALL' || c.value === filter);
 
   return (
-    <section className="flex flex-col rounded-2xl border bg-card shadow-(--shadow-xs)">
+    <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200 hover:scale-101
+      hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 dark:text-pink-400 ring-1 ring-pink-600/20 dark:ring-pink-400/25 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600
+            dark:text-pink-400 ring-1 ring-pink-600/20 dark:ring-pink-400/25 ring-inset">
             <BellRing className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Attention center</h2>
           {items.length > 0 && (
-            <span className="tabular rounded-full bg-red-50 dark:bg-red-500/15 px-2 py-0.5 text-xs font-semibold text-[var(--brand-red)] ring-1 ring-red-600/15 dark:ring-red-400/30 ring-inset">{items.length}</span>
+            <span className="tabular rounded-full bg-red-50 dark:bg-red-500/15 px-2 py-0.5 text-xs font-semibold
+            text-[var(--brand-red)] ring-1 ring-red-600/15 dark:ring-red-400/30 ring-inset">{items.length}</span>
           )}
         </div>
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('open-notifications'))}
-          className="inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:bg-muted"
+          className="inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium
+            whitespace-nowrap text-foreground transition-colors hover:bg-muted"
         >
           View alerts <ArrowUpRight className="size-3.5" />
         </button>
       </header>
 
       {items.length === 0 ? (
-        <EmptyState compact icon={BellRing} title="Nothing needs attention" description="Breakdowns, overdue collections and due services will appear here." />
+        <EmptyState 
+          compact 
+          icon={BellRing} 
+          title="Nothing needs attention" 
+          description="Breakdowns, overdue collections and due services will appear here." 
+        />
       ) : (
         <>
           <div className="scrollbar-none flex gap-1.5 overflow-x-auto border-b px-5 py-2.5">
@@ -73,8 +82,10 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
                 type="button"
                 onClick={() => setFilter(c.value)}
                 className={cn(
-                  'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
-                  filter === c.value ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowraptransition-colors',
+                  filter === c.value 
+                  ? 'bg-foreground text-background' 
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >
                 {c.label}
@@ -102,7 +113,8 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
                           <span className="tabular">{formatDate(n.date)}</span>
                         </p>
                       </div>
-                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100" />
+                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-50 transition-transform
+                        group-hover:translate-x-0.5 group-hover:opacity-100" />
                     </Link>
                   </li>
                 );

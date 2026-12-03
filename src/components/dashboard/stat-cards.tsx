@@ -23,11 +23,13 @@ export function StatCards({ items }: { items: StatCardItem[] }) {
         <Link
           key={c.key}
           href={c.href}
-          className="group rounded-xl border bg-card p-4 shadow-(--shadow-xs) transition-all hover:border-border hover:shadow-(--shadow-md) sm:p-5"
+          className="group rounded-4xl border bg-card p-4 shadow-(--shadow-xs) transition-all duration-200 hover:scale-101
+            hover:border-border hover:shadow-(--shadow-md) sm:p-5"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{c.label}</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 ring-1 ring-pink-600/20 ring-inset dark:text-pink-400 dark:ring-pink-400/25">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 ring-1
+              ring-pink-600/20 ring-inset dark:text-pink-400 dark:ring-pink-400/25">
               <c.icon className="size-4" strokeWidth={2.2} />
             </span>
           </div>
@@ -39,7 +41,9 @@ export function StatCards({ items }: { items: StatCardItem[] }) {
               <span
                 className={cn(
                   'inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular',
-                  c.trend.pct >= 0 ? 'bg-emerald-600/10 text-emerald-700 dark:text-emerald-400' : 'bg-red-600/10 text-red-700 dark:text-red-400'
+                  c.trend.pct >= 0 
+                    ? 'bg-emerald-600/10 text-emerald-700 dark:text-emerald-400' 
+                    : 'bg-red-600/10 text-red-700 dark:text-red-400'
                 )}
               >
                 {c.trend.pct >= 0 ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}

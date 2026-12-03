@@ -5,15 +5,18 @@ import { FleetDonut, type DonutSlice } from './fleet-donut';
 /** Fleet Overview: donut of units by status with counts, percentages and a link to the fleet page. */
 export function FleetOverviewCard({ slices, total }: { slices: DonutSlice[]; total: number }) {
   return (
-    <section className="flex h-full flex-col rounded-2xl border bg-card shadow-(--shadow-xs)">
+    <section className="flex h-full flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200
+      hover:scale-101 hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600 dark:text-pink-400 ring-1 ring-pink-600/20 dark:ring-pink-400/25 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-pink-600/10 text-pink-600
+            dark:text-pink-400 ring-1 ring-pink-600/20 dark:ring-pink-400/25 ring-inset">
             <PieChart className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Fleet overview</h2>
         </div>
-        <Link href="/units" className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
+        <Link href="/units" className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors
+          hover:text-foreground">
           View fleet <ArrowUpRight className="size-3.5" />
         </Link>
       </header>
