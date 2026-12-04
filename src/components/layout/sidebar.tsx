@@ -12,6 +12,8 @@ import {
   ShieldCheck,
   Box,
   Wrench,
+  Cpu,
+  Activity,
   Phone,
   Mail,
   X,
@@ -40,6 +42,13 @@ function buildNav(counts: ShellData['counts']): { section: string; items: NavIte
       items: [
         { href: '/units', label: 'Fleet', icon: Box },
         { href: '/maintenance', label: 'Maintenance', icon: Wrench, count: counts.serviceDue, urgent: true },
+      ],
+    },
+    {
+      section: 'Monitoring',
+      items: [
+        { href: '/devices', label: 'Devices', icon: Cpu },
+        { href: '/sensors', label: 'Sensors', icon: Activity },
       ],
     },
     {

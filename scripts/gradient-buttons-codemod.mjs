@@ -10,7 +10,6 @@ function walk(dir) {
   );
 }
 
-const GRAD = 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF]';
 let touched = [];
 
 for (const file of walk(SRC)) {

@@ -7,6 +7,8 @@
 - Schema: `supabase/migrations/`. Each table stores one record per row as `data jsonb`; `readDb()` loads everything and `writeDb(db)` upserts/deletes only changed rows.
 - `data/db.json` is the old file store, kept only as the source for `scripts/seed-supabase.mjs`.
 - Auth: session-cookie login (`raf_session`) backed by `admins` + `sessions` tables — see `supabase/migrations/20261215000000_auth.sql`. `src/lib/auth.ts` does scrypt hashing and session CRUD against Supabase directly; `src/lib/auth-actions.ts` holds the server actions. Every `readDb`/`writeDb` call in `src/lib/db.ts` requires a valid session in a request context. First run seeds `admin` / `admin123`.
+- Monitoring (Whysor IoT devices/sensors, routes `/devices`, `/sensors`): **mock data only, no API calls yet.** Types in `src/types/whysor.ts` mirror the Whysor API exactly; mock records in `src/data/whysor/` (measurements are generated deterministically and frozen at `MOCK_SNAPSHOT_TIME`). Pages must only use the server-only service `src/lib/whysor.ts` (one function per Whysor endpoint) — never import mock arrays directly. Display-only config (tag labels/units, freshness) lives in `src/lib/whysor-display.ts`. Whysor devices are not fleet units; don't link their IDs.
+- If the shell has no `pnpm`, call binaries via `"/c/Program Files/nodejs/node.exe" ./node_modules/<pkg>/...` (e.g. `typescript/bin/tsc`, `eslint/bin/eslint.js`, `next/dist/bin/next build`).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
