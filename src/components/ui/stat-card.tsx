@@ -27,7 +27,7 @@ export function StatCard({ title, value, icon, trend, className }: StatCardProps
               <p
                 className={cn(
                   'text-xs font-medium',
-                  trend.isPositive ? 'text-[var(--status-available)]' : 'text-[var(--brand-red)]'
+                  trend.isPositive ? 'text-green-600 dark:text-green-400' : 'text-[var(--brand-red)]'
                 )}
               >
                 {trend.isPositive ? '↑' : '↓'} {Math.abs(trend.value)}%

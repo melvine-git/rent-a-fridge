@@ -24,7 +24,7 @@ export default async function DashboardPage() {
   const available = display.filter((s) => s === 'AVAILABLE').length;
   const servicing = display.filter((s) => s === 'MAINTENANCE' || s === 'BREAKDOWN').length;
   const slices = [
-    { label: 'Available', value: available, color: '#9C9B9B' },
+    { label: 'Available', value: available, color: '#16A34A' },
     { label: 'On hire', value: onHire, color: '#3A3A3A' },
     { label: 'Under maintenance', value: display.filter((s) => s === 'MAINTENANCE').length, color: '#6B6B6B' },
     { label: 'Broken down', value: display.filter((s) => s === 'BREAKDOWN').length, color: '#BF2216' },

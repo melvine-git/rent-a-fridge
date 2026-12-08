@@ -340,7 +340,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
                       : 'Deliveries and collections in time order'}
               </p>
             </div>
-            {past && doneList.length > 0 && <span className="rounded-full bg-graphite/8 dark:bg-graphite/15 px-2.5 py-1 text-[11px] font-semibold text-graphite dark:text-ash">Completed run</span>}
+            {past && doneList.length > 0 && <span className="rounded-full bg-green-50 dark:bg-green-500/15 px-2.5 py-1 text-[11px] font-semibold text-green-700 dark:text-green-400">Completed run</span>}
             {!past && run.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 {custom && !editing && (
@@ -455,14 +455,14 @@ function Stepper({ stop, jobs, today, tomorrow }: { stop: Stop; jobs: Record<str
             <li key={s.title} className="relative flex flex-col items-center text-center">
               {next && (
                 <span
-                  className={cn('absolute top-2.75 left-1/2 h-0.5 w-full', next.state === 'done' ? 'bg-foreground' : next.state === 'current' ? 'bg-(--brand-red)' : 'bg-muted')}
+                  className={cn('absolute top-2.75 left-1/2 h-0.5 w-full', next.state === 'done' ? 'bg-green-500' : next.state === 'current' ? 'bg-(--brand-red)' : 'bg-muted')}
                   aria-hidden
                 />
               )}
               <span
                 className={cn(
                   'relative z-10 flex size-6 items-center justify-center rounded-full',
-                  s.state === 'done' && 'bg-foreground text-background',
+                  s.state === 'done' && 'bg-green-600 text-white',
                   s.state === 'current' && 'border-2 border-(--brand-red) bg-card',
                   s.state === 'todo' && 'border-2 border-border bg-card'
                 )}

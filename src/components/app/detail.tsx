@@ -55,7 +55,7 @@ export function Timeline({ steps }: { steps: TimelineStep[] }) {
           <span
             className={cn(
               'relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full border-2 bg-card',
-              s.state === 'done' && 'border-graphite/30 bg-graphite text-white',
+              s.state === 'done' && 'border-green-600/30 bg-green-600 text-white',
               s.state === 'current' && 'border-[var(--brand-red)]',
               s.state === 'upcoming' && 'border-border'
             )}

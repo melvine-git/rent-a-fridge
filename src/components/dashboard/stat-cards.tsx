@@ -39,7 +39,7 @@ export function StatCards({ items }: { items: StatCardItem[] }) {
               <span
                 className={cn(
                   'inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular',
-                  c.trend.pct >= 0 ? 'bg-white/15 text-white' : 'bg-(--brand-red) text-white'
+                  c.trend.pct >= 0 ? 'bg-green-500/25 text-green-100' : 'bg-(--brand-red) text-white'
                 )}
               >
                 {c.trend.pct >= 0 ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}

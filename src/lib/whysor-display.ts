@@ -50,7 +50,7 @@ const FRESH_MS = 2 * 60 * 60 * 1000;
 
 export const SENSOR_STATUS_META: Record<SensorStatus, { label: string; tone: Tone; hint: string }> = {
   reporting: { label: 'Reporting', tone: 'success', hint: 'Latest reading within 2 hours of the data snapshot' },
-  stale: { label: 'Stale', tone: 'warning', hint: 'No reading in the 2 hours before the data snapshot' },
+  stale: { label: 'Stale', tone: 'danger', hint: 'No reading in the 2 hours before the data snapshot' },
   'no-data': { label: 'No data', tone: 'neutral', hint: 'This sensor has no measurements' },
 };
 

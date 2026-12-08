@@ -285,7 +285,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
                                 <span
                                   className={cn(
                                     'flex size-5 shrink-0 items-center justify-center rounded border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ring/50',
-                                    ticked ? 'border-graphite/35 bg-graphite text-white' : 'border-input bg-card'
+                                    ticked ? 'border-green-600/35 bg-green-600 text-white' : 'border-input bg-card'
                                   )}
                                 >
                                   {ticked && <Check className="size-3.5" strokeWidth={3} />}

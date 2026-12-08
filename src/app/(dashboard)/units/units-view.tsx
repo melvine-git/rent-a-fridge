@@ -58,7 +58,7 @@ const TYPE_TINT: Record<UnitType, string> = {
 };
 
 const STATUS_PILL: Record<UnitDisplayStatus, { label: string; icon: LucideIcon; cls: string }> = {
-  AVAILABLE: { label: 'Available', icon: CircleCheck, cls: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40' },
+  AVAILABLE: { label: 'Available', icon: CircleCheck, cls: 'bg-green-50 dark:bg-green-500/15 text-green-700 dark:text-green-400 ring-green-600/20 dark:ring-green-400/30' },
   ON_HIRE: { label: 'On hire', icon: Play, cls: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40' },
   MAINTENANCE: { label: 'Maintenance', icon: Wrench, cls: 'bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-ash ring-smoke/25 dark:ring-smoke/40' },
   BREAKDOWN: { label: 'Breakdown', icon: TriangleAlert, cls: 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand ring-brand/25 dark:ring-brand/30' },
@@ -134,7 +134,7 @@ export function UnitsView({ units }: UnitsViewProps) {
 
   const chips: { key: Filter; label: string; icon: LucideIcon; cls: string; active: string }[] = [
     { key: 'all', label: 'All units', icon: SlidersHorizontal, cls: 'bg-card text-foreground ring-foreground/10', active: 'bg-(--brand-red) text-white ring-transparent' },
-    { key: 'AVAILABLE', label: 'Available', icon: CircleCheck, cls: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40', active: 'bg-graphite text-white ring-graphite/35 dark:ring-smoke/40' },
+    { key: 'AVAILABLE', label: 'Available', icon: CircleCheck, cls: 'bg-green-50 dark:bg-green-500/15 text-green-700 dark:text-green-400 ring-green-600/20 dark:ring-green-400/30', active: 'bg-green-600 text-white ring-green-600 dark:ring-green-400/30' },
     { key: 'ON_HIRE', label: 'On hire', icon: Play, cls: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40', active: 'bg-graphite text-white ring-graphite/35 dark:ring-smoke/40' },
     { key: 'MAINTENANCE', label: 'Maintenance', icon: Wrench, cls: 'bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-ash ring-smoke/25 dark:ring-smoke/40', active: 'bg-graphite text-white ring-graphite/30 dark:ring-smoke/40' },
     { key: 'ISSUES', label: 'Issues', icon: CircleAlert, cls: 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand ring-brand/25 dark:ring-brand/30', active: 'bg-brand text-white ring-brand dark:ring-brand/30' },
@@ -181,9 +181,9 @@ export function UnitsView({ units }: UnitsViewProps) {
                       </span>
                     </span>
                     <span className="tabular block text-[28px] leading-tight font-bold text-[#3A3A3A]">{list.length}</span>
-                    <span className="block text-[13px] font-medium text-graphite">{free} available</span>
+                    <span className="block text-[13px] font-medium text-green-700 dark:text-green-400">{free} available</span>
                     <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-paper">
-                      <span className="block h-full rounded-full bg-(--brand-red)" style={{ width: `${list.length ? (free / list.length) * 100 : 0}%` }} />
+                      <span className="block h-full rounded-full bg-green-500" style={{ width: `${list.length ? (free / list.length) * 100 : 0}%` }} />
                     </span>
                   </span>
                 </button>

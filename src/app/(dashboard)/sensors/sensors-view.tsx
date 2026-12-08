@@ -173,7 +173,7 @@ export function SensorsView({ rows, tags, devices, snapshot, initial }: Props) {
                   <TableCell>
                     <SensorStatusPill status={status} />
                   </TableCell>
-                  <TableCell className="text-muted-foreground">{s.hasForecast ? 'Available' : '—'}</TableCell>
+                  <TableCell className={s.hasForecast ? 'font-medium text-green-700 dark:text-green-400' : 'text-muted-foreground'}>{s.hasForecast ? 'Available' : '—'}</TableCell>
                   <TableCell className="pr-4">{s.virtual ? <MetaChip>Virtual</MetaChip> : <span className="text-muted-foreground">Physical</span>}</TableCell>
                 </TableRow>
               ))}

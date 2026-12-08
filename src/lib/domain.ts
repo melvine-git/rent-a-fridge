@@ -113,17 +113,17 @@ export const STATUS_META: Record<UnitDisplayStatus | BookingStatus, { label: str
   MAINTENANCE: { label: 'Maintenance', tone: 'warning' },
   BREAKDOWN: { label: 'Breakdown', tone: 'danger' },
   CONFIRMED: { label: 'Scheduled', tone: 'scheduled' },
-  COLLECTED: { label: 'Completed', tone: 'neutral' },
+  COLLECTED: { label: 'Completed', tone: 'success' },
   CANCELLED: { label: 'Cancelled', tone: 'danger' },
 };
 
 export const TONE_CLASSES: Record<Tone, { badge: string; dot: string; solid: string; soft: string; text: string }> = {
   success: {
-    badge: 'bg-ink/8 dark:bg-white/10 text-ink dark:text-white ring-ink/15 dark:ring-white/20',
-    dot: 'bg-ink',
-    solid: 'bg-ink text-white',
-    soft: 'bg-ink/8 dark:bg-white/10',
-    text: 'text-ink dark:text-white',
+    badge: 'bg-green-50 dark:bg-green-500/15 text-green-700 dark:text-green-400 ring-green-600/20 dark:ring-green-400/30',
+    dot: 'bg-green-500',
+    solid: 'bg-green-600 text-white',
+    soft: 'bg-green-50 dark:bg-green-500/15',
+    text: 'text-green-700 dark:text-green-400',
   },
   info: {
     badge: 'bg-graphite/10 dark:bg-white/10 text-graphite dark:text-silver ring-graphite/20 dark:ring-white/15',

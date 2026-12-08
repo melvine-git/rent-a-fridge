@@ -29,7 +29,7 @@ export default async function DevicesPage() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <KpiCard label="Total devices" value={total} icon={Cpu} tone="info" />
         <KpiCard label="Active" value={active} icon={CircleCheck} tone="success" />
-        <KpiCard label="Inactive" value={total - active} icon={PowerOff} tone="neutral" />
+        <KpiCard label="Inactive" value={total - active} icon={PowerOff} tone="danger" />
         <KpiCard label="Sensors across devices" value={sensors.length} icon={Activity} tone="scheduled" href="/sensors" />
       </div>
 

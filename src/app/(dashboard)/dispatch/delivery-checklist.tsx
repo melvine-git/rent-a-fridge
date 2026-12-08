@@ -269,11 +269,11 @@ function CheckRow({ label, checked, onChange }: { label: string; checked: boolea
       aria-pressed={checked}
       className={cn(
         'flex w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
-        checked ? 'border-smoke/25 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-foreground' : 'bg-card text-foreground hover:bg-muted/40'
+        checked ? 'border-green-600/25 dark:border-green-400/30 bg-green-50 dark:bg-green-500/15 text-foreground' : 'bg-card text-foreground hover:bg-muted/40'
       )}
     >
       <span
-        className={cn('flex size-4 shrink-0 items-center justify-center rounded border', checked ? 'border-graphite/35 bg-graphite text-white' : 'border-input')}
+        className={cn('flex size-4 shrink-0 items-center justify-center rounded border', checked ? 'border-green-600/35 bg-green-600 text-white' : 'border-input')}
       >
         {checked && <Check className="size-3" strokeWidth={3} />}
       </span>

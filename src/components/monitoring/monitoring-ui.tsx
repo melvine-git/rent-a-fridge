@@ -29,7 +29,7 @@ export function SensorStatusPill({ status, className }: { status: SensorStatus; 
 
 export function DeviceStatusPill({ active }: { active: boolean }) {
   return (
-    <Pill tone={active ? 'success' : 'neutral'} showDot>
+    <Pill tone={active ? 'success' : 'danger'} showDot>
       {active ? 'Active' : 'Inactive'}
     </Pill>
   );
