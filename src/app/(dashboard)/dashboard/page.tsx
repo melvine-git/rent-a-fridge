@@ -8,7 +8,8 @@ import { FleetManagement, type FleetRow } from '@/components/dashboard/fleet-man
 import { UpcomingBookingsCard, type UpcomingBookingRow } from '@/components/dashboard/upcoming-bookings-card';
 import { AttentionPanel } from '@/components/dashboard/attention-panel';
 import { RecentActivityCard } from '@/components/dashboard/recent-activity-card';
-import { bookingGroupStatus, unitDisplayStatus } from '@/lib/domain';
+import { bookingGroupStatus, unitDisplayStatus, GBP } from '@/lib/domain';
+import { CyclingText } from '@/components/app/typed-text';
 import { Boxes, ChartLine, KeyRound, Wrench } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -78,6 +79,22 @@ export default async function DashboardPage() {
   // Attention Center — the same derived notifications the bell shows, worst first
   const attention = shell.notifications.slice(0, 5);
 
+  // Rotating welcome insights — brief one-liners generated from live data
+  const maintenanceCount = display.filter((s) => s === 'MAINTENANCE').length;
+  const breakdownCount = display.filter((s) => s === 'BREAKDOWN').length;
+  const insights = [
+    "Here's what's going on today.",
+    `${total} units in the fleet.`,
+    `${available} available, ${onHire} on hire.`,
+    `${maintenanceCount} in maintenance, ${breakdownCount} broken down.`,
+    `${upcoming.length} upcoming bookings.`,
+    `${thisMonth?.bookings ?? 0} bookings this month.`,
+    `${GBP.format(thisMonth?.revenue ?? 0)} billed this month.`,
+    `${shell.counts.deliveriesToday} deliveries today.`,
+    `${shell.counts.collectionsDue} collections due.`,
+    `${shell.notifications.length} items in the attention center.`,
+  ];
+
   // Business performance — current month KPIs from the monthly aggregates
   const activeHires = new Set(data.hires.map((h) => h.groupId ?? h.id)).size;
   const performanceKpis = {
@@ -95,7 +112,7 @@ export default async function DashboardPage() {
           <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             {greeting()}{admin ? `, ${admin.username}` : ''}
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">Here&apos;s what&apos;s going on today.</p>
+          <CyclingText messages={insights} className="mt-1 block h-5 text-sm text-muted-foreground" />
         </div>
         <StatCards items={statItems} />
       </section>

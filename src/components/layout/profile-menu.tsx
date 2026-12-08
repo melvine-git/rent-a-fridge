@@ -18,6 +18,11 @@ export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) 
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const ref = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -40,7 +45,19 @@ export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) 
     'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground/80 transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:bg-muted';
 
   return (
-    <div ref={ref} className="relative">
+    <div
+      ref={ref}
+      className="relative"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'mouse') return;
+        if (closeTimer.current) clearTimeout(closeTimer.current);
+        setOpen(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== 'mouse') return;
+        closeTimer.current = setTimeout(() => setOpen(false), 150);
+      }}
+    >
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}

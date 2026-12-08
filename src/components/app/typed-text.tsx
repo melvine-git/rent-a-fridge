@@ -50,3 +50,41 @@ export function TypedText({ text, className }: { text: string; className?: strin
     </span>
   );
 }
+
+/**
+ * Rotating typewriter: types each message, holds, erases, then types the next
+ * in a loop. Renders the first message statically under reduced motion.
+ */
+export function CyclingText({ messages, className }: { messages: string[]; className?: string }) {
+  const reduced = useReducedMotion();
+  const [idx, setIdx] = useState(0);
+  const [len, setLen] = useState(0);
+  const [phase, setPhase] = useState<'typing' | 'hold' | 'deleting'>('typing');
+  const msg = messages[idx] ?? '';
+
+  useEffect(() => {
+    if (reduced) return;
+    let id: ReturnType<typeof setTimeout> | undefined;
+    if (phase === 'typing') {
+      id = len < msg.length ? setTimeout(() => setLen((l) => l + 1), 28) : setTimeout(() => setPhase('hold'), 0);
+    } else if (phase === 'hold') {
+      id = setTimeout(() => setPhase('deleting'), 2400);
+    } else if (len > 0) {
+      id = setTimeout(() => setLen((l) => l - 1), 14);
+    } else {
+      setIdx((i) => (i + 1) % messages.length);
+      setPhase('typing');
+    }
+    return () => clearTimeout(id);
+  }, [len, phase, idx, msg.length, messages.length, reduced]);
+
+  const visible = reduced ? messages[0] ?? '' : msg.slice(0, len);
+  return (
+    <span className={className} aria-label={visible}>
+      <span aria-hidden>{visible}</span>
+      <span aria-hidden className={cn('ml-px inline-block w-px animate-pulse text-graphite dark:text-ash', reduced && 'opacity-0')}>
+        |
+      </span>
+    </span>
+  );
+}
