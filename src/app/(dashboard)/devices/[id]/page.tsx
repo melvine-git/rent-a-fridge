@@ -36,7 +36,7 @@ export default async function DeviceDetailPage({ params }: { params: Promise<{ i
           sensors.length > 0 && (
             <Link
               href={`/sensors?device=${encodeURIComponent(device.id)}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-card px-3 text-sm font-medium text-(--brand-red) transition-colors hover:bg-muted"
             >
               View in sensors list <ArrowRight className="size-4" />
             </Link>

@@ -46,8 +46,8 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
       hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite
-            dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red)
+            dark:text-(--brand-red) ring-1 ring-(--brand-red)/25 dark:ring-(--brand-red)/35 ring-inset">
             <BellRing className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Attention center</h2>
@@ -60,7 +60,7 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('open-notifications'))}
           className="inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium
-            whitespace-nowrap text-foreground transition-colors hover:bg-muted"
+            whitespace-nowrap text-(--brand-red) transition-colors hover:bg-muted"
         >
           View alerts <ArrowUpRight className="size-3.5" />
         </button>

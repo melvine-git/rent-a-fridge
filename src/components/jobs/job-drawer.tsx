@@ -236,7 +236,7 @@ function JobSheet({ job, staff, onComplete }: { job: JobTarget; staff: Staff[]; 
             </span>
           </div>
           <div className="mb-3 h-1 overflow-hidden rounded-full bg-muted">
-            <div className="h-full bg-graphite transition-all" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
+            <div className="h-full bg-(--brand-red) transition-all" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
           </div>
           <div className="space-y-3">
             {units.map(({ booking, items }) => {

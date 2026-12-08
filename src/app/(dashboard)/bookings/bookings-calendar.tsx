@@ -547,7 +547,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                 Fleet occupancy: {fleetOccupancy}% <Info className="size-3 text-muted-foreground" />
               </span>
               <span className="h-2 min-w-16 flex-1 overflow-hidden rounded-full bg-muted md:w-40 md:flex-none">
-                <span className="block h-full rounded-full bg-graphite" style={{ width: `${fleetOccupancy}%` }} />
+                <span className="block h-full rounded-full bg-(--brand-red)" style={{ width: `${fleetOccupancy}%` }} />
               </span>
             </div>
           </div>

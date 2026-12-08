@@ -139,7 +139,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
         <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">{live.length === 1 ? 'Unit' : 'Units'}</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 dark:bg-(--brand-red)/15 text-(--brand-red) dark:text-(--brand-red)">
               <Refrigerator className="size-4" />
             </span>
           </div>
@@ -149,7 +149,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
         <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Site power</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 dark:bg-(--brand-red)/15 text-(--brand-red) dark:text-(--brand-red)">
               <Zap className="size-4" />
             </span>
           </div>
@@ -159,7 +159,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
         <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Quoted total</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 dark:bg-(--brand-red)/15 text-(--brand-red) dark:text-(--brand-red)">
               <PoundSterling className="size-4" />
             </span>
           </div>

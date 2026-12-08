@@ -719,7 +719,7 @@ export function CustomerDetailView({
           {/* Accounting */}
           <Panel title="Accounting">
             <div className="flex items-center gap-3 p-4">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-graphite/8 dark:bg-graphite/15 text-sm font-bold text-graphite dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-(--brand-red)/10 dark:bg-(--brand-red)/15 text-sm font-bold text-(--brand-red) dark:text-(--brand-red) ring-1 ring-(--brand-red)/25 dark:ring-(--brand-red)/35">
                 X
               </div>
 

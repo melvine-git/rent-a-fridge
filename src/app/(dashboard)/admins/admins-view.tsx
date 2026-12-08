@@ -37,7 +37,7 @@ function Feedback({ state }: { state: AuthFormState }) {
 
 const cardCls = 'flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs)';
 const headerCls = 'flex items-center gap-2.5 border-b px-5 py-4';
-const iconChipCls = 'flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite ring-1 ring-graphite/35 ring-inset dark:text-ash dark:ring-smoke/40';
+const iconChipCls = 'flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red) ring-1 ring-(--brand-red)/25 ring-inset dark:text-(--brand-red) dark:ring-(--brand-red)/35';
 
 export function AdminsView({ admins, meId }: { admins: AdminRow[]; meId: string }) {
   const [addState, addAction, addPending] = useActionState<AuthFormState, FormData>(addAdminAction, {});

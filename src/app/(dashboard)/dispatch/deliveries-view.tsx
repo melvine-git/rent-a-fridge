@@ -794,7 +794,7 @@ function VanLoad({
             </p>
             <div className="mt-2 flex items-center gap-3">
               <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                <span className="block h-full rounded-full bg-graphite" style={{ width: `${pct}%` }} />
+                <span className="block h-full rounded-full bg-(--brand-red)" style={{ width: `${pct}%` }} />
               </span>
               <span className="tabular text-xs text-muted-foreground">{pct}%</span>
             </div>

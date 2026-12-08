@@ -183,7 +183,7 @@ export function UnitsView({ units }: UnitsViewProps) {
                     <span className="tabular block text-[28px] leading-tight font-bold text-[#3A3A3A]">{list.length}</span>
                     <span className="block text-[13px] font-medium text-graphite">{free} available</span>
                     <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-paper">
-                      <span className="block h-full rounded-full bg-graphite" style={{ width: `${list.length ? (free / list.length) * 100 : 0}%` }} />
+                      <span className="block h-full rounded-full bg-(--brand-red)" style={{ width: `${list.length ? (free / list.length) * 100 : 0}%` }} />
                     </span>
                   </span>
                 </button>
@@ -368,7 +368,7 @@ function UtilBar({ value, className }: { value: number; className?: string }) {
   return (
     <span className={cn('flex items-center gap-2', className)}>
       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-        <span className="block h-full rounded-full bg-foreground" style={{ width: `${value}%` }} />
+        <span className="block h-full rounded-full bg-(--brand-red)" style={{ width: `${value}%` }} />
       </span>
       <span className="tabular w-8 text-right text-xs text-muted-foreground">{value}%</span>
     </span>

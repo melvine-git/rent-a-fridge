@@ -51,12 +51,12 @@ export function FleetManagement({ rows }: { rows: FleetRow[] }) {
     <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200 hover:scale-101 hover:shadow-(--shadow-md)">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red) dark:text-(--brand-red) ring-1 ring-(--brand-red)/25 dark:ring-(--brand-red)/35 ring-inset">
             <Warehouse className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Fleet management</h2>
         </div>
-        <Link href="/units" className="inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:bg-muted">
+        <Link href="/units" className="inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-(--brand-red) transition-colors hover:bg-muted">
           View all <ArrowRight className="size-3.5" />
         </Link>
       </header>

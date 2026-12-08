@@ -192,7 +192,7 @@ export function MaintenanceView({
           <Panel
             title="Recent activity"
             action={
-              <button onClick={() => setActiveTab('logs')} className="text-xs font-medium text-muted-foreground hover:text-foreground">
+              <button onClick={() => setActiveTab('logs')} className="text-xs font-medium text-(--brand-red) hover:underline">
                 View all
               </button>
             }

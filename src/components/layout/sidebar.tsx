@@ -117,7 +117,7 @@ export function Sidebar({ isOpen, onClose, counts }: SidebarProps) {
                           : 'text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                       )}
                     >
-                      <item.icon className="size-4 shrink-0" strokeWidth={2.2} />
+                      <item.icon className={cn('size-4 shrink-0', active && 'text-(--brand-red)')} strokeWidth={2.2} />
                       <span className="flex-1 truncate">{item.label}</span>
                       {!!item.count && (
                         <span

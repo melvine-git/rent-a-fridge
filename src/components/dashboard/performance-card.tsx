@@ -38,12 +38,12 @@ export function PerformanceCard({ data, kpis }: { data: PerformanceData; kpis: P
     <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200 hover:scale-101 hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite ring-1 ring-graphite/35 ring-inset dark:text-ash dark:ring-smoke/40">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red) ring-1 ring-(--brand-red)/25 ring-inset dark:text-(--brand-red) dark:ring-(--brand-red)/35">
             <ChartColumn className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Business performance</h2>
         </div>
-        <Link href="/bookings" className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
+        <Link href="/bookings" className="inline-flex items-center gap-1 text-xs font-medium text-(--brand-red) transition-colors hover:underline">
           View bookings <ArrowUpRight className="size-3.5" />
         </Link>
       </header>
@@ -57,7 +57,7 @@ export function PerformanceCard({ data, kpis }: { data: PerformanceData; kpis: P
               {s.sub}
               {'progress' in s && s.progress !== undefined && (
                 <span className="h-1 w-16 overflow-hidden rounded-full bg-muted">
-                  <span className="block h-full rounded-full bg-graphite transition-[width] duration-700" style={{ width: `${Math.min(100, Math.max(0, s.progress))}%` }} />
+                  <span className="block h-full rounded-full bg-(--brand-red) transition-[width] duration-700" style={{ width: `${Math.min(100, Math.max(0, s.progress))}%` }} />
                 </span>
               )}
             </p>

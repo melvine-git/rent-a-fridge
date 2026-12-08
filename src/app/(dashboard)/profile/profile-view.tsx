@@ -39,7 +39,7 @@ export function ProfileView({ username, photoUrl }: { username: string; photoUrl
       {/* Profile photo */}
       <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) lg:col-span-2">
         <header className="flex items-center gap-2.5 border-b px-5 py-4">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite ring-1 ring-graphite/35 ring-inset dark:text-ash dark:ring-smoke/40">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red) ring-1 ring-(--brand-red)/25 ring-inset dark:text-(--brand-red) dark:ring-(--brand-red)/35">
             <ImagePlus className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Profile photo</h2>
@@ -72,7 +72,7 @@ export function ProfileView({ username, photoUrl }: { username: string; photoUrl
       {/* Details + password */}
       <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) lg:col-span-3">
         <header className="flex items-center gap-2.5 border-b px-5 py-4">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite ring-1 ring-graphite/35 ring-inset dark:text-ash dark:ring-smoke/40">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red) ring-1 ring-(--brand-red)/25 ring-inset dark:text-(--brand-red) dark:ring-(--brand-red)/35">
             <UserRound className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Account details</h2>

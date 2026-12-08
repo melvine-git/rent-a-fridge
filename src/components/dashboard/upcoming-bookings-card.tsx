@@ -19,12 +19,12 @@ export function UpcomingBookingsCard({ rows }: { rows: UpcomingBookingRow[] }) {
     <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200 hover:scale-101 hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-(--brand-red)/10 text-(--brand-red) dark:text-(--brand-red) ring-1 ring-(--brand-red)/25 dark:ring-(--brand-red)/35 ring-inset">
             <CalendarClock className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Upcoming bookings</h2>
         </div>
-        <Link href="/bookings" className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
+        <Link href="/bookings" className="inline-flex items-center gap-1 text-xs font-medium text-(--brand-red) transition-colors hover:underline">
           View all <ArrowUpRight className="size-3.5" />
         </Link>
       </header>

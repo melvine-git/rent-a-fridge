@@ -276,7 +276,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
               · {formatDate(currentBooking.startDate)} – {formatDate(currentBooking.endDate)}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-ink dark:text-ash">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-(--brand-red)">
             View booking <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
