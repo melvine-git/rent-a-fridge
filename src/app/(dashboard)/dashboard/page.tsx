@@ -103,11 +103,11 @@ export default async function DashboardPage() {
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
         <div className="space-y-4 lg:space-y-5">
           <PerformanceCard data={data.performance} kpis={performanceKpis} />
-          <FleetOverviewCard slices={slices} total={units.length} />
-          <RecentActivityCard items={data.activity} />
+          <FleetManagement rows={fleetRows} />
         </div>
         <div className="space-y-4 lg:space-y-5">
-          <FleetManagement rows={fleetRows} />
+          <FleetOverviewCard slices={slices} total={units.length} />
+          <RecentActivityCard items={data.activity} />
           <UpcomingBookingsCard rows={upcomingRows} />
           <AttentionPanel items={attention} />
         </div>

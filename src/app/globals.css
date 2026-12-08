@@ -76,7 +76,7 @@
   --accent: color-mix(in srgb, var(--color-silver) 35%, #FFFFFF);
   --accent-foreground: var(--color-ink);
   --destructive: var(--color-brand);
-  --border: var(--color-silver);
+  --border: rgb(198 196 196 / 0.6);
   --input: var(--color-silver);
   --ring: var(--color-brand);
   --chart-1: var(--color-brand);
@@ -155,7 +155,7 @@
   --accent: rgb(255 255 255 / 0.12);
   --accent-foreground: #FFFFFF;
   --destructive: var(--color-brand);
-  --border: var(--color-smoke);
+  --border: rgb(255 255 255 / 0.1);
   --input: var(--color-smoke);
   --ring: var(--color-brand);
   --chart-1: var(--color-brand);
