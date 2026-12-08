@@ -24,10 +24,10 @@ export default async function DashboardPage() {
   const available = display.filter((s) => s === 'AVAILABLE').length;
   const servicing = display.filter((s) => s === 'MAINTENANCE' || s === 'BREAKDOWN').length;
   const slices = [
-    { label: 'Available', value: available, color: '#16A34A' },
-    { label: 'On hire', value: onHire, color: '#2563EB' },
-    { label: 'Under maintenance', value: display.filter((s) => s === 'MAINTENANCE').length, color: '#F59E0B' },
-    { label: 'Broken down', value: display.filter((s) => s === 'BREAKDOWN').length, color: '#3A3734' },
+    { label: 'Available', value: available, color: '#9C9B9B' },
+    { label: 'On hire', value: onHire, color: '#3A3A3A' },
+    { label: 'Under maintenance', value: display.filter((s) => s === 'MAINTENANCE').length, color: '#6B6B6B' },
+    { label: 'Broken down', value: display.filter((s) => s === 'BREAKDOWN').length, color: '#BF2216' },
   ];
 
   // Stat cards — fleet counts plus billed revenue; only revenue has real
@@ -90,7 +90,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-5 lg:space-y-6">
-      <section className="rounded-4xl bg-gradient-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] p-5 shadow-(--shadow-md) sm:p-6">
+      <section className="rounded-4xl border border-white/10 bg-linear-to-r from-[#3A3A3A] to-[#525252] p-5 shadow-(--shadow-md) sm:p-6">
         <div className="mb-5">
           <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
             {greeting()}{admin ? `, ${admin.username}` : ''}

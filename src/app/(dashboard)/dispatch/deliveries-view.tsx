@@ -299,7 +299,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
                     aria-pressed={active}
                     className={cn(
                       'flex min-w-20 flex-1 shrink-0 flex-col items-center rounded-2xl border px-1.5 py-2.5 whitespace-nowrap text-center transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
-                      active ? 'border-transparent bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]' : 'border-white/70 bg-white/85 backdrop-blur hover:bg-white hover:shadow-(--shadow-sm)'
+                      active ? 'border-transparent bg-(--brand-red) text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]' : 'border-white/70 bg-white/85 backdrop-blur hover:bg-white hover:shadow-(--shadow-sm)'
                     )}
                   >
                     <span className={cn('text-[11px] font-medium', active ? 'text-white/75' : 'text-muted-foreground')}>
@@ -307,8 +307,8 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
                     </span>
                     <span className="tabular text-[13px] font-semibold">{d === today || d === tomorrow ? dayLabel(d, { weekday: 'short', day: 'numeric', month: 'short' }) : dayLabel(d, { day: 'numeric', month: 'short' })}</span>
                     <span className={cn('mt-0.5 inline-flex items-center gap-1 text-[11px]', active ? 'text-background/80' : list.length ? 'text-foreground' : 'text-muted-foreground')}>
-                      {hasOverdue && <span className="size-1.5 rounded-full bg-red-500" />}
-                      {isPast && list.length > 0 && <Check className="size-3 text-emerald-500" strokeWidth={3} />}
+                      {hasOverdue && <span className="size-1.5 rounded-full bg-brand" />}
+                      {isPast && list.length > 0 && <Check className="size-3 text-smoke" strokeWidth={3} />}
                       {list.length ? (isPast ? `${list.length} done` : `${list.length} stop${list.length > 1 ? 's' : ''}`) : isPast ? 'No jobs' : 'No stops'}
                     </span>
                   </button>
@@ -340,7 +340,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
                       : 'Deliveries and collections in time order'}
               </p>
             </div>
-            {past && doneList.length > 0 && <span className="rounded-full bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">Completed run</span>}
+            {past && doneList.length > 0 && <span className="rounded-full bg-graphite/8 dark:bg-graphite/15 px-2.5 py-1 text-[11px] font-semibold text-graphite dark:text-ash">Completed run</span>}
             {!past && run.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 {custom && !editing && (
@@ -357,7 +357,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
                   type="button"
                   onClick={() => (run.length < 2 && !editing ? needTwo('Edit run') : setEditing((e) => !e))}
                   title="Reorder the stops by hand"
-                  className={cn('inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors', editing ? 'border-transparent bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' : 'bg-card hover:bg-muted')}
+                  className={cn('inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors', editing ? 'border-transparent bg-(--brand-red) text-white' : 'bg-card hover:bg-muted')}
                 >
                   {editing ? <Check className="size-4" /> : <PencilLine className="size-4" />} {editing ? 'Done' : 'Edit run'}
                 </button>
@@ -387,7 +387,7 @@ export function DeliveriesView({ today, deliveries, collections, onHire, deliver
           ) : (
             <>
               <ol className="relative space-y-3 px-4 pt-5 sm:px-6">
-                <span className="absolute top-8 bottom-6 left-15.5 hidden w-0.5 rounded-full sm:block bg-linear-to-b from-(--brand-red) via-red-200 to-transparent" aria-hidden />
+                <span className="absolute top-8 bottom-6 left-15.5 hidden w-0.5 rounded-full sm:block bg-linear-to-b from-(--brand-red) via-brand/25 to-transparent" aria-hidden />
                 {run.map((s, i) => (
                   <StopRow
                     key={s.key}
@@ -524,7 +524,7 @@ function StopRow({
     <li className="relative grid grid-cols-[48px_minmax(0,1fr)] gap-x-3 sm:grid-cols-[56px_minmax(0,1fr)] sm:gap-x-4">
       {/* Time + sequence on the run line */}
       <div className="flex flex-col items-center gap-1.5 pt-3">
-        <span className={cn('tabular rounded-md px-2 py-0.5 text-[13px] font-semibold', hot ? 'bg-red-50 dark:bg-red-500/15 text-(--brand-red) ring-1 ring-red-200 dark:ring-red-400/30' : 'bg-muted text-foreground')}>{stop.time ?? 'Any'}</span>
+        <span className={cn('tabular rounded-md px-2 py-0.5 text-[13px] font-semibold', hot ? 'bg-brand/10 dark:bg-brand/15 text-(--brand-red) ring-1 ring-brand/25 dark:ring-brand/30' : 'bg-muted text-foreground')}>{stop.time ?? 'Any'}</span>
         <span className={cn('relative z-10 flex size-3.5 items-center justify-center rounded-full border-2 bg-card', hot ? 'border-(--brand-red)' : 'border-border')} />
         {editing ? (
           <span className="flex flex-col gap-0.5">
@@ -548,8 +548,8 @@ function StopRow({
         aria-pressed={selected}
         className={cn(
           'flex min-w-0 flex-col gap-4 rounded-xl border p-4 text-left transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-ring/40 sm:flex-row',
-          stop.overdue ? 'border-red-100 dark:border-red-400/30 bg-red-50/50 dark:bg-red-500/15' : 'bg-card',
-          selected ? 'shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] ring-1 ring-red-200 dark:ring-red-400/30' : 'hover:shadow-(--shadow-sm)'
+          stop.overdue ? 'border-brand/15 dark:border-brand/30 bg-brand/10 dark:bg-brand/15' : 'bg-card',
+          selected ? 'shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] ring-1 ring-brand/25 dark:ring-brand/30' : 'hover:shadow-(--shadow-sm)'
         )}
       >
         <div className="min-w-0 flex-1 space-y-2">
@@ -557,7 +557,7 @@ function StopRow({
             <span
               className={cn(
                 'inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
-                stop.overdue ? 'bg-card text-red-700 dark:text-red-400 ring-red-200 dark:ring-red-400/30' : isDelivery ? 'bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-400 ring-violet-200 dark:ring-violet-400/30' : 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 ring-amber-200 dark:ring-amber-400/30'
+                stop.overdue ? 'bg-card text-brand dark:text-brand ring-brand/25 dark:ring-brand/30' : isDelivery ? 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40' : 'bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-ash ring-smoke/25 dark:ring-smoke/40'
               )}
             >
               {stop.overdue && <TriangleAlert className="size-3" />}
@@ -595,11 +595,11 @@ function StopRow({
           </div>
           {items.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
-              <span className="inline-flex items-center gap-1 font-semibold text-amber-800 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1 font-semibold text-ink dark:text-ash">
                 <Package className="size-3" /> {isDelivery ? 'Load:' : 'Bring back:'}
               </span>
               {items.map((i) => (
-                <span key={i} className="rounded-md bg-amber-50 dark:bg-amber-500/15 px-1.5 py-0.5 font-medium text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">
+                <span key={i} className="rounded-md bg-graphite/8 dark:bg-graphite/15 px-1.5 py-0.5 font-medium text-ink dark:text-silver ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
                   {i}
                 </span>
               ))}
@@ -615,7 +615,7 @@ function StopRow({
             }}
             className={cn(
               'inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold text-white shadow-(--shadow-xs) transition-colors sm:flex-none',
-              isDelivery ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] hover:opacity-90' : 'bg-emerald-600 hover:bg-emerald-700'
+              isDelivery ? 'bg-(--brand-red) hover:opacity-90' : 'bg-graphite hover:bg-ink'
             )}
           >
             {isDelivery ? <Truck className="size-4" /> : <PackageCheck className="size-4" />}
@@ -675,7 +675,7 @@ function DoneRow({ stop, selected, onSelect }: { stop: DoneStop; selected: boole
       >
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 dark:bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-200 dark:ring-emerald-400/30 ring-inset">
+            <span className="inline-flex items-center gap-1 rounded-md bg-graphite/8 dark:bg-graphite/15 px-2 py-0.5 text-[11px] font-semibold text-graphite dark:text-ash ring-1 ring-smoke/25 dark:ring-smoke/40 ring-inset">
               <Check className="size-3" strokeWidth={3} />
               {isDelivery ? 'Delivered' : 'Collected'}
             </span>
@@ -694,7 +694,7 @@ function DoneRow({ stop, selected, onSelect }: { stop: DoneStop; selected: boole
           </div>
           <p className="truncate text-sm text-muted-foreground">{b.deliveryAddress}</p>
           <p className="flex items-center gap-1 text-xs text-muted-foreground">
-            {stop.done.hasSignature && <PenLine className="size-3 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label="Signature captured" />}
+            {stop.done.hasSignature && <PenLine className="size-3 shrink-0 text-graphite dark:text-ash" aria-label="Signature captured" />}
             {stop.done.signedBy ? `Signed by ${stop.done.signedBy}` : 'Signed off'} · {stop.time}
           </p>
         </div>
@@ -752,7 +752,7 @@ function VanLoad({
   return (
     <section className="h-fit overflow-hidden rounded-2xl border bg-card shadow-(--shadow-xs)">
       <div className="flex items-center gap-3 border-b px-5 py-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-50 dark:bg-red-500/15 text-(--brand-red)">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 dark:bg-brand/15 text-(--brand-red)">
           <Package className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
@@ -794,7 +794,7 @@ function VanLoad({
             </p>
             <div className="mt-2 flex items-center gap-3">
               <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${pct}%` }} />
+                <span className="block h-full rounded-full bg-graphite" style={{ width: `${pct}%` }} />
               </span>
               <span className="tabular text-xs text-muted-foreground">{pct}%</span>
             </div>
@@ -812,7 +812,7 @@ function VanLoad({
           <span
             className={cn(
               'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold',
-              status === 'In progress' ? 'bg-red-50 dark:bg-red-500/15 text-(--brand-red)' : status === 'Complete' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-muted text-muted-foreground'
+              status === 'In progress' ? 'bg-brand/10 dark:bg-brand/15 text-(--brand-red)' : status === 'Complete' ? 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash' : 'bg-muted text-muted-foreground'
             )}
           >
             {status}
@@ -855,7 +855,7 @@ function UnitChip({ line }: { line: Job }) {
 
 function Count({ item, n }: { item: string; n: number }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-50 dark:bg-amber-500/15 px-2 py-1 text-xs font-medium text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">
+    <span className="inline-flex items-center gap-1.5 rounded-md bg-graphite/8 dark:bg-graphite/15 px-2 py-1 text-xs font-medium text-ink dark:text-silver ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
       <span className="tabular text-[11px] font-semibold">{n}×</span>
       {item}
     </span>

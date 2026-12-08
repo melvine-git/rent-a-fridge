@@ -21,7 +21,7 @@ export function SignaturePad({ value, onChange, className, disabled }: Signature
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
-    ctx.strokeStyle = '#1c1917';
+    ctx.strokeStyle = '#3A3A3A';
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';

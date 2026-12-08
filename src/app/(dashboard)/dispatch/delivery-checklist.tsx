@@ -66,7 +66,7 @@ export function DeliveryChecklistComponent({ docket, onComplete }: DeliveryCheck
   useEffect(() => {
     const ctx = canvasRef.current?.getContext('2d');
     if (ctx) {
-      ctx.strokeStyle = '#1c1917';
+      ctx.strokeStyle = '#3A3A3A';
       ctx.lineWidth = 2;
       ctx.lineCap = 'round';
     }
@@ -269,11 +269,11 @@ function CheckRow({ label, checked, onChange }: { label: string; checked: boolea
       aria-pressed={checked}
       className={cn(
         'flex w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
-        checked ? 'border-emerald-200 dark:border-emerald-400/30 bg-emerald-50/60 dark:bg-emerald-500/15 text-foreground' : 'bg-card text-foreground hover:bg-muted/40'
+        checked ? 'border-smoke/25 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-foreground' : 'bg-card text-foreground hover:bg-muted/40'
       )}
     >
       <span
-        className={cn('flex size-4 shrink-0 items-center justify-center rounded border', checked ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-input')}
+        className={cn('flex size-4 shrink-0 items-center justify-center rounded border', checked ? 'border-graphite/35 bg-graphite text-white' : 'border-input')}
       >
         {checked && <Check className="size-3" strokeWidth={3} />}
       </span>

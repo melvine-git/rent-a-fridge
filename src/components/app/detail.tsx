@@ -50,12 +50,12 @@ export function Timeline({ steps }: { steps: TimelineStep[] }) {
       {steps.map((s, i) => (
         <li key={s.label} className="relative flex gap-3 pb-5 last:pb-0">
           {i < steps.length - 1 && (
-            <span className={cn('absolute top-6 left-[11px] h-[calc(100%-20px)] w-px', s.state === 'done' ? 'bg-emerald-500' : 'bg-border')} />
+            <span className={cn('absolute top-6 left-[11px] h-[calc(100%-20px)] w-px', s.state === 'done' ? 'bg-graphite' : 'bg-border')} />
           )}
           <span
             className={cn(
               'relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full border-2 bg-card',
-              s.state === 'done' && 'border-emerald-500 bg-emerald-500 text-white',
+              s.state === 'done' && 'border-graphite/30 bg-graphite text-white',
               s.state === 'current' && 'border-[var(--brand-red)]',
               s.state === 'upcoming' && 'border-border'
             )}

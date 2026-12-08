@@ -65,7 +65,7 @@ export function BookingActions({ reference, lines, staff, units }: Props) {
   return (
     <>
       <button
-        className={`${outlineBtn} ${paid ? 'border-emerald-200 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-500/20' : ''}`}
+        className={`${outlineBtn} ${paid ? 'border-smoke/25 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash hover:bg-graphite/10 dark:hover:bg-graphite/20' : ''}`}
         onClick={togglePaid}
         disabled={isPaying}
         title={paid ? 'Payment received. Click to mark unpaid' : 'Record that payment has been made (dispatch can happen)'}
@@ -79,7 +79,7 @@ export function BookingActions({ reference, lines, staff, units }: Props) {
         <MessageSquare className="size-4" /> <span className="hidden xl:inline">SMS</span>
       </button>
       {toDeliver.length > 0 && onHire.length === 0 && (
-        <button className={`${outlineBtn} text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15`} onClick={() => setCancelOpen(true)}>
+        <button className={`${outlineBtn} text-brand dark:text-brand hover:bg-brand/10 dark:hover:bg-brand/15`} onClick={() => setCancelOpen(true)}>
           <Ban className="size-4" /> Cancel
         </button>
       )}
@@ -100,7 +100,7 @@ export function BookingActions({ reference, lines, staff, units }: Props) {
         </Button>
       )}
       {onHire.length > 0 && (
-        <Button onClick={() => setJob({ bookings: onHire, type: 'collection', delivered })} className="h-9 gap-1.5 bg-emerald-600 bg-none px-3 hover:bg-emerald-700">
+        <Button onClick={() => setJob({ bookings: onHire, type: 'collection', delivered })} className="h-9 gap-1.5 bg-graphite bg-none px-3 hover:bg-ink">
           <PackageCheck /> Record collection
         </Button>
       )}
@@ -145,7 +145,7 @@ export function BookingActions({ reference, lines, staff, units }: Props) {
             <Button variant="outline" onClick={() => setCancelOpen(false)} className="h-9 px-4">
               Keep booking
             </Button>
-            <Button onClick={doCancel} disabled={isCancelling} className="h-9 bg-red-600 bg-none px-4 hover:bg-red-700">
+            <Button onClick={doCancel} disabled={isCancelling} className="h-9 bg-brand bg-none px-4 hover:bg-brand">
               {isCancelling ? 'Cancelling…' : 'Cancel booking'}
             </Button>
           </DialogFooter>

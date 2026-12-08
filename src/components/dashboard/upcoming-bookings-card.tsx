@@ -19,7 +19,7 @@ export function UpcomingBookingsCard({ rows }: { rows: UpcomingBookingRow[] }) {
     <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200 hover:scale-101 hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 ring-1 ring-blue-600/20 dark:ring-blue-400/25 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
             <CalendarClock className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Upcoming bookings</h2>
@@ -46,7 +46,7 @@ export function UpcomingBookingsCard({ rows }: { rows: UpcomingBookingRow[] }) {
                     <span className="font-mono-unit">{b.reference}</span>
                     <span aria-hidden>·</span>
                     <span className="tabular">{formatDate(b.startDate)}</span>
-                    {b.late && <span className="font-medium text-red-600 dark:text-red-400">delivery late</span>}
+                    {b.late && <span className="font-medium text-brand dark:text-brand">delivery late</span>}
                   </p>
                 </div>
                 <StatusBadge status={b.status} />

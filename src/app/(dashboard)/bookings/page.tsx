@@ -38,14 +38,14 @@ export default async function BookingsPage() {
         title="Bookings"
         description="Manage your active hires and upcoming collections."
         meta={
-          <span className="tabular rounded-full bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:text-blue-400 ring-1 ring-blue-600/15 dark:ring-blue-400/30 ring-inset">
+          <span className="tabular rounded-full bg-graphite/8 dark:bg-graphite/15 px-2.5 py-0.5 text-xs font-semibold text-graphite dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
             {onHireCount} out on hire
           </span>
         }
         actions={
           <Link
             href="/bookings/new"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-opacity hover:opacity-90"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-(--brand-red) px-3 text-sm font-medium text-white shadow-(--shadow-xs) transition-opacity hover:opacity-90"
           >
             <Plus className="size-4" />
             New booking

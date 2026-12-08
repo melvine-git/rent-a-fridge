@@ -40,10 +40,10 @@ const UNIT_TYPES: UnitType[] = [
 ];
 
 const DOT: Record<UnitDisplayStatus, string> = {
-  AVAILABLE: "bg-emerald-500",
-  ON_HIRE: "bg-blue-500",
-  MAINTENANCE: "bg-amber-500",
-  BREAKDOWN: "bg-red-500",
+  AVAILABLE: "bg-graphite",
+  ON_HIRE: "bg-graphite",
+  MAINTENANCE: "bg-graphite",
+  BREAKDOWN: "bg-brand",
 };
 
 /** Unit-centric hire board: status + type filters, search, and cards linking to each unit's page. */
@@ -131,7 +131,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
               className={cn(
                 "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium whitespace-nowrap transition-colors",
                 status === p.value
-                  ? "bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white"
+                  ? "bg-(--brand-red) text-white"
                   : "border bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
@@ -165,7 +165,7 @@ export function HireBoard({ rows }: { rows: HireBoardRow[] }) {
                   className={cn(
                     "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors",
                     active
-                      ? "border-transparent bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white"
+                      ? "border-transparent bg-(--brand-red) text-white"
                       : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >

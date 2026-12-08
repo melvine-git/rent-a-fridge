@@ -126,19 +126,19 @@ export function LinesEditor({
         const days = l.startDate && l.endDate && l.endDate >= l.startDate ? daysBetween(l.startDate, l.endDate) : 0;
         const charge = lineCharge({ startDate: l.startDate, endDate: l.endDate, rate: Number(l.rate) || 0, ratePeriod: l.ratePeriod });
         return (
-          <li key={l.key} className={cn('overflow-hidden rounded-md border bg-card', problem && 'border-red-300 dark:border-red-400/30')}>
+          <li key={l.key} className={cn('overflow-hidden rounded-md border bg-card', problem && 'border-brand/40 dark:border-brand/30')}>
             <header className="flex items-center gap-2 border-b bg-muted/40 px-3 py-2">
               {unit && <UnitTypeIcon type={unit.unitType} />}
               <span className="font-mono-unit text-sm text-foreground">{l.unitId}</span>
               {unit && <span className="text-xs text-muted-foreground">{UNIT_TYPE_LABELS[unit.unitType]}</span>}
               {onHire && (
-                <span className="inline-flex items-center gap-1 rounded bg-sky-50 dark:bg-sky-500/15 px-1.5 py-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-400">
+                <span className="inline-flex items-center gap-1 rounded bg-graphite/8 dark:bg-graphite/15 px-1.5 py-0.5 text-[11px] font-medium text-graphite dark:text-ash">
                   <Lock className="size-3" /> On hire
                 </span>
               )}
               <span className="ml-auto text-xs text-muted-foreground">{days ? `${days} day${days > 1 ? 's' : ''}` : ''}</span>
               {!onHire && (
-                <button type="button" onClick={() => onRemove(l.key)} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400" aria-label={`Remove ${l.unitId}`}>
+                <button type="button" onClick={() => onRemove(l.key)} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-brand/10 dark:hover:bg-brand/15 hover:text-brand dark:hover:text-brand" aria-label={`Remove ${l.unitId}`}>
                   <Trash2 className="size-4" />
                 </button>
               )}
@@ -213,7 +213,7 @@ export function LinesEditor({
                 )}
               </div>
               {problem && (
-                <p className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-brand dark:text-brand">
                   <TriangleAlert className="size-3.5" /> {problem}
                 </p>
               )}
@@ -352,7 +352,7 @@ export function QuoteEditor({ lines, value, onChange }: { lines: LineDraft[]; va
                 <tr key={l.id ?? l.unitId + l.startDate} className="text-muted-foreground">
                   <td className="px-3 py-2">
                     <span className="whitespace-nowrap text-foreground">Hire of {l.unitId}</span>
-                    {l.rate === undefined && <span className="ml-2 text-xs text-amber-700 dark:text-amber-400">No rate set</span>}
+                    {l.rate === undefined && <span className="ml-2 text-xs text-graphite dark:text-ash">No rate set</span>}
                   </td>
                   <td className="tabular px-3 py-2 text-right whitespace-nowrap">
                     {c.qty} {c.unit}
@@ -376,7 +376,7 @@ export function QuoteEditor({ lines, value, onChange }: { lines: LineDraft[]; va
                 </td>
                 <td className="tabular px-3 py-1.5 text-right text-foreground">{GBP.format((Number(e.quantity) || 0) * (Number(e.unitPrice) || 0))}</td>
                 <td className="pr-1.5">
-                  <button type="button" onClick={() => set({ extras: value.extras.filter((x) => x.id !== e.id) })} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400" aria-label="Remove line">
+                  <button type="button" onClick={() => set({ extras: value.extras.filter((x) => x.id !== e.id) })} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-brand/10 dark:hover:bg-brand/15 hover:text-brand dark:hover:text-brand" aria-label="Remove line">
                     <Trash2 className="size-3.5" />
                   </button>
                 </td>

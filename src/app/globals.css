@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Approved brand palette — the only hue is brand red; everything else is grayscale. */
+@theme {
+  --color-brand: #bf2216;
+  --color-ink: #3a3a3a;
+  --color-graphite: #525252;
+  --color-smoke: #6b6b6b;
+  --color-ash: #9c9b9b;
+  --color-silver: #c6c4c4;
+  --color-paper: #efefef;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -50,81 +61,65 @@
 }
 
 :root {
-  --background: #EFEEEB;
-  --foreground: #1C1917;
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
   --card: #FFFFFF;
-  --card-foreground: #1C1917;
+  --card-foreground: var(--color-ink);
   --popover: #FFFFFF;
-  --popover-foreground: #1C1917;
-  --primary: #BF2216;
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-brand);
   --primary-foreground: #FFFFFF;
-  --secondary: #F5F5F4;
-  --secondary-foreground: #292524;
-  --muted: #F5F5F4;
-  --muted-foreground: #6B6560;
-  --accent: #F5F5F4;
-  --accent-foreground: #1C1917;
-  --destructive: #DC2626;
-  --border: #E4E2DE;
-  --input: #E2DFDC;
-  --ring: #BF2216;
-  --chart-1: #BF2216;
-  --chart-2: #16A34A;
-  --chart-3: #2563EB;
-  --chart-4: #7C3AED;
-  --chart-5: #78716C;
+  --secondary: color-mix(in srgb, var(--color-silver) 35%, #FFFFFF);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper);
+  --muted-foreground: var(--color-smoke);
+  --accent: color-mix(in srgb, var(--color-silver) 35%, #FFFFFF);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-brand);
+  --border: var(--color-silver);
+  --input: var(--color-silver);
+  --ring: var(--color-brand);
+  --chart-1: var(--color-brand);
+  --chart-2: var(--color-ink);
+  --chart-3: var(--color-smoke);
+  --chart-4: var(--color-ash);
+  --chart-5: var(--color-silver);
   --radius: 0.5rem;
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #3A3A3A;
-  --sidebar-primary: #BF2216;
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-brand);
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F5F5F4;
-  --sidebar-accent-foreground: #1C1917;
-  --sidebar-border: #E7E5E4;
-  --sidebar-ring: #BF2216;
+  --sidebar-accent: var(--color-paper);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-silver);
+  --sidebar-ring: var(--color-brand);
 
-  /* Brand Palette */
-  --brand-red: #BF2216;
-  --brand-red-light: #F04438;
-  --brand-red-dark: #9E1D12;
-  --brand-blue: #007AFF;
-  --charcoal: #3A3A3A;
-  --charcoal-light: #57534E;
-  --charcoal-dark: #1F1F1F;
-  --warm-white: #FAFAF9;
-  --warm-gray-50: #FAFAF9;
-  --warm-gray-100: #F5F5F4;
-  --warm-gray-200: #E7E5E4;
-  --warm-gray-300: #D6D3D1;
-  --warm-gray-400: #A8A29E;
-  --warm-gray-500: #78716C;
-  --warm-gray-600: #57534E;
-  --warm-gray-700: #44403C;
-  --warm-gray-800: #292524;
-  --warm-gray-900: #1C1917;
+  /* Brand tokens */
+  --brand-red: var(--color-brand);
+  --charcoal: var(--color-ink);
 
-  /* Status Colors - Refined */
-  --status-available: #16A34A;
-  --status-available-bg: #DCFCE7;
-  --status-available-border: #86EFAC;
-  --status-booked: #E3000F;
-  --status-booked-bg: #FEE2E2;
-  --status-booked-border: #FECACA;
-  --status-delivery: #2563EB;
-  --status-delivery-bg: #DBEAFE;
-  --status-delivery-border: #93C5FD;
-  --status-collection: #9333EA;
-  --status-collection-bg: #F3E8FF;
-  --status-collection-border: #C4B5FD;
-  --status-maintenance: #78716C;
-  --status-maintenance-bg: #F5F5F4;
-  --status-maintenance-border: #D6D3D1;
-  --status-on-hire: #2563EB;
-  --status-on-hire-bg: #DBEAFE;
-  --status-confirmed: #9333EA;
-  --status-confirmed-bg: #F3E8FF;
-  --status-collected: #78716C;
-  --status-collected-bg: #F5F5F4;
+  /* Status colors — differentiated through gray weight + red */
+  --status-available: var(--color-ink);
+  --status-available-bg: rgb(58 58 58 / 0.08);
+  --status-available-border: rgb(58 58 58 / 0.2);
+  --status-booked: var(--color-brand);
+  --status-booked-bg: rgb(191 34 22 / 0.1);
+  --status-booked-border: rgb(191 34 22 / 0.25);
+  --status-delivery: var(--color-ink);
+  --status-delivery-bg: rgb(58 58 58 / 0.08);
+  --status-delivery-border: rgb(58 58 58 / 0.2);
+  --status-collection: var(--color-graphite);
+  --status-collection-bg: rgb(82 82 82 / 0.1);
+  --status-collection-border: rgb(82 82 82 / 0.25);
+  --status-maintenance: var(--color-ash);
+  --status-maintenance-bg: rgb(156 155 155 / 0.15);
+  --status-maintenance-border: rgb(156 155 155 / 0.4);
+  --status-on-hire: var(--color-graphite);
+  --status-on-hire-bg: rgb(82 82 82 / 0.1);
+  --status-confirmed: var(--color-smoke);
+  --status-confirmed-bg: rgb(107 107 107 / 0.12);
+  --status-collected: var(--color-ash);
+  --status-collected-bg: rgb(156 155 155 / 0.12);
 
   /* Shadows - Soft depth */
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
@@ -145,74 +140,61 @@
 .dark {
   color-scheme: dark;
 
-  --background: #15120E;
-  --foreground: #F2EEE7;
-  --card: #1F1B15;
-  --card-foreground: #F2EEE7;
-  --popover: #262119;
-  --popover-foreground: #F2EEE7;
-  --primary: #BF2216;
+  --background: var(--color-ink);
+  --foreground: #FFFFFF;
+  --card: var(--color-graphite);
+  --card-foreground: #FFFFFF;
+  --popover: var(--color-graphite);
+  --popover-foreground: #FFFFFF;
+  --primary: var(--color-brand);
   --primary-foreground: #FFFFFF;
-  --secondary: #2A251D;
-  --secondary-foreground: #F2EEE7;
-  --muted: #262119;
-  --muted-foreground: #A79E90;
-  --accent: #2E2820;
-  --accent-foreground: #F2EEE7;
-  --destructive: #F04438;
-  --border: #38311F;
-  --input: #463D2C;
-  --ring: #F04438;
-  --chart-1: #F04438;
-  --chart-2: #34D399;
-  --chart-3: #60A5FA;
-  --chart-4: #A78BFA;
-  --chart-5: #A8A29E;
+  --secondary: rgb(255 255 255 / 0.1);
+  --secondary-foreground: #FFFFFF;
+  --muted: rgb(255 255 255 / 0.08);
+  --muted-foreground: var(--color-silver);
+  --accent: rgb(255 255 255 / 0.12);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--color-brand);
+  --border: var(--color-smoke);
+  --input: var(--color-smoke);
+  --ring: var(--color-brand);
+  --chart-1: var(--color-brand);
+  --chart-2: #FFFFFF;
+  --chart-3: var(--color-silver);
+  --chart-4: var(--color-ash);
+  --chart-5: var(--color-smoke);
   --radius: 0.5rem;
-  --sidebar: #110E0B;
-  --sidebar-foreground: #E7E5E4;
-  --sidebar-primary: #BF2216;
+  --sidebar: var(--color-ink);
+  --sidebar-foreground: var(--color-paper);
+  --sidebar-primary: var(--color-brand);
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #241F18;
+  --sidebar-accent: rgb(255 255 255 / 0.08);
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #2A251E;
-  --sidebar-ring: #F04438;
+  --sidebar-border: var(--color-smoke);
+  --sidebar-ring: var(--color-brand);
 
-  /* Warm neutral scale, flipped for dark surfaces */
-  --warm-white: #15120E;
-  --warm-gray-50: #1F1B15;
-  --warm-gray-100: #262119;
-  --warm-gray-200: #38311F;
-  --warm-gray-300: #4A4132;
-  --warm-gray-400: #6E6455;
-  --warm-gray-500: #8F8577;
-  --warm-gray-600: #B3A998;
-  --warm-gray-700: #CFC7B9;
-  --warm-gray-800: #E3DCD0;
-  --warm-gray-900: #F2EEE7;
-
-  /* Status colors - dark-tuned */
-  --status-available: #34D399;
-  --status-available-bg: rgb(52 211 153 / 0.12);
-  --status-available-border: rgb(52 211 153 / 0.3);
-  --status-booked: #F04438;
-  --status-booked-bg: rgb(240 68 56 / 0.12);
-  --status-booked-border: rgb(240 68 56 / 0.3);
-  --status-delivery: #60A5FA;
-  --status-delivery-bg: rgb(96 165 250 / 0.12);
-  --status-delivery-border: rgb(96 165 250 / 0.3);
-  --status-collection: #A78BFA;
-  --status-collection-bg: rgb(167 139 250 / 0.12);
-  --status-collection-border: rgb(167 139 250 / 0.3);
-  --status-maintenance: #A8A29E;
-  --status-maintenance-bg: rgb(168 162 158 / 0.1);
-  --status-maintenance-border: rgb(168 162 158 / 0.25);
-  --status-on-hire: #60A5FA;
-  --status-on-hire-bg: rgb(96 165 250 / 0.12);
-  --status-confirmed: #A78BFA;
-  --status-confirmed-bg: rgb(167 139 250 / 0.12);
-  --status-collected: #A8A29E;
-  --status-collected-bg: rgb(168 162 158 / 0.1);
+  /* Status colors - dark-tuned (gray weight + red) */
+  --status-available: #FFFFFF;
+  --status-available-bg: rgb(255 255 255 / 0.1);
+  --status-available-border: rgb(255 255 255 / 0.25);
+  --status-booked: var(--color-brand);
+  --status-booked-bg: rgb(191 34 22 / 0.15);
+  --status-booked-border: rgb(191 34 22 / 0.35);
+  --status-delivery: var(--color-paper);
+  --status-delivery-bg: rgb(255 255 255 / 0.1);
+  --status-delivery-border: rgb(255 255 255 / 0.2);
+  --status-collection: var(--color-silver);
+  --status-collection-bg: rgb(198 196 196 / 0.12);
+  --status-collection-border: rgb(198 196 196 / 0.3);
+  --status-maintenance: var(--color-ash);
+  --status-maintenance-bg: rgb(156 155 155 / 0.12);
+  --status-maintenance-border: rgb(156 155 155 / 0.3);
+  --status-on-hire: var(--color-silver);
+  --status-on-hire-bg: rgb(198 196 196 / 0.12);
+  --status-confirmed: var(--color-ash);
+  --status-confirmed-bg: rgb(156 155 155 / 0.12);
+  --status-collected: var(--color-ash);
+  --status-collected-bg: rgb(156 155 155 / 0.12);
 
   /* Shadows - deeper in dark mode */
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
@@ -253,7 +235,7 @@
   .glass-card {
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(231, 229, 228, 0.8);
+    border: 1px solid rgb(198 196 196 / 0.8);
   }
   .hover-lift {
     transition: transform var(--transition-base), box-shadow var(--transition-base);
@@ -287,7 +269,7 @@
   }
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: var(--warm-gray-300) transparent;
+    scrollbar-color: var(--color-silver) transparent;
   }
   .scrollbar-none {
     scrollbar-width: none;
@@ -333,11 +315,11 @@
   width: 26px;
   height: 26px;
   background: #fff;
-  color: #1c1917;
-  border: 2px solid #1c1917;
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
 }
 .map-pin--done {
-  background: #1c1917;
+  background: var(--color-ink);
   color: #fff;
 }
 .map-pin--next {
@@ -346,7 +328,7 @@
   background: var(--brand-red);
   color: #fff;
   border: 3px solid #fff;
-  box-shadow: 0 0 0 10px rgb(227 0 15 / 0.14), 0 0 0 22px rgb(227 0 15 / 0.08), 0 4px 10px -2px rgb(0 0 0 / 0.3);
+  box-shadow: 0 0 0 10px rgb(191 34 22 / 0.14), 0 0 0 22px rgb(191 34 22 / 0.08), 0 4px 10px -2px rgb(0 0 0 / 0.3);
 }
 .map-pin--late {
   border-color: var(--brand-red);
@@ -355,7 +337,7 @@
 .map-pin--site {
   width: 24px;
   height: 24px;
-  background: var(--pin, #0ea5e9);
+  background: var(--pin, var(--color-graphite));
   color: #fff;
   border: 2px solid #fff;
   font-size: 11px;
@@ -364,12 +346,12 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #1c1917;
+  background: var(--color-ink);
   color: #fff;
   border: 2px solid #fff;
 }
 .map-tag {
-  background: #1c1917 !important;
+  background: var(--color-ink) !important;
   color: #fff !important;
   border: 0 !important;
   border-radius: 6px !important;
@@ -386,5 +368,5 @@
 }
 
 ::selection {
-  background: rgb(227 0 15 / 0.14);
+  background: rgb(191 34 22 / 0.16);
 }

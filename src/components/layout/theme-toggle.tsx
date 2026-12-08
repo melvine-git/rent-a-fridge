@@ -18,9 +18,10 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
+      suppressHydrationWarning
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={mounted ? (isDark ? "Switch to light mode" : "Switch to dark mode") : "Toggle color theme"}
+      title={mounted ? (isDark ? "Switch to light mode" : "Switch to dark mode") : "Toggle color theme"}
       className="flex size-9 items-center justify-center border rounded-full cursor-pointer
         text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
     >

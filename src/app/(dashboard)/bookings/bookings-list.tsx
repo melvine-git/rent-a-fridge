@@ -129,9 +129,9 @@ export function BookingsList({ list, today }: { list: BookingListItem[]; today: 
                   <td className="px-4 py-3">
                     <div className="flex flex-col items-start gap-1">
                       <StatusBadge status={b.status} />
-                      {b.paid && <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Paid · dispatch can proceed</span>}
-                      {b.lateDelivery && <span className="text-[11px] font-medium text-red-600 dark:text-red-400">Delivery late · {formatDate(b.lines.find((l) => l.status === 'CONFIRMED' && l.startDate < today)?.startDate)}</span>}
-                      {b.overdueCollection && <span className="text-[11px] font-medium text-red-600 dark:text-red-400">Collection overdue</span>}
+                      {b.paid && <span className="text-[11px] font-medium text-graphite dark:text-ash">Paid · dispatch can proceed</span>}
+                      {b.lateDelivery && <span className="text-[11px] font-medium text-brand dark:text-brand">Delivery late · {formatDate(b.lines.find((l) => l.status === 'CONFIRMED' && l.startDate < today)?.startDate)}</span>}
+                      {b.overdueCollection && <span className="text-[11px] font-medium text-brand dark:text-brand">Collection overdue</span>}
                     </div>
                   </td>
                   <td className="tabular hidden px-4 py-3 text-right whitespace-nowrap md:table-cell">

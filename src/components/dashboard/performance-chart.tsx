@@ -31,7 +31,7 @@ const H = 180;
 const PAD_X = 12;
 const PAD_TOP = 14;
 const PAD_BOTTOM = 26;
-const GREEN = '#16A34A';
+const SERIES = 'var(--brand-red)';
 
 /** Catmull-Rom → cubic bezier smoothing for a gentle line curve. */
 function smoothPath(pts: { x: number; y: number }[]): string {
@@ -52,8 +52,8 @@ function smoothPath(pts: { x: number; y: number }[]): string {
 }
 
 /**
- * Revenue line chart with a Weeks / Months / Years selector. Green line over a
- * low-opacity green gradient area; hover shows a pinned readout. Animates
+ * Revenue line chart with a Weeks / Months / Years selector. Brand-red line over a
+ * low-opacity red gradient area; hover shows a pinned readout. Animates
  * subtly when the timeline changes.
  */
 export function PerformanceChart({ data }: { data: PerformanceData }) {
@@ -127,8 +127,8 @@ export function PerformanceChart({ data }: { data: PerformanceData }) {
           <svg viewBox={`0 0 ${W} ${H}`} className="block h-44 w-full" role="img" aria-label={`Revenue by ${noun}`}>
             <defs>
               <linearGradient id="rev-gradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={GREEN} stopOpacity="0.25" />
-                <stop offset="100%" stopColor={GREEN} stopOpacity="0" />
+                <stop offset="0%" stopColor={SERIES} stopOpacity="0.25" />
+                <stop offset="100%" stopColor={SERIES} stopOpacity="0" />
               </linearGradient>
             </defs>
 
@@ -139,7 +139,7 @@ export function PerformanceChart({ data }: { data: PerformanceData }) {
             <motion.path
               d={line}
               fill="none"
-              stroke={GREEN}
+              stroke={SERIES}
               strokeWidth="2.5"
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
@@ -150,8 +150,8 @@ export function PerformanceChart({ data }: { data: PerformanceData }) {
             {/* hovered point */}
             {activePt && (
               <>
-                <line x1={activePt.x} y1={activePt.y} x2={activePt.x} y2={H - PAD_BOTTOM} stroke={GREEN} strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 3" />
-                <circle cx={activePt.x} cy={activePt.y} r="4.5" fill={GREEN} stroke="var(--card)" strokeWidth="2" />
+                <line x1={activePt.x} y1={activePt.y} x2={activePt.x} y2={H - PAD_BOTTOM} stroke={SERIES} strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 3" />
+                <circle cx={activePt.x} cy={activePt.y} r="4.5" fill={SERIES} stroke="var(--card)" strokeWidth="2" />
               </>
             )}
 

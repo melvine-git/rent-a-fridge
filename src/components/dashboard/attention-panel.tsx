@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import type { AppNotification } from '@/types';
 import { useMergedNotifications } from '@/components/notifications/notification-overrides';
 
-const NEUTRAL_ICON = 'bg-blue-600/10 text-blue-600 dark:text-blue-400 ring-blue-600/20 dark:ring-blue-400/25';
+const NEUTRAL_ICON = 'bg-graphite/10 text-graphite dark:text-ash ring-graphite/35 dark:ring-smoke/40';
 
 const KIND_META: Record<AppNotification['kind'], { icon: LucideIcon; label: string }> = {
   BREAKDOWN: { icon: OctagonAlert, label: 'Breakdowns' },
@@ -46,14 +46,14 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
       hover:shadow-(--shadow-md)">
       <header className="flex items-center justify-between gap-2 border-b px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600
-            dark:text-blue-400 ring-1 ring-blue-600/20 dark:ring-blue-400/25 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite
+            dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
             <BellRing className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Attention center</h2>
           {items.length > 0 && (
-            <span className="tabular rounded-full bg-red-50 dark:bg-red-500/15 px-2 py-0.5 text-xs font-semibold
-            text-[var(--brand-red)] ring-1 ring-red-600/15 dark:ring-red-400/30 ring-inset">{items.length}</span>
+            <span className="tabular rounded-full bg-brand/10 dark:bg-brand/15 px-2 py-0.5 text-xs font-semibold
+            text-[var(--brand-red)] ring-1 ring-brand/15 dark:ring-brand/30 ring-inset">{items.length}</span>
           )}
         </div>
         <button
@@ -84,7 +84,7 @@ export function AttentionPanel({ items: rawItems }: { items: AppNotification[] }
                 className={cn(
                   'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowraptransition-colors',
                   filter === c.value 
-                  ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' 
+                  ? 'bg-(--brand-red) text-white' 
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >

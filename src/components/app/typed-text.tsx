@@ -44,7 +44,7 @@ export function TypedText({ text, className }: { text: string; className?: strin
   return (
     <span className={className} aria-label={text}>
       <span aria-hidden>{visible}</span>
-      <span aria-hidden className={cn('ml-px inline-block w-px animate-pulse text-blue-600 dark:text-blue-400', (done || reduced) && 'opacity-0')}>
+      <span aria-hidden className={cn('ml-px inline-block w-px animate-pulse text-graphite dark:text-ash', (done || reduced) && 'opacity-0')}>
         |
       </span>
     </span>

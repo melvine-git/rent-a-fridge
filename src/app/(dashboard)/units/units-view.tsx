@@ -51,17 +51,17 @@ interface UnitsViewProps {
 type Filter = 'all' | 'AVAILABLE' | 'ON_HIRE' | 'MAINTENANCE' | 'ISSUES';
 
 const TYPE_TINT: Record<UnitType, string> = {
-  COLD_STORE: 'bg-red-50 dark:bg-red-500/15 text-(--brand-red)',
-  UPRIGHT_FRIDGE: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
+  COLD_STORE: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
+  UPRIGHT_FRIDGE: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
   CHEST_FREEZER: 'bg-muted text-muted-foreground',
   STATIC: 'bg-muted text-muted-foreground',
 };
 
 const STATUS_PILL: Record<UnitDisplayStatus, { label: string; icon: LucideIcon; cls: string }> = {
-  AVAILABLE: { label: 'Available', icon: CircleCheck, cls: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 ring-emerald-200 dark:ring-emerald-400/30' },
-  ON_HIRE: { label: 'On hire', icon: Play, cls: 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 ring-blue-200 dark:ring-blue-400/30' },
-  MAINTENANCE: { label: 'Maintenance', icon: Wrench, cls: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 ring-amber-200 dark:ring-amber-400/30' },
-  BREAKDOWN: { label: 'Breakdown', icon: TriangleAlert, cls: 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 ring-red-200 dark:ring-red-400/30' },
+  AVAILABLE: { label: 'Available', icon: CircleCheck, cls: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40' },
+  ON_HIRE: { label: 'On hire', icon: Play, cls: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40' },
+  MAINTENANCE: { label: 'Maintenance', icon: Wrench, cls: 'bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-ash ring-smoke/25 dark:ring-smoke/40' },
+  BREAKDOWN: { label: 'Breakdown', icon: TriangleAlert, cls: 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand ring-brand/25 dark:ring-brand/30' },
 };
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
@@ -133,11 +133,11 @@ export function UnitsView({ units }: UnitsViewProps) {
   };
 
   const chips: { key: Filter; label: string; icon: LucideIcon; cls: string; active: string }[] = [
-    { key: 'all', label: 'All units', icon: SlidersHorizontal, cls: 'bg-card text-foreground ring-foreground/10', active: 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white ring-transparent' },
-    { key: 'AVAILABLE', label: 'Available', icon: CircleCheck, cls: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 ring-emerald-200 dark:ring-emerald-400/30', active: 'bg-emerald-600 text-white ring-emerald-600 dark:ring-emerald-400/30' },
-    { key: 'ON_HIRE', label: 'On hire', icon: Play, cls: 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 ring-blue-200 dark:ring-blue-400/30', active: 'bg-blue-600 text-white ring-blue-600 dark:ring-blue-400/30' },
-    { key: 'MAINTENANCE', label: 'Maintenance', icon: Wrench, cls: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 ring-amber-200 dark:ring-amber-400/30', active: 'bg-amber-500 text-white ring-amber-500 dark:ring-amber-400/30' },
-    { key: 'ISSUES', label: 'Issues', icon: CircleAlert, cls: 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 ring-red-200 dark:ring-red-400/30', active: 'bg-red-600 text-white ring-red-600 dark:ring-red-400/30' },
+    { key: 'all', label: 'All units', icon: SlidersHorizontal, cls: 'bg-card text-foreground ring-foreground/10', active: 'bg-(--brand-red) text-white ring-transparent' },
+    { key: 'AVAILABLE', label: 'Available', icon: CircleCheck, cls: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40', active: 'bg-graphite text-white ring-graphite/35 dark:ring-smoke/40' },
+    { key: 'ON_HIRE', label: 'On hire', icon: Play, cls: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40', active: 'bg-graphite text-white ring-graphite/35 dark:ring-smoke/40' },
+    { key: 'MAINTENANCE', label: 'Maintenance', icon: Wrench, cls: 'bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-ash ring-smoke/25 dark:ring-smoke/40', active: 'bg-graphite text-white ring-graphite/30 dark:ring-smoke/40' },
+    { key: 'ISSUES', label: 'Issues', icon: CircleAlert, cls: 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand ring-brand/25 dark:ring-brand/30', active: 'bg-brand text-white ring-brand dark:ring-brand/30' },
   ];
 
   return (
@@ -146,8 +146,8 @@ export function UnitsView({ units }: UnitsViewProps) {
       <section className="relative -mx-4 -mt-6 px-4 pt-8 pb-2 sm:-mx-6 sm:px-6 lg:-mx-8 lg:-mt-8 lg:px-8 lg:pt-10">
         <HeroScene image="/fleet/hero-mountains.jpg" layout="full" />
         <div className="relative">
-          <h1 className="font-display text-[34px] leading-tight font-bold tracking-[-0.03em] text-[#1C1917] [text-shadow:0_0_16px_rgb(255_255_255/0.9)] sm:text-[40px]">Fleet</h1>
-          <p className="mt-1 text-[15px] text-[#1C1917]/70 [text-shadow:0_0_12px_rgb(255_255_255/0.95),0_0_4px_rgb(255_255_255/0.9)]">
+          <h1 className="font-display text-[34px] leading-tight font-bold tracking-[-0.03em] text-[#3A3A3A] [text-shadow:0_0_16px_rgb(255_255_255/0.9)] sm:text-[40px]">Fleet</h1>
+          <p className="mt-1 text-[15px] text-[#3A3A3A]/70 [text-shadow:0_0_12px_rgb(255_255_255/0.95),0_0_4px_rgb(255_255_255/0.9)]">
             {units.length} units across {NUMBER_WORDS[types.length] ?? types.length} equipment {types.length === 1 ? 'category' : 'categories'}
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -164,7 +164,7 @@ export function UnitsView({ units }: UnitsViewProps) {
                   aria-pressed={active}
                   className={cn(
                     'group flex items-center gap-4 rounded-2xl border border-white/70 bg-white/85 p-3 pr-4 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_28px_-14px_rgb(0_0_0/0.2)] backdrop-blur transition-all outline-none hover:-translate-y-0.5 hover:bg-white focus-visible:ring-2 focus-visible:ring-ring/40',
-                    active && 'ring-2 ring-[#1C1917]/30'
+                    active && 'ring-2 ring-[#3A3A3A]/30'
                   )}
                 >
                   <span className="h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-linear-to-b from-card to-muted lg:w-36">
@@ -172,18 +172,18 @@ export function UnitsView({ units }: UnitsViewProps) {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center justify-between gap-2">
-                      <span className="truncate text-[15px] font-semibold text-[#1C1917]">{UNIT_TYPE_LABELS[t]}s</span>
+                      <span className="truncate text-[15px] font-semibold text-[#3A3A3A]">{UNIT_TYPE_LABELS[t]}s</span>
                       <span className="flex shrink-0 items-center gap-1">
                         <span className={cn('flex size-7 items-center justify-center rounded-lg', TYPE_TINT[t])}>
                           <Icon className="size-4" />
                         </span>
-                        {active ? <X className="size-4 text-[#1C1917]" /> : <ChevronRight className="size-4 text-stone-500 transition-transform group-hover:translate-x-0.5" />}
+                        {active ? <X className="size-4 text-[#3A3A3A]" /> : <ChevronRight className="size-4 text-smoke transition-transform group-hover:translate-x-0.5" />}
                       </span>
                     </span>
-                    <span className="tabular block text-[28px] leading-tight font-bold text-[#1C1917]">{list.length}</span>
-                    <span className="block text-[13px] font-medium text-emerald-700">{free} available</span>
-                    <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-stone-100">
-                      <span className="block h-full rounded-full bg-emerald-600" style={{ width: `${list.length ? (free / list.length) * 100 : 0}%` }} />
+                    <span className="tabular block text-[28px] leading-tight font-bold text-[#3A3A3A]">{list.length}</span>
+                    <span className="block text-[13px] font-medium text-graphite">{free} available</span>
+                    <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-paper">
+                      <span className="block h-full rounded-full bg-graphite" style={{ width: `${list.length ? (free / list.length) * 100 : 0}%` }} />
                     </span>
                   </span>
                 </button>
@@ -221,7 +221,7 @@ export function UnitsView({ units }: UnitsViewProps) {
                     key={v}
                     type="button"
                     onClick={() => setLayout(v)}
-                    className={cn('inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors', layout === v ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' : 'text-muted-foreground hover:text-foreground')}
+                    className={cn('inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors', layout === v ? 'bg-(--brand-red) text-white' : 'text-muted-foreground hover:text-foreground')}
                   >
                     <Icon className="size-4" /> {label}
                   </button>
@@ -387,7 +387,7 @@ function EquipmentCard({ unit: u, selected, onSelect }: { unit: UnitWithHire; se
       aria-pressed={selected}
       className={cn(
         'group flex flex-col overflow-hidden rounded-2xl border bg-card text-left shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-all outline-none hover:-translate-y-0.5 hover:shadow-(--shadow-md) focus-visible:ring-2 focus-visible:ring-ring/40',
-        selected ? 'border-red-300 dark:border-red-400/30 ring-2 ring-red-200 dark:ring-red-400/30' : 'hover:border-border'
+        selected ? 'border-brand/40 dark:border-brand/30 ring-2 ring-brand/25 dark:ring-brand/30' : 'hover:border-border'
       )}
     >
       <div className="relative">
@@ -408,12 +408,12 @@ function EquipmentCard({ unit: u, selected, onSelect }: { unit: UnitWithHire; se
           {dims && <span className="tabular">{dims}</span>}
         </div>
         {late > 0 && (
-          <p className="flex items-center gap-1.5 rounded-lg bg-red-50 dark:bg-red-500/15 px-2.5 py-1.5 text-xs leading-tight font-medium text-red-700 dark:text-red-400">
+          <p className="flex items-center gap-1.5 rounded-lg bg-brand/10 dark:bg-brand/15 px-2.5 py-1.5 text-xs leading-tight font-medium text-brand dark:text-brand">
             <TriangleAlert className="size-3.5 shrink-0" /> Collection overdue · {late} {late === 1 ? 'day' : 'days'}
           </p>
         )}
         {late === 0 && service > 0 && (
-          <p className="flex items-center gap-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 px-2.5 py-1.5 text-xs font-medium text-amber-800 dark:text-amber-400">
+          <p className="flex items-center gap-1.5 rounded-lg bg-graphite/8 dark:bg-graphite/15 px-2.5 py-1.5 text-xs font-medium text-ink dark:text-ash">
             <Wrench className="size-3.5 shrink-0" /> Service overdue · {service} {service === 1 ? 'day' : 'days'}
           </p>
         )}
@@ -462,7 +462,7 @@ function DetailPanel({ unit: u, onClose }: { unit: UnitWithHire; onClose: () => 
     {
       icon: CalendarDays,
       label: 'Next service',
-      value: u.serviceDue ? <span className={cn(serviceOverdue(u) > 0 && 'font-medium text-red-600 dark:text-red-400')}>{formatDate(u.serviceDue)}</span> : 'Not scheduled',
+      value: u.serviceDue ? <span className={cn(serviceOverdue(u) > 0 && 'font-medium text-brand dark:text-brand')}>{formatDate(u.serviceDue)}</span> : 'Not scheduled',
     },
     { icon: BarChart3, label: 'Utilisation (90 days)', value: <UtilBar value={u.utilisation90} className="w-36" /> },
   ];
@@ -500,21 +500,21 @@ function DetailPanel({ unit: u, onClose }: { unit: UnitWithHire; onClose: () => 
         <div
           className={cn(
             'flex items-center gap-2.5 rounded-xl border p-3',
-            second.tone === 'danger' ? 'border-red-100 dark:border-red-400/30 bg-red-50 dark:bg-red-500/15' : second.tone === 'warning' ? 'border-amber-100 dark:border-amber-400/30 bg-amber-50 dark:bg-amber-500/15' : 'bg-muted'
+            second.tone === 'danger' ? 'border-brand/15 dark:border-brand/30 bg-brand/10 dark:bg-brand/15' : second.tone === 'warning' ? 'border-smoke/20 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15' : 'bg-muted'
           )}
         >
-          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg bg-card ring-1', second.tone === 'danger' ? 'text-red-600 dark:text-red-400 ring-red-200 dark:ring-red-400/30' : second.tone === 'warning' ? 'text-amber-700 dark:text-amber-400 ring-amber-200 dark:ring-amber-400/30' : 'text-muted-foreground ring-foreground/10')}>
+          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg bg-card ring-1', second.tone === 'danger' ? 'text-brand dark:text-brand ring-brand/25 dark:ring-brand/30' : second.tone === 'warning' ? 'text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40' : 'text-muted-foreground ring-foreground/10')}>
             <CalendarDays className="size-4" />
           </span>
           <span className="min-w-0">
             <span className="block text-[11px] text-muted-foreground">{second.label}</span>
-            <span className={cn('line-clamp-2 block text-[13px] leading-snug font-semibold', second.tone === 'danger' ? 'text-red-700 dark:text-red-400' : second.tone === 'warning' ? 'text-amber-800 dark:text-amber-400' : 'text-foreground')}>{second.value}</span>
+            <span className={cn('line-clamp-2 block text-[13px] leading-snug font-semibold', second.tone === 'danger' ? 'text-brand dark:text-brand' : second.tone === 'warning' ? 'text-ink dark:text-ash' : 'text-foreground')}>{second.value}</span>
           </span>
         </div>
       </div>
 
       {(u.breakdown?.notes || (status === 'MAINTENANCE' && u.notes)) && (
-        <p className={cn('mx-5 mt-3 rounded-lg px-3 py-2 text-xs', u.breakdown ? 'bg-red-50 dark:bg-red-500/15 text-red-800 dark:text-red-400' : 'bg-amber-50 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300')}>{u.breakdown?.notes || u.notes}</p>
+        <p className={cn('mx-5 mt-3 rounded-lg px-3 py-2 text-xs', u.breakdown ? 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand' : 'bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver')}>{u.breakdown?.notes || u.notes}</p>
       )}
 
       <dl className="divide-y px-5 pt-3">
@@ -528,7 +528,7 @@ function DetailPanel({ unit: u, onClose }: { unit: UnitWithHire; onClose: () => 
       </dl>
 
       <footer className="flex items-center gap-2 border-t px-5 py-4">
-        <Link href={`/units/${u.id}`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-sm font-semibold text-white transition-opacity hover:opacity-90">
+        <Link href={`/units/${u.id}`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-(--brand-red) text-sm font-semibold text-white transition-opacity hover:opacity-90">
           <Wrench className="size-4" /> Manage unit
         </Link>
         <Link href={`/units/${u.id}?tab=bookings`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border text-sm font-medium transition-colors hover:bg-muted">
@@ -648,9 +648,9 @@ function Availability({ unit }: { unit: UnitWithHire }) {
       <div className="min-w-0">
         <div className="truncate text-sm font-medium text-foreground">{customerName}</div>
         <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted">
-          <div className={cn('h-full rounded-full', d < 0 ? 'bg-red-500' : 'bg-sky-500')} style={{ width: `${(elapsed / total) * 100}%` }} />
+          <div className={cn('h-full rounded-full', d < 0 ? 'bg-brand' : 'bg-graphite')} style={{ width: `${(elapsed / total) * 100}%` }} />
         </div>
-        <div className={cn('mt-1 text-xs', d < 0 ? 'font-medium text-red-600 dark:text-red-400' : 'text-muted-foreground')}>
+        <div className={cn('mt-1 text-xs', d < 0 ? 'font-medium text-brand dark:text-brand' : 'text-muted-foreground')}>
           {d < 0 ? `Collection overdue by ${-d}d` : d === 0 ? 'Back today' : `Back ${formatDate(endDate)} · ${d} day${d > 1 ? 's' : ''} left`}
         </div>
       </div>
@@ -658,13 +658,13 @@ function Availability({ unit }: { unit: UnitWithHire }) {
   }
   if (unit.breakdown)
     return (
-      <span className="flex items-start gap-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+      <span className="flex items-start gap-1.5 text-xs font-medium text-brand dark:text-brand">
         <TriangleAlert className="mt-px size-3.5 shrink-0" /> {unit.breakdown.notes || 'Broken down'}
       </span>
     );
   if (unit.status === 'MAINTENANCE')
     return (
-      <span className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400">
+      <span className="flex items-start gap-1.5 text-xs text-graphite dark:text-ash">
         <Wrench className="mt-px size-3.5 shrink-0" /> {unit.notes || 'In maintenance'}
       </span>
     );
@@ -677,8 +677,8 @@ function Availability({ unit }: { unit: UnitWithHire }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-      <span className="size-1.5 rounded-full bg-emerald-500" /> Free, no bookings
+    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-graphite dark:text-ash">
+      <span className="size-1.5 rounded-full bg-graphite" /> Free, no bookings
     </span>
   );
 }
@@ -687,7 +687,7 @@ function ServiceDue({ date }: { date?: string }) {
   if (!date) return <span className="text-xs text-muted-foreground">Not scheduled</span>;
   const d = daysFromToday(date);
   return (
-    <span className={cn('tabular text-xs', d < 0 ? 'font-medium text-red-600 dark:text-red-400' : d <= 14 ? 'font-medium text-amber-700 dark:text-amber-400' : 'text-foreground')}>
+    <span className={cn('tabular text-xs', d < 0 ? 'font-medium text-brand dark:text-brand' : d <= 14 ? 'font-medium text-graphite dark:text-ash' : 'text-foreground')}>
       {formatDate(date)}
       <span className="block text-[11px] font-normal text-muted-foreground">{d < 0 ? `${-d} days overdue` : d === 0 ? 'Due today' : `in ${d} days`}</span>
     </span>

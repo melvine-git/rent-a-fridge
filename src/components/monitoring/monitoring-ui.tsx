@@ -6,10 +6,10 @@ import { SENSOR_STATUS_META, formatDateTime, tagMeta, type SensorStatus } from '
 /** Shown on every Monitoring page until the Whysor integration replaces the mock source. */
 export function DemoDataNotice({ snapshot }: { snapshot: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-lg border border-sky-200 bg-sky-50/70 px-4 py-3 shadow-(--shadow-xs) dark:border-sky-400/30 dark:bg-sky-500/15" role="note">
-      <FlaskConical className="mt-0.5 size-4 shrink-0 text-sky-600 dark:text-sky-400" />
-      <p className="text-sm text-sky-800/80 dark:text-sky-400">
-        <span className="font-semibold text-sky-900 dark:text-sky-300">Demo data.</span> Mock Whysor records frozen at {formatDateTime(snapshot)} UTC — not
+    <div className="flex items-start gap-3 rounded-lg border border-smoke/25 bg-graphite/8 px-4 py-3 shadow-(--shadow-xs) dark:border-smoke/40 dark:bg-graphite/15" role="note">
+      <FlaskConical className="mt-0.5 size-4 shrink-0 text-graphite dark:text-ash" />
+      <p className="text-sm text-ink/80 dark:text-ash">
+        <span className="font-semibold text-ink dark:text-silver">Demo data.</span> Mock Whysor records frozen at {formatDateTime(snapshot)} UTC — not
         connected to live devices, and readings are not real-time.
       </p>
     </div>
@@ -40,7 +40,7 @@ export function SensorIcon({ tag, className }: { tag: string; className?: string
   return (
     <span
       className={cn(
-        'flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600 ring-1 ring-blue-600/20 ring-inset dark:text-blue-400 dark:ring-blue-400/25',
+        'flex size-8 shrink-0 items-center justify-center rounded-lg bg-graphite/10 text-graphite ring-1 ring-graphite/35 ring-inset dark:text-ash dark:ring-smoke/40',
         className
       )}
     >

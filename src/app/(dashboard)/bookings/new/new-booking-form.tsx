@@ -304,7 +304,7 @@ export function NewBookingForm({ customers, allUnits, initialCustomerId, initial
             </div>
           </Field>
           {prefs?.notes && (
-            <p className="rounded-md bg-amber-50 dark:bg-amber-500/15 px-3 py-2 text-xs text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">
+            <p className="rounded-md bg-graphite/8 dark:bg-graphite/15 px-3 py-2 text-xs text-ink dark:text-silver ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
               <span className="font-semibold">Customer note:</span> {prefs.notes}
             </p>
           )}
@@ -329,7 +329,7 @@ export function NewBookingForm({ customers, allUnits, initialCustomerId, initial
               <Input type="time" value={defaults.collectionTime} onChange={(e) => setDefault('collectionTime', e.target.value)} className="h-9" />
             </Field>
           </div>
-          {defaults.startDate && defaults.endDate && !datesValid && <p className="text-xs font-medium text-red-600 dark:text-red-400">Collection date must be on or after the delivery date.</p>}
+          {defaults.startDate && defaults.endDate && !datesValid && <p className="text-xs font-medium text-brand dark:text-brand">Collection date must be on or after the delivery date.</p>}
         </Section>
 
         {/* 2. Units */}
@@ -387,7 +387,7 @@ export function NewBookingForm({ customers, allUnits, initialCustomerId, initial
                       <Check className="size-3" strokeWidth={3} />
                     </span>
                   ) : (
-                    <span className={cn('text-[11px] font-medium', label === 'Available' ? 'text-emerald-700 dark:text-emerald-400' : label === 'Breakdown' ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground')}>{label}</span>
+                    <span className={cn('text-[11px] font-medium', label === 'Available' ? 'text-graphite dark:text-ash' : label === 'Breakdown' ? 'text-brand dark:text-brand' : 'text-muted-foreground')}>{label}</span>
                   )}
                 </button>
               );
@@ -452,7 +452,7 @@ export function NewBookingForm({ customers, allUnits, initialCustomerId, initial
                 className="h-9"
                 aria-invalid={w3wInvalid}
               />
-              {w3wInvalid && <span className="block text-xs text-red-600 dark:text-red-400">Use three words separated by dots</span>}
+              {w3wInvalid && <span className="block text-xs text-brand dark:text-brand">Use three words separated by dots</span>}
             </Field>
             <Field label="Access instructions">
               <Input
@@ -516,7 +516,7 @@ export function NewBookingForm({ customers, allUnits, initialCustomerId, initial
           <ul className="space-y-1.5 border-t bg-muted/30 px-4 py-3">
             {checks.map((c) => (
               <li key={c.label} className={cn('flex items-center gap-2 text-xs', c.ok ? 'text-foreground' : 'text-muted-foreground')}>
-                {c.ok ? <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={3} /> : <Circle className="size-3.5" />}
+                {c.ok ? <Check className="size-3.5 text-graphite dark:text-ash" strokeWidth={3} /> : <Circle className="size-3.5" />}
                 {c.label}
               </li>
             ))}

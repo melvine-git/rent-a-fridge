@@ -53,28 +53,28 @@ type BarKind = 'onhire' | 'delivery' | 'collection' | 'service' | 'scheduled' | 
 type Bar = { key: string; kind: BarKind; s: number; e: number; title: string; sub?: string; alert?: boolean; booking?: BookingWithDetails; href?: string };
 
 const BAR: Record<BarKind, { cls: string; icon?: LucideIcon; iconCls?: string }> = {
-  onhire: { cls: 'border-blue-300 dark:border-blue-400/30 bg-blue-50 dark:bg-blue-500/15 text-blue-950 dark:text-blue-300 hover:bg-blue-100/80 dark:hover:bg-blue-500/20', icon: Truck, iconCls: 'text-blue-600 dark:text-blue-400' },
-  delivery: { cls: 'border-sky-200 dark:border-sky-400/30 bg-sky-50/70 dark:bg-sky-500/15 text-sky-950 dark:text-sky-300 hover:bg-sky-100/80 dark:hover:bg-sky-500/20', icon: Truck, iconCls: 'text-sky-500' },
-  collection: { cls: 'border-orange-300 dark:border-orange-400/30 bg-orange-50 dark:bg-orange-500/15 text-orange-950 dark:text-orange-300 hover:bg-orange-100/80 dark:hover:bg-orange-500/20', icon: Truck, iconCls: 'text-orange-600 dark:text-orange-400' },
-  service: { cls: 'border-violet-300 dark:border-violet-400/30 bg-violet-50 dark:bg-violet-500/15 text-violet-950 dark:text-violet-300 hover:bg-violet-100/80 dark:hover:bg-violet-500/20', icon: Wrench, iconCls: 'text-violet-600 dark:text-violet-400' },
-  scheduled: { cls: 'border-violet-200 dark:border-violet-400/30 bg-violet-50/70 dark:bg-violet-500/15 text-violet-950 dark:text-violet-300 hover:bg-violet-100/70 dark:hover:bg-violet-500/20', icon: Wrench, iconCls: 'text-violet-500' },
-  breakdown: { cls: 'border-red-300 dark:border-red-400/30 bg-red-50 dark:bg-red-500/15 text-red-900 dark:text-red-300 hover:bg-red-100/70 dark:hover:bg-red-500/20', icon: TriangleAlert, iconCls: 'text-red-600 dark:text-red-400' },
+  onhire: { cls: 'border-smoke/30 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Truck, iconCls: 'text-graphite dark:text-ash' },
+  delivery: { cls: 'border-smoke/25 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Truck, iconCls: 'text-smoke' },
+  collection: { cls: 'border-smoke/30 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Truck, iconCls: 'text-graphite dark:text-ash' },
+  service: { cls: 'border-smoke/30 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Wrench, iconCls: 'text-graphite dark:text-ash' },
+  scheduled: { cls: 'border-smoke/25 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Wrench, iconCls: 'text-smoke' },
+  breakdown: { cls: 'border-brand/40 dark:border-brand/30 bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand hover:bg-brand/15 dark:hover:bg-brand/20', icon: TriangleAlert, iconCls: 'text-brand dark:text-brand' },
   available: { cls: 'border-0 bg-green-50/60 dark:bg-green-500/15 text-green-700 dark:text-green-400 hover:bg-green-100/60 dark:hover:bg-green-500/20', icon: CircleCheck, iconCls: 'text-green-600 dark:text-green-400' },
 };
 
 const LEGEND: { label: string; dot: string }[] = [
-  { label: 'On hire', dot: 'bg-blue-500' },
-  { label: 'Delivery', dot: 'bg-sky-300' },
-  { label: 'Collection', dot: 'bg-orange-400' },
-  { label: 'Service', dot: 'bg-violet-500' },
-  { label: 'Breakdown', dot: 'bg-red-500' },
+  { label: 'On hire', dot: 'bg-graphite' },
+  { label: 'Delivery', dot: 'bg-ash' },
+  { label: 'Collection', dot: 'bg-smoke' },
+  { label: 'Service', dot: 'bg-graphite' },
+  { label: 'Breakdown', dot: 'bg-brand' },
 ];
 
 const QUICK: { key: UnitDisplayStatus; label: string; badge: string }[] = [
   { key: 'ON_HIRE', label: 'On hire', badge: 'bg-muted text-muted-foreground' },
   { key: 'AVAILABLE', label: 'Available', badge: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' },
-  { key: 'MAINTENANCE', label: 'Service', badge: 'bg-orange-50 dark:bg-orange-500/15 text-orange-700 dark:text-orange-400' },
-  { key: 'BREAKDOWN', label: 'Breakdown', badge: 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400' },
+  { key: 'MAINTENANCE', label: 'Service', badge: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash' },
+  { key: 'BREAKDOWN', label: 'Breakdown', badge: 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand' },
 ];
 const ALL_STATUSES = QUICK.map((q) => q.key);
 
@@ -235,7 +235,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
   const siblings = selected ? bookings.filter((b) => bookingRef(b) === selectedRef) : [];
   const isLate = (b: Booking) => (b.status === 'CONFIRMED' && b.startDate < todayISO) || (b.status === 'ON_HIRE' && b.endDate < todayISO);
   const chip = (active: boolean) =>
-    cn('inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium whitespace-nowrap transition-colors', active ? 'border-red-200 dark:border-red-400/30 bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400' : 'bg-card text-foreground hover:bg-muted');
+    cn('inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium whitespace-nowrap transition-colors', active ? 'border-brand/25 dark:border-brand/30 bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand' : 'bg-card text-foreground hover:bg-muted');
 
   return (
     <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)]">
@@ -253,7 +253,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                 key={v}
                 type="button"
                 onClick={() => onView(v)}
-                className={cn('inline-flex h-8 items-center justify-center gap-1.5 rounded-md text-[13px] font-medium transition-colors', view === v ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400' : 'text-muted-foreground hover:text-foreground')}
+                className={cn('inline-flex h-8 items-center justify-center gap-1.5 rounded-md text-[13px] font-medium transition-colors', view === v ? 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand' : 'text-muted-foreground hover:text-foreground')}
               >
                 <Icon className="size-4" /> {label}
               </button>
@@ -372,7 +372,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex shrink-0 gap-1 rounded-lg bg-muted/60 p-0.5">
                 {([14, 28] as const).map((n) => (
-                  <button key={n} type="button" onClick={() => setNumDays(n)} className={cn('h-7 rounded-md px-3 text-[13px] font-medium transition-colors', numDays === n ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 shadow-sm ring-1 ring-red-200 dark:ring-red-400/30' : 'text-muted-foreground hover:text-foreground')}>
+                  <button key={n} type="button" onClick={() => setNumDays(n)} className={cn('h-7 rounded-md px-3 text-[13px] font-medium transition-colors', numDays === n ? 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand shadow-sm ring-1 ring-brand/25 dark:ring-brand/30' : 'text-muted-foreground hover:text-foreground')}>
                     {n / 7} weeks
                   </button>
                 ))}
@@ -380,7 +380,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
               <span className="mx-1 hidden h-6 w-px bg-border sm:block" />
               <div className="scrollbar-none -mx-1 flex w-full items-center gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:w-auto sm:min-w-0 sm:flex-1 sm:px-0 sm:pb-0 xl:flex-wrap xl:overflow-visible">
                 <button type="button" onClick={() => setTypes([])} className={chip(types.length === 0)}>
-                  All units <span className={cn('tabular rounded px-1 text-[11px] font-semibold', types.length === 0 ? 'bg-red-100/70 dark:bg-red-500/20' : 'bg-muted')}>{allUnits.length}</span>
+                  All units <span className={cn('tabular rounded px-1 text-[11px] font-semibold', types.length === 0 ? 'bg-brand/15 dark:bg-brand/20' : 'bg-muted')}>{allUnits.length}</span>
                 </button>
                 {(Object.keys(UNIT_TYPE_LABELS) as UnitType[]).map((t) => {
                   const Icon = UNIT_TYPE_ICON[t];
@@ -415,7 +415,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                     const isToday = i === todayIndex;
                     const weekend = day.getDay() === 0 || day.getDay() === 6;
                     return (
-                      <div key={i} className={cn('flex flex-1 flex-col items-center justify-center gap-0.5 border-r py-2 last:border-r-0', isToday ? 'bg-red-50 dark:bg-red-500/15' : weekend && 'bg-muted')}>
+                      <div key={i} className={cn('flex flex-1 flex-col items-center justify-center gap-0.5 border-r py-2 last:border-r-0', isToday ? 'bg-brand/10 dark:bg-brand/15' : weekend && 'bg-muted')}>
                         <span className={cn('text-[10px] font-semibold tracking-wide uppercase', isToday ? 'text-(--brand-red)' : 'text-muted-foreground')}>
                           {day.toLocaleDateString('en-GB', { weekday: 'short' }).slice(0, numDays === 28 ? 1 : 3)}
                         </span>
@@ -455,7 +455,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                           </span>
                           <span className="min-w-0">
                             <span className="font-mono-unit block text-[13px] font-semibold text-foreground">{unit.id}</span>
-                            <span className={cn('block truncate text-[11px]', status === 'BREAKDOWN' ? 'font-medium text-red-600 dark:text-red-400' : 'text-muted-foreground')}>
+                            <span className={cn('block truncate text-[11px]', status === 'BREAKDOWN' ? 'font-medium text-brand dark:text-brand' : 'text-muted-foreground')}>
                               {status === 'BREAKDOWN' ? 'Breakdown' : status === 'MAINTENANCE' ? 'In service' : UNIT_SIZE_LABELS[unit.size]}
                             </span>
                           </span>
@@ -463,13 +463,13 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                         <div className="hidden flex-1 flex-col justify-center gap-1 px-2 sm:flex">
                           <span className="tabular text-[12px] font-semibold text-foreground">{occ}%</span>
                           <span className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                            <span className={cn('block h-full rounded-full', occ >= 90 ? 'bg-red-500' : 'bg-emerald-500')} style={{ width: `${occ}%` }} />
+                            <span className={cn('block h-full rounded-full', occ >= 90 ? 'bg-brand' : 'bg-graphite')} style={{ width: `${occ}%` }} />
                           </span>
                         </div>
                       </div>
-                      <div className={cn('relative flex h-13 flex-1', status === 'MAINTENANCE' && 'bg-hatch', status === 'BREAKDOWN' && 'bg-red-50/30 dark:bg-red-500/15')}>
+                      <div className={cn('relative flex h-13 flex-1', status === 'MAINTENANCE' && 'bg-hatch', status === 'BREAKDOWN' && 'bg-brand/10 dark:bg-brand/15')}>
                         {days.map((day, i) => (
-                          <div key={i} className={cn('flex-1 border-r border-border/50 last:border-r-0', i === todayIndex ? 'bg-red-50/50 dark:bg-red-500/15' : (day.getDay() === 0 || day.getDay() === 6) && 'bg-muted')} />
+                          <div key={i} className={cn('flex-1 border-r border-border/50 last:border-r-0', i === todayIndex ? 'bg-brand/10 dark:bg-brand/15' : (day.getDay() === 0 || day.getDay() === 6) && 'bg-muted')} />
                         ))}
                         {todayIndex >= 0 && <div className="pointer-events-none absolute inset-y-0 z-8 w-px bg-(--brand-red)" style={{ left: `${todayIndex * colWidth}%` }} />}
                         {barsFor(unit).map((bar) => {
@@ -508,7 +508,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                                 span >= 2 && (
                                   <span className="min-w-0 flex-1">
                                     <span className="block truncate text-[12px] leading-tight font-semibold">{bar.title}</span>
-                                    {bar.sub && <span className={cn('block truncate text-[10.5px] leading-tight', bar.alert ? 'font-medium text-red-600 dark:text-red-400' : 'opacity-70')}>{bar.sub}</span>}
+                                    {bar.sub && <span className={cn('block truncate text-[10.5px] leading-tight', bar.alert ? 'font-medium text-brand dark:text-brand' : 'opacity-70')}>{bar.sub}</span>}
                                   </span>
                                 )
                               )}
@@ -547,7 +547,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
                 Fleet occupancy: {fleetOccupancy}% <Info className="size-3 text-muted-foreground" />
               </span>
               <span className="h-2 min-w-16 flex-1 overflow-hidden rounded-full bg-muted md:w-40 md:flex-none">
-                <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${fleetOccupancy}%` }} />
+                <span className="block h-full rounded-full bg-graphite" style={{ width: `${fleetOccupancy}%` }} />
               </span>
             </div>
           </div>
@@ -573,7 +573,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
               </SheetHeader>
               <div className="scrollbar-thin flex-1 space-y-5 overflow-y-auto px-5 py-5">
                 {isLate(selected) && (
-                  <p className="flex items-center gap-2 rounded-lg bg-red-50 dark:bg-red-500/15 px-3 py-2 text-sm font-medium text-red-700 dark:text-red-400 ring-1 ring-red-200 dark:ring-red-400/30 ring-inset">
+                  <p className="flex items-center gap-2 rounded-lg bg-brand/10 dark:bg-brand/15 px-3 py-2 text-sm font-medium text-brand dark:text-brand ring-1 ring-brand/25 dark:ring-brand/30 ring-inset">
                     <TriangleAlert className="size-4" />
                     {selected.status === 'CONFIRMED' ? `Delivery was due ${formatDate(selected.startDate)}` : `Collection was due ${formatDate(selected.endDate)}`}
                   </p>
@@ -630,7 +630,7 @@ export function BookingsCalendar({ bookings, allUnits, list, view, onView, listS
               <div className="flex gap-2 border-t px-5 py-4">
                 <Link
                   href={`/bookings/${selectedRef}`}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-sm font-medium text-white transition-opacity hover:opacity-90"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md bg-(--brand-red) text-sm font-medium text-white transition-opacity hover:opacity-90"
                 >
                   Open booking <ArrowUpRight className="size-4" />
                 </Link>
@@ -702,7 +702,7 @@ function UnitHoverCard({ unit, booking, x, y, today, occupancy }: { unit: Unit; 
         {unit.specifications?.doorAccess && <HoverFact label="Door access" value={unit.specifications.doorAccess} />}
       </dl>
       {(unit.breakdown || (status === 'MAINTENANCE' && unit.notes)) && (
-        <p className={cn('mx-3.5 mb-3.5 rounded-lg px-2.5 py-2 text-xs', unit.breakdown ? 'bg-red-50 dark:bg-red-500/15 text-red-800 dark:text-red-400' : 'bg-violet-50 dark:bg-violet-500/15 text-violet-900 dark:text-violet-300')}>
+        <p className={cn('mx-3.5 mb-3.5 rounded-lg px-2.5 py-2 text-xs', unit.breakdown ? 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand' : 'bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver')}>
           {unit.breakdown ? `Broken down ${formatDate(unit.breakdown.reportedAt)}${unit.breakdown.notes ? ` · ${unit.breakdown.notes}` : ''}` : unit.notes}
         </p>
       )}
@@ -724,7 +724,7 @@ function HoverFact({ label, value, warn }: { label: string; value: string; warn?
   return (
     <div className="min-w-0">
       <dt className="text-[11px] text-muted-foreground">{label}</dt>
-      <dd className={cn('truncate font-medium', warn ? 'text-red-600 dark:text-red-400' : 'text-foreground')}>{value}</dd>
+      <dd className={cn('truncate font-medium', warn ? 'text-brand dark:text-brand' : 'text-foreground')}>{value}</dd>
     </div>
   );
 }

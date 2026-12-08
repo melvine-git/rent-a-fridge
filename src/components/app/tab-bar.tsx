@@ -30,7 +30,7 @@ export function TabBar<T extends string>({ value, onChange, tabs, className, tra
             >
               {t.label}
               {t.count !== undefined && (
-                <span className={cn('tabular rounded px-1.5 py-px text-xs', active ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' : 'bg-muted text-muted-foreground')}>
+                <span className={cn('tabular rounded px-1.5 py-px text-xs', active ? 'bg-(--brand-red) text-white' : 'bg-muted text-muted-foreground')}>
                   {t.count}
                 </span>
               )}

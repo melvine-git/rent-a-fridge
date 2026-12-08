@@ -27,7 +27,7 @@ function Feedback({ state }: { state: AuthFormState }) {
   }
   if (state.success) {
     return (
-      <p className="flex items-center gap-2 rounded-lg bg-emerald-600/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-400">
+      <p className="flex items-center gap-2 rounded-lg bg-graphite/10 px-3 py-2 text-sm text-graphite dark:text-ash">
         <CircleCheck className="size-4 shrink-0" /> {state.success}
       </p>
     );
@@ -37,7 +37,7 @@ function Feedback({ state }: { state: AuthFormState }) {
 
 const cardCls = 'flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs)';
 const headerCls = 'flex items-center gap-2.5 border-b px-5 py-4';
-const iconChipCls = 'flex size-8 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600 ring-1 ring-blue-600/20 ring-inset dark:text-blue-400 dark:ring-blue-400/25';
+const iconChipCls = 'flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite ring-1 ring-graphite/35 ring-inset dark:text-ash dark:ring-smoke/40';
 
 export function AdminsView({ admins, meId }: { admins: AdminRow[]; meId: string }) {
   const [addState, addAction, addPending] = useActionState<AuthFormState, FormData>(addAdminAction, {});
@@ -60,7 +60,7 @@ export function AdminsView({ admins, meId }: { admins: AdminRow[]; meId: string 
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-foreground">
                   {a.username}
-                  {a.id === meId && <span className="ml-2 rounded-full bg-blue-600/10 px-2 py-0.5 text-[11px] font-semibold text-blue-600 dark:text-blue-400">You</span>}
+                  {a.id === meId && <span className="ml-2 rounded-full bg-graphite/10 px-2 py-0.5 text-[11px] font-semibold text-graphite dark:text-ash">You</span>}
                 </p>
                 <p className="text-xs text-muted-foreground">Added {formatDate(a.createdAt.slice(0, 10))}</p>
               </div>

@@ -43,7 +43,7 @@ export function FleetDonut({ slices, total }: { slices: DonutSlice[]; total: num
   return (
     <div className="relative size-40 shrink-0">
       <svg viewBox="0 0 160 160" className="size-full -rotate-90">
-        <circle cx="80" cy="80" r={R} fill="none" stroke="var(--warm-gray-100)" strokeWidth="18" />
+        <circle cx="80" cy="80" r={R} fill="none" stroke="var(--muted)" strokeWidth="18" />
         {arcs.map((a) => (
           <circle
             key={a.label}

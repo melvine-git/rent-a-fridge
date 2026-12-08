@@ -14,7 +14,7 @@ const PAD_L = 48;
 const PAD_R = 12;
 const PAD_T = 12;
 const PAD_B = 28;
-const LINE = 'var(--brand-blue)';
+const LINE = 'var(--brand-red)';
 
 function axisLabel(ms: number, spanMs: number): string {
   const d = new Date(ms);

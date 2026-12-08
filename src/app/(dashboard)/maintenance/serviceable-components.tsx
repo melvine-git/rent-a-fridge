@@ -110,7 +110,7 @@ export function ServiceableComponents({ components }: { components: ServiceableC
                       </button>
                       <button
                         onClick={() => setConfirmDelete(c)}
-                        className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400"
+                        className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-brand/10 dark:hover:bg-brand/15 hover:text-brand dark:hover:text-brand"
                         aria-label={`Remove ${c.name}`}
                       >
                         <Trash2 className="size-4" />
@@ -174,7 +174,7 @@ export function ServiceableComponents({ components }: { components: ServiceableC
             <Button variant="outline" onClick={() => setConfirmDelete(null)} className="h-9 px-4">
               Keep
             </Button>
-            <Button onClick={remove} disabled={isSaving} className="h-9 bg-red-600 bg-none px-4 hover:bg-red-700">
+            <Button onClick={remove} disabled={isSaving} className="h-9 bg-brand bg-none px-4 hover:bg-brand">
               Remove
             </Button>
           </DialogFooter>

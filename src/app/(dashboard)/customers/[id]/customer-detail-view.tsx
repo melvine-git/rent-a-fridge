@@ -251,7 +251,7 @@ export function CustomerDetailView({
         ? active.map((b) => b.unit.id).join(', ')
         : 'No active hires',
       icon: Building2,
-      iconStyle: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+      iconStyle: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
     },
     {
       label: 'Upcoming bookings',
@@ -260,14 +260,14 @@ export function CustomerDetailView({
         ? `Next ${formatDate(upcoming[0].startDate)}`
         : 'Nothing scheduled',
       icon: CalendarDays,
-      iconStyle: 'bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400',
+      iconStyle: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
     },
     {
       label: 'Total bookings',
       value: bookings.length,
       description: `${hireDays} total hire days`,
       icon: ClipboardList,
-      iconStyle: 'bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400',
+      iconStyle: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
     },
     {
       label: 'Last hire',
@@ -278,7 +278,7 @@ export function CustomerDetailView({
         ? bookings[0].unit.id
         : 'No previous hire',
       icon: Clock,
-      iconStyle: 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400',
+      iconStyle: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
     },
   ];
 
@@ -331,7 +331,7 @@ export function CustomerDetailView({
             <Button
               variant="outline"
               onClick={() => setDeleteOpen(true)}
-              className="h-9 gap-1.5 px-3 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-700 dark:hover:text-red-400"
+              className="h-9 gap-1.5 px-3 text-brand dark:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 hover:text-brand dark:hover:text-brand"
             >
               <Trash2 className="size-4" />
               Delete
@@ -341,7 +341,7 @@ export function CustomerDetailView({
               href={`/bookings/new?customer=${encodeURIComponent(
                 customer.id
               )}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] px-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-(--brand-red) px-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
               <CalendarPlus className="size-4" />
               Book for customer
@@ -538,7 +538,7 @@ export function CustomerDetailView({
 
                   <button
                     onClick={() => handleDeleteAddress(addr.id)}
-                    className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-60 transition-colors hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400 group-hover:opacity-100"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-60 transition-colors hover:bg-brand/10 dark:hover:bg-brand/15 hover:text-brand dark:hover:text-brand group-hover:opacity-100"
                     aria-label={`Remove ${addr.label}`}
                   >
                     <Trash2 className="size-4" />
@@ -684,7 +684,7 @@ export function CustomerDetailView({
 
                 {prefs?.notes && (
                   <DetailItem label="Notes">
-                    <span className="block rounded-md bg-amber-50 dark:bg-amber-500/15 px-3 py-2 text-sm leading-relaxed text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">
+                    <span className="block rounded-md bg-graphite/8 dark:bg-graphite/15 px-3 py-2 text-sm leading-relaxed text-ink dark:text-silver ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
                       {prefs.notes}
                     </span>
                   </DetailItem>
@@ -719,7 +719,7 @@ export function CustomerDetailView({
           {/* Accounting */}
           <Panel title="Accounting">
             <div className="flex items-center gap-3 p-4">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-500/15 text-sm font-bold text-sky-600 dark:text-sky-400 ring-1 ring-sky-600/20 dark:ring-sky-400/30">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-graphite/8 dark:bg-graphite/15 text-sm font-bold text-graphite dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40">
                 X
               </div>
 
@@ -870,7 +870,7 @@ export function CustomerDetailView({
 
             <Button
               onClick={handleDeleteCustomer}
-              className="h-9 bg-red-600 px-4 hover:bg-red-700"
+              className="h-9 bg-brand px-4 hover:bg-brand"
             >
               Delete customer
             </Button>

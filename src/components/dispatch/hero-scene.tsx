@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 export function HeroScene({ image, layout = 'right', className }: { image?: string; /** `full`: a landscape across the whole band; `right`: a subject photo on the right */ layout?: 'right' | 'full'; className?: string }) {
   return (
     <div className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)} aria-hidden>
-      <div className="absolute inset-0 bg-gradient-to-b from-[#e8edf3] via-[#f1f4f7] to-background" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#EFEFEF] via-[#EFEFEF] to-background" />
       {image && layout === 'full' ? (
         // eslint-disable-next-line @next/next/no-img-element -- static file in /public
         <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_42%] [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)]" />
@@ -22,12 +22,12 @@ export function HeroScene({ image, layout = 'right', className }: { image?: stri
         <svg className="absolute right-0 bottom-0 h-full w-full" viewBox="0 0 1200 360" preserveAspectRatio="xMaxYMax meet">
           <defs>
             <linearGradient id="hs-far" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#c3ccd7" />
-              <stop offset="1" stopColor="#e5eaf0" />
+              <stop offset="0" stopColor="#C6C4C4" />
+              <stop offset="1" stopColor="#EFEFEF" />
             </linearGradient>
             <linearGradient id="hs-mid" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#8796a8" />
-              <stop offset="0.75" stopColor="#d3dae3" />
+              <stop offset="0" stopColor="#9C9B9B" />
+              <stop offset="0.75" stopColor="#C6C4C4" />
             </linearGradient>
             <linearGradient id="hs-fog" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#ffffff" stopOpacity="0" />

@@ -104,21 +104,21 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
       />
 
       {cancelled && (
-        <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-red-200 dark:border-red-400/30 bg-red-50/70 dark:bg-red-500/15 px-4 py-3">
-          <Ban className="mt-0.5 size-4 shrink-0 text-red-600 dark:text-red-400" />
+        <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-brand/25 dark:border-brand/30 bg-brand/10 dark:bg-brand/15 px-4 py-3">
+          <Ban className="mt-0.5 size-4 shrink-0 text-brand dark:text-brand" />
           <div className="text-sm">
-            <span className="font-semibold text-red-900 dark:text-red-300">This booking was cancelled</span>
-            {booking.cancellationReason && <span className="text-red-800/80 dark:text-red-400"> · {booking.cancellationReason}</span>}
+            <span className="font-semibold text-brand dark:text-brand">This booking was cancelled</span>
+            {booking.cancellationReason && <span className="text-brand/80 dark:text-brand"> · {booking.cancellationReason}</span>}
           </div>
         </div>
       )}
 
       {actionOverdue && (
-        <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-red-200 dark:border-red-400/30 bg-red-50/70 dark:bg-red-500/15 px-4 py-3">
-          <CircleAlert className="mt-0.5 size-4 shrink-0 text-red-600 dark:text-red-400" />
+        <div className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-brand/25 dark:border-brand/30 bg-brand/10 dark:bg-brand/15 px-4 py-3">
+          <CircleAlert className="mt-0.5 size-4 shrink-0 text-brand dark:text-brand" />
           <div className="text-sm">
-            <span className="font-semibold text-red-900 dark:text-red-300">{booking.actionDescription || 'Follow-up required'}</span>
-            <span className="text-red-800/80 dark:text-red-400"> · action was due {formatDate(booking.actionDate)}</span>
+            <span className="font-semibold text-brand dark:text-brand">{booking.actionDescription || 'Follow-up required'}</span>
+            <span className="text-brand/80 dark:text-brand"> · action was due {formatDate(booking.actionDate)}</span>
           </div>
         </div>
       )}
@@ -139,7 +139,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
         <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">{live.length === 1 ? 'Unit' : 'Units'}</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash">
               <Refrigerator className="size-4" />
             </span>
           </div>
@@ -149,7 +149,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
         <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Site power</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash">
               <Zap className="size-4" />
             </span>
           </div>
@@ -159,7 +159,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
         <div className="rounded-2xl border bg-card p-4 shadow-(--shadow-xs)">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Quoted total</span>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash">
               <PoundSterling className="size-4" />
             </span>
           </div>
@@ -211,7 +211,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
               <DetailItem label="Application">{booking.application || <span className="text-muted-foreground">Not specified</span>}</DetailItem>
               {booking.accessInstructions && (
                 <DetailItem label="Access instructions" full>
-                  <span className="block rounded-md bg-amber-50 dark:bg-amber-500/15 px-3 py-2 text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">{booking.accessInstructions}</span>
+                  <span className="block rounded-md bg-graphite/8 dark:bg-graphite/15 px-3 py-2 text-ink dark:text-silver ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">{booking.accessInstructions}</span>
                 </DetailItem>
               )}
             </DetailList>
@@ -333,7 +333,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
               )}
               <DetailItem label="Payment">
                 {paid ? (
-                  <span className="font-medium text-emerald-700 dark:text-emerald-400">Received{booking.paidAt ? ` ${formatDate(booking.paidAt, { year: true })}` : ''} · dispatch can proceed</span>
+                  <span className="font-medium text-graphite dark:text-ash">Received{booking.paidAt ? ` ${formatDate(booking.paidAt, { year: true })}` : ''} · dispatch can proceed</span>
                 ) : (
                   <span className="text-muted-foreground">Not marked as paid</span>
                 )}
@@ -404,7 +404,7 @@ function JobRecord({ title, docket, driver }: { title: string; docket: DeliveryD
         )}
       </dl>
       {docket.damageNotes && (
-        <p className="rounded-md bg-amber-50 dark:bg-amber-500/15 px-3 py-2 text-xs text-amber-900 dark:text-amber-300 ring-1 ring-amber-600/15 dark:ring-amber-400/30 ring-inset">
+        <p className="rounded-md bg-graphite/8 dark:bg-graphite/15 px-3 py-2 text-xs text-ink dark:text-silver ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
           <span className="font-semibold">Damage reported:</span> {docket.damageNotes}
         </p>
       )}

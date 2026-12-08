@@ -2,9 +2,9 @@ import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const TONES = {
-  danger: { wrap: 'border-red-200 dark:border-red-400/30', head: 'bg-red-50/70 dark:bg-red-500/15', icon: 'text-red-600 dark:text-red-400', title: 'text-red-900 dark:text-red-300', desc: 'text-red-800/70 dark:text-red-400', divide: 'divide-red-100 dark:divide-red-400/20' },
-  warning: { wrap: 'border-amber-200 dark:border-amber-400/30', head: 'bg-amber-50/70 dark:bg-amber-500/15', icon: 'text-amber-600 dark:text-amber-400', title: 'text-amber-900 dark:text-amber-300', desc: 'text-amber-800/70 dark:text-amber-400', divide: 'divide-amber-100 dark:divide-amber-400/20' },
-  info: { wrap: 'border-sky-200 dark:border-sky-400/30', head: 'bg-sky-50/70 dark:bg-sky-500/15', icon: 'text-sky-600 dark:text-sky-400', title: 'text-sky-900 dark:text-sky-300', desc: 'text-sky-800/70 dark:text-sky-400', divide: 'divide-sky-100 dark:divide-sky-400/20' },
+  danger: { wrap: 'border-brand/25 dark:border-brand/30', head: 'bg-brand/10 dark:bg-brand/15', icon: 'text-brand dark:text-brand', title: 'text-brand', desc: 'text-brand/70 dark:text-brand', divide: 'divide-brand/15 dark:divide-brand/20' },
+  warning: { wrap: 'border-smoke/25 dark:border-smoke/40', head: 'bg-graphite/8 dark:bg-graphite/15', icon: 'text-graphite dark:text-ash', title: 'text-ink dark:text-silver', desc: 'text-ink/70 dark:text-ash', divide: 'divide-smoke/20 dark:divide-smoke/40' },
+  info: { wrap: 'border-smoke/25 dark:border-smoke/40', head: 'bg-graphite/8 dark:bg-graphite/15', icon: 'text-graphite dark:text-ash', title: 'text-ink dark:text-silver', desc: 'text-ink/70 dark:text-ash', divide: 'divide-smoke/20 dark:divide-smoke/40' },
 } as const;
 
 interface AlertBannerProps {

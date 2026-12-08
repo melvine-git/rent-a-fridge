@@ -200,28 +200,28 @@ export function CustomersView({
       value: customers.length,
       description: 'All registered customers',
       icon: Users,
-      iconStyle: 'bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400',
+      iconStyle: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
     },
     {
       label: 'Active customers',
       value: activeCount,
       description: 'Currently have units on hire',
       icon: UserCheck,
-      iconStyle: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+      iconStyle: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
     },
     {
       label: 'Inactive customers',
       value: inactiveCount,
       description: 'No active hires currently',
       icon: UserX,
-      iconStyle: 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400',
+      iconStyle: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
     },
     {
       label: 'Total bookings',
       value: totalBookings,
       description: 'Bookings across all customers',
       icon: ClipboardList,
-      iconStyle: 'bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400',
+      iconStyle: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash',
     },
   ];
 

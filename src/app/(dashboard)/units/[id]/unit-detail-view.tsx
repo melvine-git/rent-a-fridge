@@ -229,14 +229,14 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
                 On hire
               </option>
               <option value="MAINTENANCE">In maintenance</option>
-              <option value="BREAKDOWN" className="text-red-700 dark:text-red-400">
+              <option value="BREAKDOWN" className="text-brand dark:text-brand">
                 Broken down
               </option>
             </select>
             <Button variant="outline" onClick={() => setIsEditing(true)} className="h-9 gap-1.5 px-3">
               <Pencil /> Edit
             </Button>
-            <Button variant="outline" onClick={() => setDeleteOpen(true)} className="h-9 gap-1.5 px-3 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15">
+            <Button variant="outline" onClick={() => setDeleteOpen(true)} className="h-9 gap-1.5 px-3 text-brand dark:text-brand hover:bg-brand/10 dark:hover:bg-brand/15">
               <Trash2 /> Delete
             </Button>
           </>
@@ -244,19 +244,19 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
       />
 
       {unit.breakdown && (
-        <div className="flex flex-col gap-3 rounded-lg border border-red-200 dark:border-red-400/30 bg-red-50/70 dark:bg-red-500/15 px-4 py-3 sm:flex-row sm:items-center">
-          <TriangleAlert className="size-5 shrink-0 text-red-600 dark:text-red-400" />
+        <div className="flex flex-col gap-3 rounded-lg border border-brand/25 dark:border-brand/30 bg-brand/10 dark:bg-brand/15 px-4 py-3 sm:flex-row sm:items-center">
+          <TriangleAlert className="size-5 shrink-0 text-brand dark:text-brand" />
           <div className="min-w-0 flex-1 text-sm">
-            <div className="font-semibold text-red-900 dark:text-red-300">
+            <div className="font-semibold text-brand dark:text-brand">
               Broken down{unit.status === 'ON_HIRE' ? ' while on hire' : ''} · reported {formatDate(unit.breakdown.reportedAt.split('T')[0], { year: true })}
             </div>
-            <div className="text-red-800/80 dark:text-red-400">{unit.breakdown.notes || 'No details recorded'}. New bookings are blocked until it is fixed.</div>
+            <div className="text-brand/80 dark:text-brand">{unit.breakdown.notes || 'No details recorded'}. New bookings are blocked until it is fixed.</div>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => setServiceDialog({ key: Date.now() })} className="h-9 bg-card px-3">
               Log repair
             </Button>
-            <Button onClick={() => saveBreakdown(null)} className="h-9 bg-emerald-600 bg-none px-3 hover:bg-emerald-700">
+            <Button onClick={() => saveBreakdown(null)} className="h-9 bg-graphite bg-none px-3 hover:bg-ink">
               Mark fixed
             </Button>
           </div>
@@ -266,17 +266,17 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
       {currentBooking && (
         <Link
           href={`/bookings/${currentBooking.id}`}
-          className="group flex items-center gap-4 rounded-lg border border-sky-200 dark:border-sky-400/30 bg-sky-50/60 dark:bg-sky-500/15 px-4 py-3 hover:bg-sky-50 dark:hover:bg-sky-500/15"
+          className="group flex items-center gap-4 rounded-lg border border-smoke/25 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 px-4 py-3 hover:bg-graphite/8 dark:hover:bg-graphite/15"
         >
-          <span className="size-2 rounded-full bg-sky-500" />
+          <span className="size-2 rounded-full bg-graphite" />
           <div className="min-w-0 flex-1 text-sm">
-            <span className="font-semibold text-sky-950 dark:text-sky-300">On hire to {currentBooking.customer.name}</span>
-            <span className="text-sky-900/70 dark:text-sky-300">
+            <span className="font-semibold text-ink dark:text-silver">On hire to {currentBooking.customer.name}</span>
+            <span className="text-ink/70 dark:text-silver">
               {' '}
               · {formatDate(currentBooking.startDate)} – {formatDate(currentBooking.endDate)}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-sky-800 dark:text-sky-400">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-ink dark:text-ash">
             View booking <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
@@ -302,7 +302,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
               </button>
             ),
             sub:
-              serviceDays === undefined ? 'Click to schedule' : serviceDays < 0 ? <span className="font-medium text-red-600 dark:text-red-400">{-serviceDays} days overdue</span> : `in ${serviceDays} days`,
+              serviceDays === undefined ? 'Click to schedule' : serviceDays < 0 ? <span className="font-medium text-brand dark:text-brand">{-serviceDays} days overdue</span> : `in ${serviceDays} days`,
           },
           { label: 'Capacity', value: formatCapacity(s) ?? '—', sub: s?.doorAccess || 'Door access not set' },
           { label: 'Data logger', value: unit.dataLoggerId ? 'Connected' : 'None', sub: unit.dataLoggerId ? <span className="font-mono">{unit.dataLoggerId}</span> : 'Not configured' },
@@ -413,8 +413,8 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
                         </button>
                         <button
                           onClick={() => handleRemoveBOM(c.id)}
-                          className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground opacity-60 hover:bg-red-50 dark:hover:bg-red-500/15
-                            hover:text-red-600 dark:hover:text-red-400 group-hover:opacity-100"
+                          className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground opacity-60 hover:bg-brand/10 dark:hover:bg-brand/15
+                            hover:text-brand dark:hover:text-brand group-hover:opacity-100"
                           aria-label={`Remove ${c.name}`}
                         >
                           <Trash2 className="size-4" />
@@ -532,7 +532,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
           </Panel>
           <Panel title="Data logger">
             <div className="flex items-center gap-3 p-4">
-              <Activity className={unit.dataLoggerId ? 'size-5 text-emerald-600 dark:text-emerald-400' : 'size-5 text-muted-foreground/50'} />
+              <Activity className={unit.dataLoggerId ? 'size-5 text-graphite dark:text-ash' : 'size-5 text-muted-foreground/50'} />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-medium text-foreground">{unit.dataLoggerId ? 'Logger connected' : 'No logger'}</div>
                 <div className="truncate font-mono text-xs text-muted-foreground">{unit.dataLoggerId || 'Not configured'}</div>
@@ -551,7 +551,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
   <DialogContent className="sm:max-w-120 overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-2xl">
     <DialogHeader className="border-b border-border bg-muted px-6 py-5">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 dark:bg-red-500/15 text-(--brand-red)">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 dark:bg-brand/15 text-(--brand-red)">
           <Pencil className="h-5 w-5" />
         </div>
 
@@ -650,7 +650,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
 
       <Button
         onClick={handleSaveEdit}
-        className="h-9 rounded-lg bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] px-5 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90"
+        className="h-9 rounded-lg bg-(--brand-red) px-5 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90"
       >
         Save changes
       </Button>
@@ -796,7 +796,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             <Button variant="outline" onClick={() => setDeleteOpen(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button onClick={handleDeleteUnit} className="h-9 bg-red-600 bg-none px-4 hover:bg-red-700">
+            <Button onClick={handleDeleteUnit} className="h-9 bg-brand bg-none px-4 hover:bg-brand">
               Delete unit
             </Button>
           </DialogFooter>
@@ -837,7 +837,7 @@ export function UnitDetailView({ unit, bookingHistory, currentBooking, allUnits,
             <Button variant="outline" onClick={() => setBreakdownOpen(false)} className="h-9 px-4">
               Cancel
             </Button>
-            <Button onClick={() => saveBreakdown(breakdownNotes)} className="h-9 bg-red-600 bg-none px-4 hover:bg-red-700">
+            <Button onClick={() => saveBreakdown(breakdownNotes)} className="h-9 bg-brand bg-none px-4 hover:bg-brand">
               Mark as breakdown
             </Button>
           </DialogFooter>

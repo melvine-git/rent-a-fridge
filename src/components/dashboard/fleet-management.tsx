@@ -20,10 +20,10 @@ export interface FleetRow {
 type Tab = 'all' | 'ON_HIRE' | 'AVAILABLE';
 
 const DOT: Record<UnitDisplayStatus, string> = {
-  AVAILABLE: 'bg-emerald-500',
-  ON_HIRE: 'bg-blue-500',
-  MAINTENANCE: 'bg-amber-500',
-  BREAKDOWN: 'bg-red-500',
+  AVAILABLE: 'bg-graphite',
+  ON_HIRE: 'bg-graphite',
+  MAINTENANCE: 'bg-graphite',
+  BREAKDOWN: 'bg-brand',
 };
 
 const TYPE_LABEL: Record<UnitType, string> = {
@@ -51,7 +51,7 @@ export function FleetManagement({ rows }: { rows: FleetRow[] }) {
     <section className="flex flex-col rounded-4xl border bg-card shadow-(--shadow-xs) transition-all duration-200 hover:scale-101 hover:shadow-(--shadow-md)">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 ring-1 ring-blue-600/20 dark:ring-blue-400/25 ring-inset">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-graphite/10 text-graphite dark:text-ash ring-1 ring-graphite/35 dark:ring-smoke/40 ring-inset">
             <Warehouse className="size-4" strokeWidth={2.2} />
           </span>
           <h2 className="text-sm font-semibold text-foreground">Fleet management</h2>
@@ -69,7 +69,7 @@ export function FleetManagement({ rows }: { rows: FleetRow[] }) {
             onClick={() => setTab(t.value)}
             className={cn(
               'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors sm:px-3',
-              tab === t.value ? 'bg-linear-to-r from-[#6770D2] via-[#8B5CF6] to-[#007AFF] text-white' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              tab === t.value ? 'bg-(--brand-red) text-white' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
             {t.value === 'all' ? (

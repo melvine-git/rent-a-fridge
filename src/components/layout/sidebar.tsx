@@ -113,7 +113,7 @@ export function Sidebar({ isOpen, onClose, counts }: SidebarProps) {
                       className={cn(
                         'relative flex h-9 items-center gap-3 rounded-lg px-2.5 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-(--sidebar-ring)/60',
                         active
-                          ? 'ml-1.5 border-l-2 border-[#8B5CF6] bg-[#6770D2]/20 text-sidebar-foreground'
+                          ? 'ml-1.5 border-l-2 border-(--brand-red) bg-(--brand-red)/10 text-sidebar-foreground'
                           : 'text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                       )}
                     >
@@ -124,7 +124,7 @@ export function Sidebar({ isOpen, onClose, counts }: SidebarProps) {
                           className={cn(
                             'tabular min-w-5 rounded px-1.5 py-px text-center text-[11px] font-semibold',
                             active
-                              ? 'bg-[#6770D2]/25 text-sidebar-foreground'
+                              ? 'bg-(--brand-red)/15 text-sidebar-foreground'
                               : item.urgent
                                 ? 'bg-(--sidebar-primary) text-sidebar-primary-foreground'
                                 : 'bg-sidebar-accent text-sidebar-foreground/70'
