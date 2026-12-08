@@ -66,8 +66,7 @@ export function Logo({ className }: { className?: string }) {
     <Link 
     href="/dashboard"
     className={cn('flex items-center select-none', className)} aria-label="Andy Keery – go to dashboard">
-      <Image src="/andy-keery-logo.svg" alt="Andy Keery Temperature Controlled Solutions" width={170} height={36} priority unoptimized className="dark:hidden" />
-      <Image src="/andy-keery-logo-light.svg" alt="Andy Keery Temperature Controlled Solutions" width={170} height={36} priority unoptimized className="hidden dark:block" />
+      <Image src="/andy-keery-logo-light.svg" alt="Andy Keery Temperature Controlled Solutions" width={170} height={36} priority unoptimized />
     </Link>
   );
 }
@@ -166,7 +165,7 @@ export function Sidebar({ isOpen, onClose, counts }: SidebarProps) {
 
   return (
     <>
-      <aside className="fixed inset-y-3 left-3 z-40 hidden w-60 overflow-hidden rounded-2xl border border-sidebar-border bg-sidebar shadow-(--shadow-lg) lg:block">
+      <aside className="fixed inset-y-3 left-3 z-40 hidden w-60 overflow-hidden rounded-2xl border border-sidebar-border bg-linear-to-b from-ink to-graphite shadow-(--shadow-lg) lg:block">
         {content}
       </aside>
 
@@ -185,7 +184,7 @@ export function Sidebar({ isOpen, onClose, counts }: SidebarProps) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-              className="fixed inset-y-3 left-3 z-50 w-64 rounded-2xl border border-sidebar-border bg-sidebar shadow-2xl lg:hidden"
+              className="fixed inset-y-3 left-3 z-50 w-64 rounded-2xl border border-sidebar-border bg-linear-to-b from-ink to-graphite shadow-2xl lg:hidden"
             >
               {content}
             </motion.aside>

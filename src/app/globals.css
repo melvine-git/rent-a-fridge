@@ -85,13 +85,13 @@
   --chart-4: var(--color-ash);
   --chart-5: var(--color-silver);
   --radius: 0.5rem;
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: var(--color-ink);
+  --sidebar: var(--color-graphite);
+  --sidebar-foreground: var(--color-paper);
   --sidebar-primary: var(--color-brand);
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: var(--color-paper);
-  --sidebar-accent-foreground: var(--color-ink);
-  --sidebar-border: var(--color-silver);
+  --sidebar-accent: rgb(255 255 255 / 0.08);
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgb(255 255 255 / 0.15);
   --sidebar-ring: var(--color-brand);
 
   /* Brand tokens */
@@ -164,13 +164,13 @@
   --chart-4: var(--color-ash);
   --chart-5: var(--color-smoke);
   --radius: 0.5rem;
-  --sidebar: var(--color-ink);
+  --sidebar: var(--color-graphite);
   --sidebar-foreground: var(--color-paper);
   --sidebar-primary: var(--color-brand);
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: rgb(255 255 255 / 0.08);
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: var(--color-smoke);
+  --sidebar-border: rgb(255 255 255 / 0.15);
   --sidebar-ring: var(--color-brand);
 
   /* Status colors - dark-tuned (gray weight + red) */

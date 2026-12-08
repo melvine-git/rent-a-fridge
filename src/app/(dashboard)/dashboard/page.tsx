@@ -90,12 +90,12 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-5 lg:space-y-6">
-      <section className="rounded-4xl border border-white/10 bg-linear-to-r from-[#3A3A3A] to-[#525252] p-5 shadow-(--shadow-md) sm:p-6">
+      <section>
         <div className="mb-5">
-          <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             {greeting()}{admin ? `, ${admin.username}` : ''}
           </h2>
-          <p className="mt-1 text-sm text-white/75">Here&apos;s what&apos;s going on today.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Here&apos;s what&apos;s going on today.</p>
         </div>
         <StatCards items={statItems} />
       </section>

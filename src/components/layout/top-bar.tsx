@@ -59,18 +59,18 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
 
   return (
     <header className="sticky top-3 z-30 mx-3 flex h-14 items-center gap-3 rounded-2xl px-4 sm:px-5 py-8">
-      <div className="pointer-events-none absolute inset-0 -z-10 rounded-2xl border bg-card/90 shadow-(--shadow-md) backdrop-blur supports-backdrop-filter:bg-card/75" />
+      <div className="pointer-events-none absolute inset-0 -z-10 rounded-2xl border border-white/10 bg-linear-to-r from-ink to-graphite shadow-(--shadow-md)" />
       <button
         onClick={onMenuClick}
-        className="-ml-1 flex size-9 items-center justify-center rounded-md text-foreground/70 hover:bg-muted lg:hidden"
+        className="-ml-1 flex size-9 items-center justify-center rounded-md text-white/70 hover:bg-white/10 lg:hidden"
         aria-label="Open menu"
       >
         <Menu className="size-5" />
       </button>
 
       <div className="min-w-0">
-        <h1 className="truncate text-base leading-tight font-semibold text-foreground">{title}</h1>
-        <TypedText text={dateStr} className="block truncate text-[11px] leading-tight text-muted-foreground" />
+        <h1 className="truncate text-base leading-tight font-semibold text-white">{title}</h1>
+        <TypedText text={dateStr} className="block truncate text-[11px] leading-tight text-white/60" />
       </div>
 
       <div className="ml-auto flex items-center gap-2">
@@ -80,13 +80,13 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
           aria-expanded={searchExpanded}
           aria-label="Search"
           className={cn(
-            'flex h-9 items-center gap-2 overflow-hidden rounded-full border bg-muted/40 text-sm whitespace-nowrap text-muted-foreground transition-all duration-300 hover:bg-muted',
+            'flex h-9 items-center gap-2 overflow-hidden rounded-full border border-white/15 bg-white/10 text-sm whitespace-nowrap text-white/70 transition-all duration-300 hover:bg-white/15',
             searchExpanded ? 'w-40 px-3 md:w-72' : 'w-9 justify-center px-0'
           )}
         >
           <Search className="size-4 shrink-0" />
           <span className={cn('hidden md:inline', !searchExpanded && 'md:hidden')}>Search…</span>
-          <kbd className={cn('ml-auto hidden rounded border bg-card px-1.5 py-0.5 text-[10px] font-medium md:inline', !searchExpanded && 'md:hidden')}>
+          <kbd className={cn('ml-auto hidden rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-white/60 md:inline', !searchExpanded && 'md:hidden')}>
             Ctrl K
           </kbd>
         </button>
@@ -95,12 +95,12 @@ export function TopBar({ onMenuClick, onSearchClick, onNotificationsClick, notif
 
         <button
           onClick={onNotificationsClick}
-          className="relative flex size-9 items-center justify-center rounded-full border text-foreground/70 transition-colors hover:bg-muted"
+          className="relative flex size-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:bg-white/10"
           aria-label={`Notifications${notificationCount ? ` (${notificationCount})` : ''}`}
         >
           <Bell className="size-4" />
           {notificationCount > 0 && (
-            <span className="tabular absolute -top-1.5 -right-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-(--brand-red) px-1 text-[10px] font-semibold text-white ring-2 ring-card">
+            <span className="tabular absolute -top-1.5 -right-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-(--brand-red) px-1 text-[10px] font-semibold text-white ring-2 ring-ink">
               {notificationCount > 9 ? '9+' : notificationCount}
             </span>
           )}

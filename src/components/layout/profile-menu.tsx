@@ -45,14 +45,14 @@ export function ProfileMenu({ operator }: { operator?: ShellData['operator'] }) 
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex h-9 items-center gap-2 rounded-full py-1 pr-3 pl-1 transition-colors hover:bg-muted"
+        className="flex h-9 items-center gap-2 rounded-full py-1 pr-3 pl-1 transition-colors hover:bg-white/10"
       >
         <Avatar name={name} src={operator?.photoUrl} size="sm" className="rounded-full" />
         <span className="hidden text-left md:block">
-          <span className="block text-[13px] leading-tight font-medium text-foreground">{name}</span>
-          <span className="block text-[11px] leading-tight text-muted-foreground">{role}</span>
+          <span className="block text-[13px] leading-tight font-medium text-white">{name}</span>
+          <span className="block text-[11px] leading-tight text-white/60">{role}</span>
         </span>
-        <ChevronDown className={cn('hidden size-3.5 text-muted-foreground transition-transform md:block', open && 'rotate-180')} />
+        <ChevronDown className={cn('hidden size-3.5 text-white/60 transition-transform md:block', open && 'rotate-180')} />
       </button>
 
       {open && (
