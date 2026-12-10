@@ -30,7 +30,7 @@ export default async function DevicesPage() {
         <KpiCard label="Total devices" value={total} icon={Cpu} tone="info" />
         <KpiCard label="Active" value={active} icon={CircleCheck} tone="success" />
         <KpiCard label="Inactive" value={total - active} icon={PowerOff} tone="danger" />
-        <KpiCard label="Sensors across devices" value={sensors.length} icon={Activity} tone="scheduled" href="/sensors" />
+        <KpiCard label="Sensors across devices" value={sensors.length} icon={Activity} tone="neutral" href="/sensors" />
       </div>
 
       <DevicesView rows={rows} />

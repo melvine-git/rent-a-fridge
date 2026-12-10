@@ -72,8 +72,10 @@ export function CyclingText({ messages, className }: { messages: string[]; class
     } else if (len > 0) {
       id = setTimeout(() => setLen((l) => l - 1), 14);
     } else {
-      setIdx((i) => (i + 1) % messages.length);
-      setPhase('typing');
+      id = setTimeout(() => {
+        setIdx((i) => (i + 1) % messages.length);
+        setPhase('typing');
+      }, 120);
     }
     return () => clearTimeout(id);
   }, [len, phase, idx, msg.length, messages.length, reduced]);

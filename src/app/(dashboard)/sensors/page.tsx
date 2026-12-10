@@ -53,7 +53,7 @@ export default async function SensorsPage({ searchParams }: { searchParams: Prom
         <KpiCard label="Total sensors" value={sensors.length} icon={Activity} tone="info" hint={`${tags.length} sensor types`} />
         <KpiCard label="Temperature" value={temperature} icon={Thermometer} tone="danger" />
         <KpiCard label="Humidity" value={humidity} icon={Droplets} tone="success" />
-        <KpiCard label="Virtual" value={virtual} icon={Sparkles} tone="scheduled" hint="Derived from other channels" />
+        <KpiCard label="Virtual" value={virtual} icon={Sparkles} tone="neutral" hint="Derived from other channels" />
       </div>
 
       <SensorsView key={JSON.stringify(initial)} rows={rows} tags={tags} devices={devices.map((d) => ({ id: d.id, name: d.name }))} snapshot={snapshot} initial={initial} />

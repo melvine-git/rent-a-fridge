@@ -54,26 +54,26 @@ type Bar = { key: string; kind: BarKind; s: number; e: number; title: string; su
 
 const BAR: Record<BarKind, { cls: string; icon?: LucideIcon; iconCls?: string }> = {
   onhire: { cls: 'border-smoke/30 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Truck, iconCls: 'text-graphite dark:text-ash' },
-  delivery: { cls: 'border-smoke/25 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Truck, iconCls: 'text-smoke' },
-  collection: { cls: 'border-smoke/30 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Truck, iconCls: 'text-graphite dark:text-ash' },
-  service: { cls: 'border-smoke/30 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Wrench, iconCls: 'text-graphite dark:text-ash' },
-  scheduled: { cls: 'border-smoke/25 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15 text-ink dark:text-silver hover:bg-graphite/10 dark:hover:bg-graphite/20', icon: Wrench, iconCls: 'text-smoke' },
+  delivery: { cls: 'border-amber-200/70 dark:border-amber-400/30 bg-amber-50/70 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 hover:bg-amber-100/70 dark:hover:bg-amber-500/20', icon: Truck, iconCls: 'text-amber-600 dark:text-amber-400' },
+  collection: { cls: 'border-amber-300/70 dark:border-amber-400/30 bg-amber-100/70 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 hover:bg-amber-200/60 dark:hover:bg-amber-500/25', icon: Truck, iconCls: 'text-amber-700 dark:text-amber-300' },
+  service: { cls: 'border-amber-200/70 dark:border-amber-400/30 bg-amber-50/70 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 hover:bg-amber-100/70 dark:hover:bg-amber-500/20', icon: Wrench, iconCls: 'text-amber-600 dark:text-amber-400' },
+  scheduled: { cls: 'border-amber-200/70 dark:border-amber-400/30 bg-amber-50/70 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 hover:bg-amber-100/70 dark:hover:bg-amber-500/20', icon: Wrench, iconCls: 'text-amber-600 dark:text-amber-400' },
   breakdown: { cls: 'border-brand/40 dark:border-brand/30 bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand hover:bg-brand/15 dark:hover:bg-brand/20', icon: TriangleAlert, iconCls: 'text-brand dark:text-brand' },
   available: { cls: 'border-0 bg-green-50/60 dark:bg-green-500/15 text-green-700 dark:text-green-400 hover:bg-green-100/60 dark:hover:bg-green-500/20', icon: CircleCheck, iconCls: 'text-green-600 dark:text-green-400' },
 };
 
 const LEGEND: { label: string; dot: string }[] = [
   { label: 'On hire', dot: 'bg-graphite' },
-  { label: 'Delivery', dot: 'bg-ash' },
-  { label: 'Collection', dot: 'bg-smoke' },
-  { label: 'Service', dot: 'bg-graphite' },
+  { label: 'Delivery', dot: 'bg-amber-500' },
+  { label: 'Collection', dot: 'bg-amber-500' },
+  { label: 'Service', dot: 'bg-amber-500' },
   { label: 'Breakdown', dot: 'bg-brand' },
 ];
 
 const QUICK: { key: UnitDisplayStatus; label: string; badge: string }[] = [
   { key: 'ON_HIRE', label: 'On hire', badge: 'bg-muted text-muted-foreground' },
   { key: 'AVAILABLE', label: 'Available', badge: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' },
-  { key: 'MAINTENANCE', label: 'Service', badge: 'bg-graphite/8 dark:bg-graphite/15 text-graphite dark:text-ash' },
+  { key: 'MAINTENANCE', label: 'Service', badge: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400' },
   { key: 'BREAKDOWN', label: 'Breakdown', badge: 'bg-brand/10 dark:bg-brand/15 text-brand dark:text-brand' },
 ];
 const ALL_STATUSES = QUICK.map((q) => q.key);

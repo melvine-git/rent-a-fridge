@@ -500,15 +500,15 @@ function DetailPanel({ unit: u, onClose }: { unit: UnitWithHire; onClose: () => 
         <div
           className={cn(
             'flex items-center gap-2.5 rounded-xl border p-3',
-            second.tone === 'danger' ? 'border-brand/15 dark:border-brand/30 bg-brand/10 dark:bg-brand/15' : second.tone === 'warning' ? 'border-smoke/20 dark:border-smoke/40 bg-graphite/8 dark:bg-graphite/15' : 'bg-muted'
+            second.tone === 'danger' ? 'border-brand/15 dark:border-brand/30 bg-brand/10 dark:bg-brand/15' : second.tone === 'warning' ? 'border-amber-200/70 dark:border-amber-400/30 bg-amber-50/70 dark:bg-amber-500/15' : 'bg-muted'
           )}
         >
-          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg bg-card ring-1', second.tone === 'danger' ? 'text-brand dark:text-brand ring-brand/25 dark:ring-brand/30' : second.tone === 'warning' ? 'text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40' : 'text-muted-foreground ring-foreground/10')}>
+          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg bg-card ring-1', second.tone === 'danger' ? 'text-brand dark:text-brand ring-brand/25 dark:ring-brand/30' : second.tone === 'warning' ? 'text-amber-600 dark:text-amber-400 ring-amber-600/25 dark:ring-amber-400/30' : 'text-muted-foreground ring-foreground/10')}>
             <CalendarDays className="size-4" />
           </span>
           <span className="min-w-0">
             <span className="block text-[11px] text-muted-foreground">{second.label}</span>
-            <span className={cn('line-clamp-2 block text-[13px] leading-snug font-semibold', second.tone === 'danger' ? 'text-brand dark:text-brand' : second.tone === 'warning' ? 'text-ink dark:text-ash' : 'text-foreground')}>{second.value}</span>
+            <span className={cn('line-clamp-2 block text-[13px] leading-snug font-semibold', second.tone === 'danger' ? 'text-brand dark:text-brand' : second.tone === 'warning' ? 'text-amber-700 dark:text-amber-400' : 'text-foreground')}>{second.value}</span>
           </span>
         </div>
       </div>

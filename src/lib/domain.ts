@@ -14,7 +14,7 @@ export const COMPONENT_LABELS: Record<BOMComponent['type'], string> = {
 };
 
 export const RECORD_TYPE_META: Record<MaintenanceRecord['type'], { label: string; tone: Tone }> = {
-  SCHEDULED: { label: 'Scheduled', tone: 'info' },
+  SCHEDULED: { label: 'Scheduled', tone: 'scheduled' },
   REPAIR: { label: 'Repair', tone: 'danger' },
   INSPECTION: { label: 'Inspection', tone: 'success' },
 };
@@ -133,18 +133,18 @@ export const TONE_CLASSES: Record<Tone, { badge: string; dot: string; solid: str
     text: 'text-graphite dark:text-silver',
   },
   scheduled: {
-    badge: 'bg-smoke/10 dark:bg-smoke/25 text-graphite dark:text-ash ring-smoke/25 dark:ring-smoke/40',
-    dot: 'bg-smoke',
-    solid: 'bg-smoke text-white',
-    soft: 'bg-smoke/10 dark:bg-smoke/25',
-    text: 'text-smoke dark:text-ash',
+    badge: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 ring-amber-600/20 dark:ring-amber-400/30',
+    dot: 'bg-amber-500',
+    solid: 'bg-amber-600 text-white',
+    soft: 'bg-amber-50 dark:bg-amber-500/15',
+    text: 'text-amber-700 dark:text-amber-400',
   },
   warning: {
-    badge: 'bg-ash/25 dark:bg-ash/20 text-ink dark:text-paper ring-ash/50 dark:ring-ash/40',
-    dot: 'bg-smoke',
-    solid: 'bg-smoke text-white',
-    soft: 'bg-ash/25 dark:bg-ash/20',
-    text: 'text-graphite dark:text-ash',
+    badge: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 ring-amber-600/20 dark:ring-amber-400/30',
+    dot: 'bg-amber-500',
+    solid: 'bg-amber-600 text-white',
+    soft: 'bg-amber-50 dark:bg-amber-500/15',
+    text: 'text-amber-700 dark:text-amber-400',
   },
   danger: {
     badge: 'bg-brand/10 dark:bg-brand/15 text-brand ring-brand/25 dark:ring-brand/35',
